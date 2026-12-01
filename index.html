@@ -1,0 +1,1656 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%92%A1%3C/text%3E%3C/svg%3E">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Weihnachts-Stromwerkstatt</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Kopfleiste (Menü, Lernstufe, Leuchtsterne, Vollbild); jede Lernwelt = große Bühne (SVG) + Forscherpult mit großen Knöpfen.
+   Bewusst nur ein helles Winterbild: Die App läuft am Smartboard im hellen Klassenraum. */
+:root {
+  --schnee: #f2f6fb;
+  --eis: #e3eef8;
+  --eis-2: #c9dcee;
+  --nacht: #1b2745;
+  --nacht-2: #4a5a80;
+  --himmel: #24345f;
+  --licht: #ffc83d;
+  --licht-2: #f59e0b;
+  --licht-hell: #fff3c4;
+  --tanne: #2f8a5a;
+  --tanne-hell: #def2e6;
+  --beere: #d4463f;
+  --beere-hell: #fde4e1;
+  --kupfer: #c7743b;
+  --weiss: #ffffff;
+  --grau: #8d9bb5;
+  --font: ui-rounded, "SF Pro Rounded", "Segoe UI Variable Display", "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+  color-scheme: light;
+}
+html, body { height: 100%; }
+body { background: var(--schnee); color: var(--nacht); font-family: var(--font); font-size: clamp(16px, 0.55vw + 12px, 23px); line-height: 1.35; -webkit-tap-highlight-color: transparent; }
+#app { min-height: 100%; display: flex; flex-direction: column; gap: 14px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 12px 24px; max-width: 2000px; margin-inline: auto; box-sizing: border-box; }
+h1, h2, h3 { margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+p { margin: 0; }
+svg { overflow: visible; }
+
+/* Knöpfe: groß, rund, mit „Tasten“-Schatten (fürs Antippen am Smartboard) */
+.knopf { font: inherit; font-weight: 750; color: var(--nacht); background: var(--weiss); border: 0; border-radius: 20px; padding: .55em 1em; min-height: 3.1em; min-width: 3.1em;
+  box-shadow: 0 5px 0 var(--eis-2); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: .5em; text-decoration: none; touch-action: manipulation; user-select: none; transition: transform .08s, box-shadow .08s, background .2s; }
+.knopf:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--eis-2); }
+.knopf:focus-visible, .ding:focus-visible, .klick:focus-visible { outline: 4px solid var(--licht-2); outline-offset: 3px; }
+.knopf.an { background: var(--licht); box-shadow: 0 5px 0 var(--licht-2); }
+.knopf.gruen { background: var(--tanne); color: var(--weiss); box-shadow: 0 5px 0 #1f6342; }
+.knopf.rot { background: var(--beere); color: var(--weiss); box-shadow: 0 5px 0 #9c2c27; }
+.knopf[disabled] { opacity: .45; cursor: default; }
+.knopf .ico, .ico { display: inline-flex; }
+.knopf .ico svg { width: 1.5em; height: 1.5em; }
+.knopf small { font-weight: 600; opacity: .75; }
+
+/* Kopfleiste */
+.kopf { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.kopf h1 { font-size: 1.35em; flex: 1 1 12em; min-width: 0; }
+.stufe { display: inline-flex; gap: 8px; background: var(--eis); padding: 6px; border-radius: 24px; }
+.stufe .knopf { box-shadow: none; background: transparent; min-height: 2.6em; }
+.stufe .knopf.an { background: var(--licht); box-shadow: 0 3px 0 var(--licht-2); }
+.sterne { display: inline-flex; align-items: center; gap: .35em; font-weight: 800; font-size: 1.2em; background: var(--weiss); border-radius: 20px; padding: .3em .8em; box-shadow: 0 5px 0 var(--eis-2); font-variant-numeric: tabular-nums; }
+.sterne svg { width: 1.6em; height: 1.6em; }
+.sterne.neu svg { animation: pochen .7s ease-out 2; }
+
+/* Hauptmenü */
+.menue { display: flex; flex-direction: column; gap: 18px; }
+.menue-kopf { position: relative; background: linear-gradient(180deg, var(--himmel), #3d5a91); color: var(--weiss); border-radius: 32px; padding: 18px 24px 22px; overflow: hidden; }
+.menue-kopf h2 { font-size: clamp(1.6em, 3.2vw, 3em); font-weight: 850; }
+.menue-kopf p { opacity: .9; margin-top: .3em; font-size: 1.05em; }
+.girlande { width: 100%; height: auto; display: block; margin-top: 8px; }
+.kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1000px) { .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .kacheln { grid-template-columns: 1fr; } }
+.kachel { font: inherit; color: var(--nacht); text-align: left; border: 0; cursor: pointer; background: var(--weiss); border-radius: 28px; padding: 12px 12px 16px; box-shadow: 0 7px 0 var(--eis-2); display: flex; flex-direction: column; gap: 8px; text-decoration: none; transition: transform .1s; }
+.kachel:hover { transform: translateY(-3px); }
+.kachel:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--eis-2); }
+.kachel:focus-visible { outline: 4px solid var(--licht-2); outline-offset: 3px; }
+.kachel svg { width: 100%; height: auto; border-radius: 20px; background: var(--eis); }
+.kachel .name { display: flex; align-items: center; gap: .5em; font-size: 1.2em; font-weight: 800; padding-inline: 6px; }
+.kachel .nr { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--licht); display: inline-grid; place-items: center; font-size: .85em; }
+.kachel .mini-sterne { margin-left: auto; color: var(--licht-2); font-size: .85em; white-space: nowrap; }
+.wer { display: flex; flex-wrap: wrap; gap: 14px; align-items: stretch; }
+.wer .knopf { flex: 1 1 16em; min-height: 4.2em; font-size: 1.1em; justify-content: flex-start; }
+.wer .knopf .ico svg { width: 2em; height: 2em; }
+.fuss { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; color: var(--nacht-2); font-size: .85em; }
+.fuss .knopf { min-height: 2.4em; font-size: .9em; }
+
+/* Lernwelt */
+.welt { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(320px, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 980px) { .welt { grid-template-columns: 1fr; } }
+.welt.breit { grid-template-columns: 1fr; }
+.welt.breit .pult { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.buehne { background: var(--weiss); border-radius: 30px; padding: 10px; box-shadow: 0 8px 0 var(--eis-2); position: relative; min-width: 0; }
+.buehne > svg { width: 100%; height: auto; display: block; border-radius: 22px; touch-action: manipulation; user-select: none; }
+.pult { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.karte { background: var(--weiss); border-radius: 26px; padding: 16px 18px; box-shadow: 0 6px 0 var(--eis-2); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.karte h3 { font-size: 1.05em; display: flex; align-items: center; gap: .45em; }
+.karte h3 .ico svg { width: 1.5em; height: 1.5em; }
+.reihe { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.reihe .knopf { flex: 1 1 auto; }
+.klein { font-size: .85em; color: var(--nacht-2); }
+
+/* Forscherfrage */
+.forscher { background: linear-gradient(180deg, var(--licht-hell), var(--weiss) 60%); border: 3px solid var(--licht); }
+.forscher-kopf { display: flex; align-items: center; gap: .5em; font-weight: 850; color: #8a5a00; text-transform: uppercase; letter-spacing: .06em; font-size: .8em; }
+.forscher-kopf .ico svg { width: 1.8em; height: 1.8em; }
+.forscher-kopf .punkte { margin-left: auto; display: inline-flex; gap: 4px; }
+.forscher-kopf .punkte i { width: .9em; height: .9em; border-radius: 50%; background: var(--eis-2); display: inline-block; }
+.forscher-kopf .punkte i.ja { background: var(--licht-2); box-shadow: 0 0 8px var(--licht); }
+.forscher-kopf .punkte i.jetzt { outline: 3px solid var(--licht-2); outline-offset: 1px; }
+.frage { font-size: 1.25em; font-weight: 800; }
+.antworten { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5em, 1fr)); gap: 10px; }
+.antworten .knopf { flex-direction: column; min-height: 4.4em; text-align: center; line-height: 1.15; }
+.antworten .knopf .ico svg { width: 2.2em; height: 2.2em; }
+.vermutung { background: var(--eis); border-radius: 16px; padding: .5em .8em; }
+.lob { font-weight: 850; color: var(--tanne); font-size: 1.15em; display: flex; align-items: center; gap: .4em; }
+.lob .ico svg { width: 1.6em; height: 1.6em; }
+.aufgabe { font-weight: 750; display: flex; gap: .5em; align-items: flex-start; }
+.aufgabe .ico svg { width: 1.6em; height: 1.6em; color: var(--licht-2); }
+
+/* Text mit Vorlese-Knopf */
+.sprech { display: flex; gap: .6em; align-items: flex-start; }
+.sprech p { flex: 1; min-width: 0; }
+.vorlesen { flex: none; border: 0; background: var(--eis); color: var(--nacht-2); width: 2.5em; height: 2.5em; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
+.vorlesen svg { width: 1.4em; height: 1.4em; }
+.vorlesen:focus-visible { outline: 3px solid var(--licht-2); }
+.modell { display: inline-flex; align-items: center; gap: .4em; font-size: .78em; font-weight: 800; color: #5b3fa0; background: #ece6fb; border-radius: 999px; padding: .2em .7em; align-self: flex-start; text-transform: uppercase; letter-spacing: .06em; }
+.hinweis { font-size: .9em; background: var(--eis); border-radius: 16px; padding: .6em .8em; }
+.hinweis.warm { background: var(--beere-hell); }
+.wert { font-variant-numeric: tabular-nums; font-weight: 800; }
+
+/* Klickbare Teile in den Bildern */
+.ding, .klick { cursor: pointer; }
+.ding:hover .treffer, .klick:hover .treffer { fill: rgba(255, 200, 61, .18); }
+.treffer { fill: transparent; }
+.puls { animation: puls 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+/* Welt 1: Haus mit und ohne Strom */
+#w1dunkel { opacity: 0; transition: opacity .8s; }
+.w1.aus #w1dunkel { opacity: .64; }
+.kerzen-schein { opacity: .35; transition: opacity .8s; }
+.w1.aus .kerzen-schein { opacity: 1; }
+.w1 .leuchtet { transition: opacity .4s; }
+.w1.aus .leuchtet { opacity: 0; }
+#w1hebel { transition: transform .3s; }
+.w1 .noten { animation: schweben 1.8s ease-out infinite; transform-box: fill-box; }
+.w1 .dampf, .w1 .dampf2 { animation: schweben 2.2s ease-out infinite; transform-box: fill-box; }
+.w1 .trommel { transform-box: view-box; transform-origin: 588px 330px; animation: drehen 1.3s linear infinite; }
+.w1 .lk { animation: funkeln 1s ease-in-out infinite alternate; }
+.w1 .flamme { animation: flackern .9s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.w1 .summen { animation: funkeln .5s ease-in-out infinite alternate; }
+.w1.aus .noten, .w1.aus .dampf, .w1.aus .dampf2, .w1.aus .summen, .w1.aus .leitungsfluss, .w1.aus .tv-inhalt { display: none; }
+.w1.aus .trommel { animation-play-state: paused; }
+.w1.aus .lk { fill: #5d6886; animation: none; }
+.w1.aus .tv-bild { fill: #141b2e; }
+.w1.aus .platte { fill: #2a2f3f; }
+.w1.aus .kuehl { opacity: .3; }
+.w1.aus .akku { fill: #f59e0b; }
+
+/* Welt 3: Kette „So entsteht Strom“, erneuerbar oder nicht */
+.kette { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.kette-schritt { display: flex; flex-direction: column; align-items: center; gap: 4px; background: var(--eis); border-radius: 16px; padding: 8px 6px; width: 6.4em; text-align: center; font-size: .82em; font-weight: 750; line-height: 1.15; transition: background .3s, box-shadow .3s, transform .3s; }
+.kette-schritt svg { width: 2.4em; height: 2.4em; }
+.kette-schritt.an { background: var(--licht-hell); box-shadow: 0 0 0 3px var(--licht); transform: scale(1.05); }
+.kette-pfeil svg { width: 1.2em; height: 1.2em; color: var(--grau); }
+.badge { display: inline-flex; align-items: center; gap: .35em; font-size: .8em; font-weight: 800; border-radius: 999px; padding: .2em .7em .2em .3em; align-self: flex-start; }
+.badge svg { width: 1.6em; height: 1.6em; }
+.badge.gruen { background: var(--tanne-hell); color: #1f6342; }
+.badge.braun { background: #f3e6d6; color: #7a4f27; }
+.koerbe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.korb { border-radius: 18px; padding: 10px; min-height: 5.5em; display: flex; flex-direction: column; gap: 6px; }
+.korb.gruen { background: var(--tanne-hell); }
+.korb.braun { background: #f3e6d6; }
+.korb b { display: flex; align-items: center; gap: .3em; font-size: .85em; }
+.korb b svg { width: 1.6em; height: 1.6em; }
+.korb .inhalt { display: flex; flex-wrap: wrap; gap: 4px; }
+.korb .inhalt svg { width: 2.2em; height: 2.2em; background: var(--weiss); border-radius: 12px; padding: 3px; }
+.w3 .quelle.gewaehlt { filter: drop-shadow(0 0 10px #ffc83d) drop-shadow(0 0 4px #ffc83d); }
+.w3 .rotor, .w4 .rotor { transform-box: view-box; animation: drehen 3s linear infinite; }
+.w3 .fliessen { stroke-dasharray: 14 18; animation: fliessen 1.2s linear infinite; }
+.w3 .rauch { animation: schweben 3s ease-out infinite; transform-box: fill-box; }
+@keyframes fliessen { to { stroke-dashoffset: -64; } }
+
+/* Welt 4: Stationen */
+.w4 .station .ring { opacity: 0; transition: opacity .3s; }
+.w4 .station.aktiv .ring { opacity: 1; }
+.w4 .station.aktiv .ring circle { animation: puls 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+#w4glow { opacity: 0; transition: opacity .6s; }
+.w4.hell #w4glow { opacity: 1; }
+.stationen { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5em, 1fr)); gap: 6px; }
+.stationen .knopf { flex-direction: column; min-height: 3.6em; font-size: .8em; padding: .4em; line-height: 1.1; text-align: center; }
+.stationen .knopf .ico svg { width: 1.8em; height: 1.8em; }
+
+/* Welt 5: Stufenknöpfe und Energiebilanz */
+.stufen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.stufen.drei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stufen .knopf { min-height: 2.8em; padding: .3em; font-size: .85em; flex-direction: column; gap: 2px; }
+.stufen .knopf .ico svg { width: 1.5em; height: 1.5em; }
+.zeile { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; align-items: center; }
+.zeile > span:first-child { font-weight: 800; font-size: .85em; display: flex; align-items: center; gap: .3em; }
+.zeile > span:first-child svg { width: 1.5em; height: 1.5em; }
+.energie { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 1.3em; font-variant-numeric: tabular-nums; }
+.energie i { width: 1em; height: 1em; border-radius: 50%; background: var(--licht); box-shadow: 0 0 0 2px var(--licht-2) inset; display: inline-block; }
+.energie i.weg { background: var(--beere-hell); box-shadow: 0 0 0 2px var(--beere) inset; }
+.energie i.leer { background: transparent; box-shadow: 0 0 0 2px var(--grau) inset; }
+.energie i.gruen { background: var(--tanne-hell); box-shadow: 0 0 0 2px var(--tanne) inset; }
+.energie em { font-style: normal; font-weight: 800; margin-left: .3em; }
+.ergebnis { font-weight: 850; border-radius: 16px; padding: .5em .8em; }
+.ergebnis.gut { background: var(--tanne-hell); color: #1f6342; }
+.ergebnis.knapp { background: var(--beere-hell); color: #9c2c27; }
+.ergebnis.mehr { background: var(--licht-hell); color: #8a5a00; }
+.verbraucher { display: grid; grid-template-columns: repeat(auto-fit, minmax(7em, 1fr)); gap: 6px; }
+.verbraucher .knopf { min-height: 3em; font-size: .82em; padding: .35em .5em; justify-content: flex-start; }
+.w5 .flackern { animation: funkeln .25s steps(2) infinite; }
+
+/* Welt 6: Bastelsimulator und Anleitung */
+.teile { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5em, 1fr)); gap: 8px; }
+.teile .knopf { flex-direction: column; min-height: 4.6em; font-size: .85em; line-height: 1.1; text-align: center; }
+.teile .knopf .ico svg { width: 2.3em; height: 2.3em; }
+.motive { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 700px) { .motive { grid-template-columns: 1fr; } }
+.motiv { font: inherit; border: 0; cursor: pointer; background: var(--weiss); border-radius: 26px; padding: 10px; box-shadow: 0 7px 0 var(--eis-2); display: flex; flex-direction: column; gap: 8px; align-items: center; font-weight: 800; font-size: 1.15em; color: var(--nacht); }
+.motiv svg { width: 100%; height: auto; border-radius: 18px; }
+.motiv:focus-visible { outline: 4px solid var(--licht-2); outline-offset: 3px; }
+.schrittbild { background: var(--weiss); border-radius: 26px; padding: 12px; box-shadow: 0 7px 0 var(--eis-2); display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; align-items: center; }
+@media (max-width: 800px) { .schrittbild { grid-template-columns: 1fr; } }
+.schrittbild svg { width: 100%; height: auto; border-radius: 18px; background: #fdf6ea; }
+.schrittbild h3 { font-size: 1.4em; }
+.schritt-nr { display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--licht); font-weight: 900; margin-right: .3em; }
+.liste { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: .3em; }
+.punkte-leiste { display: flex; gap: 8px; justify-content: center; }
+.punkte-leiste button { width: 1.1em; height: 1.1em; border-radius: 50%; border: 0; background: var(--eis-2); cursor: pointer; padding: 0; }
+.punkte-leiste button.an { background: var(--licht-2); }
+.w6 .slot { fill: none; stroke: #c9b896; stroke-width: 4; stroke-dasharray: 10 8; }
+.w6 .slot.ziel { stroke: var(--licht-2); animation: funkeln .6s ease-in-out infinite alternate; }
+#w6glow, #w6glowInnen { opacity: 0; transition: opacity .4s; }
+.w6.leuchtet #w6glow, .w6.leuchtet #w6glowInnen { opacity: 1; }
+
+/* Belohnung */
+.feier { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 50; }
+.feier-inhalt { display: flex; flex-direction: column; align-items: center; gap: 8px; animation: auftauchen 2.2s ease-out forwards; }
+.feier-inhalt svg { width: min(34vw, 260px); height: auto; filter: drop-shadow(0 0 24px var(--licht)); }
+.feier-text { font-size: clamp(1.4em, 3vw, 2.6em); font-weight: 900; color: var(--nacht); background: var(--weiss); border-radius: 999px; padding: .2em .9em; box-shadow: 0 6px 0 var(--licht-2); }
+.strahlen { transform-origin: 100px 100px; animation: drehen 6s linear infinite; }
+
+@keyframes auftauchen { 0% { opacity: 0; transform: scale(.4); } 18% { opacity: 1; transform: scale(1.08); } 30% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: scale(1.05); } }
+@keyframes drehen { to { transform: rotate(360deg); } }
+@keyframes puls { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
+@keyframes pochen { 50% { transform: scale(1.35); } }
+@keyframes funkeln { from { opacity: 1; } to { opacity: .35; } }
+@keyframes schweben { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-40px); opacity: 0; } }
+@keyframes flackern { 0%, 100% { transform: scaleY(1) skewX(0); } 50% { transform: scaleY(1.12) skewX(4deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .puls, .w1 .lk, .strahlen { animation: none !important; }
+  .feier-inhalt { animation-duration: 1.6s; }
+}
+</style>
+
+<div id="app">
+  <header class="kopf">
+    <a class="knopf" href="#" id="heim" aria-label="Zum Hauptmenü"><span class="ico" data-ico="haus"></span><span>Menü</span></a>
+    <h1 id="kopfTitel">Weihnachts-Stromwerkstatt</h1>
+    <div class="stufe" role="group" aria-label="Lernstufe">
+      <button class="knopf" id="stufeKlein" type="button" aria-pressed="true">Klein <small>Kl. 1–2</small></button>
+      <button class="knopf" id="stufeGross" type="button" aria-pressed="false">Groß <small>Kl. 3–4</small></button>
+    </div>
+    <div class="sterne" id="sterne" title="Leuchtsterne"><span class="ico" data-ico="stern"></span><span id="sternZahl">0</span></div>
+    <button class="knopf" id="vollbild" type="button" aria-label="Vollbild"><span class="ico" data-ico="vollbild"></span></button>
+  </header>
+  <main id="inhalt"></main>
+</div>
+
+<script>
+'use strict';
+/* ================================================================ Grundlagen ================================================================ */
+const $ = (sel, r = document) => r.querySelector(sel);
+const NS = 'http://www.w3.org/2000/svg';
+function h(tag, attrs = {}, ...kinder) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'class') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const k of kinder.flat()) if (k != null && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+function s(tag, attrs = {}, ...kinder) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (v == null) continue; if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+  for (const k of kinder.flat()) if (k != null) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e;
+}
+const speicher = {
+  lies(k, d) { try { const v = localStorage.getItem('stromwerkstatt.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  schreib(k, v) { try { localStorage.setItem('stromwerkstatt.' + k, JSON.stringify(v)); } catch { /* privat */ } },
+};
+const zustand = { stufe: speicher.lies('stufe', 'klein'), sterne: new Set(speicher.lies('sterne', [])) };
+const gross = () => zustand.stufe === 'gross';
+const T = (k, g) => (gross() ? (g ?? k) : k);
+const TT = (paar) => (Array.isArray(paar) ? T(paar[0], paar[1]) : paar);
+const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let aufraeumen = [];
+function schleife(fn) {
+  let id = 0, vorher = performance.now();
+  const schritt = (t) => { fn(Math.min(0.05, (t - vorher) / 1000), t / 1000); vorher = t; id = requestAnimationFrame(schritt); };
+  id = requestAnimationFrame(schritt);
+  aufraeumen.push(() => cancelAnimationFrame(id));
+}
+function spaeter(fn, ms) { const id = setTimeout(fn, ms); aufraeumen.push(() => clearTimeout(id)); return id; }
+function intervall(fn, ms) { const id = setInterval(fn, ms); aufraeumen.push(() => clearInterval(id)); return id; }
+
+/* ---------------------------------------------------------------- Symbole (eigene Zeichnungen, 48 × 48) */
+const ICON = {
+  haus: '<path d="M8 22 24 9l16 13v17a2 2 0 0 1-2 2H28V29h-8v12H10a2 2 0 0 1-2-2Z" fill="currentColor"/>',
+  stern: '<path d="m24 4 5.6 12.4 13.4 1.4-10 9.1 2.9 13.3L24 33.3 12.1 40.2 15 26.9 5 17.8l13.4-1.4Z" fill="#ffc83d" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>',
+  sternLeer: '<path d="m24 4 5.6 12.4 13.4 1.4-10 9.1 2.9 13.3L24 33.3 12.1 40.2 15 26.9 5 17.8l13.4-1.4Z" fill="#e3eef8" stroke="#c9dcee" stroke-width="2.5" stroke-linejoin="round"/>',
+  vollbild: '<path d="M8 18V8h10M30 8h10v10M40 30v10H30M18 40H8V30" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  lautsprecher: '<path d="M8 19h8l10-8v26l-10-8H8Z" fill="currentColor"/><path d="M32 17c3 3 3 11 0 14M36 12c6 6 6 18 0 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>',
+  lupe: '<circle cx="20" cy="20" r="12" fill="#fff3c4" stroke="currentColor" stroke-width="4.5"/><path d="m29 29 11 11" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+  blitz: '<path d="M27 4 10 27h12l-3 17 19-25H26Z" fill="#ffc83d" stroke="#b97700" stroke-width="2.5" stroke-linejoin="round"/>',
+  haken: '<circle cx="24" cy="24" r="20" fill="#2f8a5a"/><path d="m14 25 7 7 13-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+  pfeil: '<path d="M10 24h26M26 12l12 12-12 12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+  nochmal: '<path d="M38 24a14 14 0 1 1-4-9.9" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M36 6v10H26" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  hand: '<path d="M18 26V10a3 3 0 0 1 6 0v12-3a3 3 0 0 1 6 0v4-2a3 3 0 0 1 6 0v12c0 7-5 12-12 12h-1c-5 0-8-3-10-7l-5-9a3 3 0 0 1 5-3l5 5" fill="#fff3c4" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',
+  schalter: '<rect x="6" y="14" width="36" height="20" rx="10" fill="#c9dcee"/><circle cx="31" cy="24" r="8" fill="#ffc83d" stroke="#b97700" stroke-width="2"/>',
+  led: '<path d="M16 26V16a8 8 0 0 1 16 0v10Z" fill="#ff5a4a"/><rect x="13" y="26" width="22" height="5" rx="1" fill="#c13a30"/><path d="M19 31v13M29 31v9" stroke="#8d9bb5" stroke-width="3" stroke-linecap="round"/>',
+  batterie: '<rect x="12" y="10" width="24" height="34" rx="4" fill="#2f8a5a"/><rect x="19" y="5" width="10" height="6" rx="1" fill="#8d9bb5"/><path d="M24 17v8M20 21h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M20 36h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  ja: '<circle cx="24" cy="24" r="19" fill="#def2e6" stroke="#2f8a5a" stroke-width="3"/><path d="m15 25 6 6 12-13" fill="none" stroke="#2f8a5a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+  nein: '<circle cx="24" cy="24" r="19" fill="#fde4e1" stroke="#d4463f" stroke-width="3"/><path d="m17 17 14 14M31 17 17 31" stroke="#d4463f" stroke-width="5" stroke-linecap="round"/>',
+  sonne: '<circle cx="24" cy="24" r="9" fill="#ffc83d"/><g stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.6 10.6l4.2 4.2M33.2 33.2l4.2 4.2M10.6 37.4l4.2-4.2M33.2 14.8l4.2-4.2"/></g>',
+  mond: '<path d="M30 6a18 18 0 1 0 12 26A15 15 0 0 1 30 6Z" fill="#fff3c4" stroke="#c9a227" stroke-width="2.5"/>',
+  wind: '<path d="M6 18h22a6 6 0 1 0-6-6M6 26h30a6 6 0 1 1-6 6M6 34h14" fill="none" stroke="#4a5a80" stroke-width="4" stroke-linecap="round"/>',
+  heller: '<circle cx="24" cy="22" r="11" fill="#ffc83d"/><g stroke="#f59e0b" stroke-width="3" stroke-linecap="round"><path d="M24 3v4M24 37v4M5 22h4M39 22h4M10 8l3 3M35 36l3 3M10 36l3-3M35 8l3 3"/></g>',
+  dunkler: '<circle cx="24" cy="22" r="11" fill="#7a6a4a"/><path d="M18 40h12" stroke="#8d9bb5" stroke-width="3" stroke-linecap="round"/>',
+  gleich: '<path d="M12 18h24M12 30h24" stroke="#4a5a80" stroke-width="5" stroke-linecap="round"/>',
+  kabel: '<path d="M6 34c8 0 8-20 18-20s10 20 18 20" fill="none" stroke="#c7743b" stroke-width="6" stroke-linecap="round"/>',
+  metall: '<path d="M14 12h16a6 6 0 0 1 0 12H18a3 3 0 0 0 0 6h14" fill="none" stroke="#8d9bb5" stroke-width="4.5" stroke-linecap="round"/>',
+  holz: '<rect x="6" y="18" width="36" height="12" rx="4" fill="#b07a45"/><path d="M12 22h10M26 26h10" stroke="#7a4f27" stroke-width="2" stroke-linecap="round"/>',
+  alles: '<circle cx="15" cy="20" r="8" fill="#8d9bb5"/><rect x="22" y="24" width="20" height="10" rx="3" fill="#b07a45"/><rect x="8" y="30" width="14" height="10" rx="3" fill="#ff8fb1"/>',
+  speicher: '<rect x="10" y="10" width="28" height="32" rx="5" fill="#2f8a5a"/><rect x="19" y="5" width="10" height="6" rx="1" fill="#8d9bb5"/><path d="M26 16 19 27h6l-2 9 8-12h-6Z" fill="#ffc83d"/>',
+  lampe: '<path d="M16 20a8 8 0 0 1 16 0c0 5-4 7-4 11h-8c0-4-4-6-4-11Z" fill="#ffc83d" stroke="#b97700" stroke-width="2.5"/><rect x="19" y="32" width="10" height="7" rx="2" fill="#8d9bb5"/>',
+  laster: '<rect x="4" y="16" width="24" height="16" rx="2" fill="#4a5a80"/><path d="M28 20h8l6 6v6H28Z" fill="#d4463f"/><circle cx="12" cy="35" r="4" fill="#1b2745"/><circle cx="34" cy="35" r="4" fill="#1b2745"/>',
+  leitung: '<path d="M24 4 14 44M24 4l10 40M17 30h14M19 20h10M10 10h28" fill="none" stroke="#4a5a80" stroke-width="3" stroke-linecap="round"/>',
+  luft: '<path d="M6 16c6-4 10 4 16 0s10 4 16 0M6 26c6-4 10 4 16 0s10 4 16 0M6 36c6-4 10 4 16 0s10 4 16 0" fill="none" stroke="#7fb5e0" stroke-width="3.5" stroke-linecap="round"/>',
+  kerze: '<rect x="19" y="20" width="10" height="22" rx="2" fill="#fdfdfd" stroke="#d4463f" stroke-width="2"/><path d="M24 6c4 5 4 9 0 12-4-3-4-7 0-12Z" fill="#ffb02e"/>',
+  fernseher: '<rect x="6" y="10" width="36" height="24" rx="3" fill="#1b2745"/><rect x="10" y="14" width="28" height="16" fill="#7fc8f8"/><path d="M18 40h12M24 34v6" stroke="#1b2745" stroke-width="3" stroke-linecap="round"/>',
+  tablet: '<rect x="10" y="6" width="28" height="36" rx="4" fill="#1b2745"/><rect x="13" y="10" width="22" height="26" fill="#7fc8f8"/>',
+  muell: '<path d="M14 14h20l-2 26H16Z" fill="#8d9bb5"/><path d="M10 14h28M20 9h8" stroke="#4a5a80" stroke-width="3" stroke-linecap="round"/>',
+  generator: '<circle cx="24" cy="24" r="17" fill="#e3eef8" stroke="#4a5a80" stroke-width="3.5"/><circle cx="24" cy="24" r="6" fill="#c7743b"/><path d="M24 7v6M24 35v6M7 24h6M35 24h6" stroke="#c7743b" stroke-width="4" stroke-linecap="round"/>',
+  rotor: '<circle cx="24" cy="24" r="4" fill="#4a5a80"/><path d="M24 22 26 4l-5 1Z M26 26l16 8-2 4Z M22 26 8 38l-2-4Z" fill="#fff" stroke="#4a5a80" stroke-width="2.5" stroke-linejoin="round"/>',
+  solarzelle: '<path d="M8 14h32l-4 22H4Z" fill="#1f3f7a" stroke="#7fc8f8" stroke-width="2"/><path d="M14 14l-3 22M22 14l-2 22M30 14l-2 22M6 25h33" stroke="#7fc8f8" stroke-width="1.5"/>',
+  wasser: '<path d="M24 6c8 12 13 18 13 25a13 13 0 0 1-26 0c0-7 5-13 13-25Z" fill="#7fc8f8" stroke="#3d6fb6" stroke-width="2.5"/>',
+  turbine: '<circle cx="24" cy="24" r="18" fill="#e3eef8" stroke="#4a5a80" stroke-width="3"/><path d="M24 24c0-8 6-12 12-10M24 24c7 4 7 11 2 15M24 24c-7 4-14 1-15-5" fill="none" stroke="#4a5a80" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="24" r="3.5" fill="#4a5a80"/>',
+  pflanzen: '<path d="M24 42V22" stroke="#2f8a5a" stroke-width="3.5" stroke-linecap="round"/><path d="M24 26c-10 0-14-8-14-14 8 0 14 4 14 14ZM24 22c0-10 6-14 14-14 0 8-4 14-14 14Z" fill="#7cd38f" stroke="#2f8a5a" stroke-width="2.5"/>',
+  biogas: '<path d="M6 40a18 18 0 0 1 36 0Z" fill="#2f8a5a"/><path d="M24 8c4 5 4 9 0 12-4-3-4-7 0-12Z" fill="#5aa0ff"/>',
+  motor: '<circle cx="24" cy="24" r="9" fill="#8d9bb5"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M11 37l4-4M33 15l4-4" stroke="#4a5a80" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="#fff"/>',
+  kohle: '<path d="M6 40l6-10 8 2 6-8 8 4 8 12Z" fill="#2a2f3f"/><path d="M24 6c5 6 5 11 0 15-5-4-5-9 0-15Z" fill="#ff7a2e"/>',
+  dampf: '<path d="M10 34a8 8 0 0 1 4-15 10 10 0 0 1 19-2 8 8 0 0 1 3 17Z" fill="#fff" stroke="#8d9bb5" stroke-width="2.5"/><path d="M16 42q-3-4 0-7M24 42q-3-4 0-7M32 42q-3-4 0-7" fill="none" stroke="#8d9bb5" stroke-width="2.5" stroke-linecap="round"/>',
+  gasflamme: '<path d="M24 6c9 10 13 16 13 24a13 13 0 0 1-26 0c0-6 4-9 6-13 2 4 4 5 6 5 0-6-2-10 1-16Z" fill="#5aa0ff" stroke="#2b5fb5" stroke-width="2.5"/>',
+  atom: '<circle cx="24" cy="24" r="4.5" fill="#d4463f"/><g fill="none" stroke="#4a5a80" stroke-width="2.5"><ellipse cx="24" cy="24" rx="18" ry="7"/><ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(120 24 24)"/></g>',
+  blatt: '<path d="M10 38C10 18 22 8 40 8c0 18-10 30-30 30Z" fill="#7cd38f" stroke="#2f8a5a" stroke-width="3"/><path d="M10 38 30 18" stroke="#2f8a5a" stroke-width="3" stroke-linecap="round"/>',
+  sanduhr: '<path d="M12 6h24M12 42h24M14 6c0 12 20 12 20 18S14 30 14 42M34 6c0 12-20 12-20 18s20 6 20 18" fill="none" stroke="#7a4f27" stroke-width="3" stroke-linecap="round"/><path d="M18 40c2-6 10-6 12 0Z" fill="#b07a45"/>',
+  trafo: '<rect x="8" y="16" width="32" height="26" rx="3" fill="#8d9bb5"/><path d="M8 16 24 6l16 10" fill="#4a5a80"/><path d="M22 22l-4 8h4l-2 7 7-10h-4Z" fill="#ffc83d"/>',
+  karte: '<rect x="8" y="6" width="32" height="36" rx="3" fill="#fff" stroke="#d4463f" stroke-width="3"/><path d="M24 12 32 26H16Z M24 18l10 16H14Z" fill="#2f8a5a"/><circle cx="24" cy="11" r="4" fill="#ffc83d"/>',
+  anleitung: '<rect x="10" y="6" width="28" height="36" rx="3" fill="#fff" stroke="#4a5a80" stroke-width="3"/><path d="M16 16h16M16 23h16M16 30h10" stroke="#4a5a80" stroke-width="3" stroke-linecap="round"/>',
+  drehen: '<path d="M38 22a14 14 0 0 0-26-6M10 26a14 14 0 0 0 26 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M12 6v10h10M36 42V32H26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+const ico = (n) => `<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[n] || ''}</svg>`;
+function icoEl(n) { return h('span', { class: 'ico', html: ico(n) }); }
+
+/* ---------------------------------------------------------------- Vorlesen (Stimmen des Geräts, ohne Internet) */
+function sprich(text) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'de-DE'; u.rate = 0.92; u.pitch = 1.05;
+    const st = speechSynthesis.getVoices().find((v) => /^de/i.test(v.lang));
+    if (st) u.voice = st;
+    speechSynthesis.speak(u);
+  } catch { /* Vorlesen nicht verfügbar */ }
+}
+function text(t, cls = '') {
+  return h('div', { class: 'sprech ' + cls }, h('p', {}, t),
+    h('button', { class: 'vorlesen', type: 'button', 'aria-label': 'Vorlesen', title: 'Vorlesen', onclick: () => sprich(t), html: ico('lautsprecher') }));
+}
+
+/* ---------------------------------------------------------------- Leuchtsterne und Belohnung */
+function kopfAktualisieren() {
+  $('#sternZahl').textContent = zustand.sterne.size;
+  $('#stufeKlein').classList.toggle('an', !gross()); $('#stufeKlein').setAttribute('aria-pressed', String(!gross()));
+  $('#stufeGross').classList.toggle('an', gross()); $('#stufeGross').setAttribute('aria-pressed', String(gross()));
+}
+function feiern(satz) {
+  const strahlen = Array.from({ length: 12 }, (_, i) => `<path d="M100 100 L${100 + 95 * Math.cos(i * Math.PI / 6 - .08)} ${100 + 95 * Math.sin(i * Math.PI / 6 - .08)} L${100 + 95 * Math.cos(i * Math.PI / 6 + .08)} ${100 + 95 * Math.sin(i * Math.PI / 6 + .08)}Z" fill="#ffc83d" opacity=".55"/>`).join('');
+  const o = h('div', { class: 'feier', role: 'status' },
+    h('div', { class: 'feier-inhalt' },
+      h('span', { html: `<svg viewBox="0 0 200 200" aria-hidden="true"><g class="strahlen">${strahlen}</g><circle cx="100" cy="100" r="58" fill="#fff3c4"/><g transform="translate(52 52) scale(2)">${ICON.stern}</g></svg>` }),
+      h('div', { class: 'feier-text' }, satz)));
+  document.body.append(o);
+  setTimeout(() => o.remove(), 2300);
+}
+function sternVergeben(id, satz) {
+  const neu = !zustand.sterne.has(id);
+  if (neu) { zustand.sterne.add(id); speicher.schreib('sterne', [...zustand.sterne]); }
+  kopfAktualisieren();
+  const box = $('#sterne'); box.classList.remove('neu'); void box.offsetWidth; box.classList.add('neu');
+  feiern(satz || T('Super geforscht!', 'Experiment gelungen!'));
+}
+
+/* ---------------------------------------------------------------- Forscherfragen: erst vermuten, dann ausprobieren */
+const forscherStand = {};
+/* fragen: [{ id, frage:[klein,groß], antworten:[{wert, text:[k,g], ico}], aufgabe:[k,g], pruefe(), ergebnis:[k,g], richtig, start() }] */
+function forscherPult(weltId, fragen, beiAenderung) {
+  const st = forscherStand[weltId] || (forscherStand[weltId] = { index: 0, wahl: null, phase: 'frage' });
+  const box = h('section', { class: 'karte forscher', 'aria-live': 'polite' });
+  function zeichnen() {
+    const f = fragen[st.index];
+    box.replaceChildren();
+    const punkte = h('span', { class: 'punkte', 'aria-hidden': 'true' }, fragen.map((x, i) => h('i', { class: (zustand.sterne.has(`${weltId}:${x.id}`) ? 'ja ' : '') + (i === st.index ? 'jetzt' : '') })));
+    box.append(h('div', { class: 'forscher-kopf' }, icoEl('lupe'), T('Forscherfrage', `Forscherfrage ${st.index + 1} von ${fragen.length}`), punkte));
+    if (st.phase === 'frage') {
+      box.append(text(TT(f.frage), 'frage'));
+      box.append(h('p', { class: 'klein' }, T('Was glaubst du? Tippe an!', 'Was vermutest du? Wähle eine Antwort.')));
+      box.append(h('div', { class: 'antworten' }, f.antworten.map((a) => h('button', {
+        class: 'knopf', type: 'button', onclick: () => { st.wahl = a.wert; st.phase = 'probieren'; if (f.start) f.start(); zeichnen(); if (beiAenderung) beiAenderung(); pruefen(); },
+      }, a.ico ? icoEl(a.ico) : null, TT(a.text)))));
+    } else if (st.phase === 'probieren') {
+      const a = f.antworten.find((x) => x.wert === st.wahl);
+      box.append(h('p', { class: 'vermutung' }, T('Du glaubst: ', 'Deine Vermutung: '), h('b', {}, TT(a.text))));
+      box.append(h('div', { class: 'aufgabe' }, icoEl('hand'), text(TT(f.aufgabe))));
+      box.append(h('div', { class: 'reihe' }, h('button', { class: 'knopf', type: 'button', onclick: () => { st.phase = 'frage'; st.wahl = null; zeichnen(); } }, icoEl('nochmal'), T('Anders raten', 'Vermutung ändern'))));
+    } else {
+      const ok = f.richtig == null || [].concat(f.richtig).includes(st.wahl);
+      box.append(h('p', { class: 'lob' }, icoEl('haken'), ok ? T('Du hattest recht!', 'Deine Vermutung stimmt!') : T('Jetzt weißt du es!', 'Das Experiment hat es gezeigt!')));
+      box.append(text(TT(typeof f.ergebnis === 'function' ? f.ergebnis(st.wahl) : f.ergebnis)));
+      const weiter = st.index < fragen.length - 1
+        ? h('button', { class: 'knopf an', type: 'button', onclick: () => { st.index++; st.phase = 'frage'; st.wahl = null; zeichnen(); } }, T('Nächste Frage', 'Nächste Forscherfrage'), icoEl('pfeil'))
+        : h('button', { class: 'knopf', type: 'button', onclick: () => { st.index = 0; st.phase = 'frage'; st.wahl = null; zeichnen(); } }, icoEl('nochmal'), T('Alle Fragen nochmal', 'Von vorn beginnen'));
+      box.append(h('div', { class: 'reihe' }, weiter));
+      if (st.index === fragen.length - 1) box.append(h('p', { class: 'klein' }, T('Alle Fragen erforscht! Probiere weiter aus.', 'Alle Forscherfragen geschafft. Probiere frei weiter!')));
+    }
+  }
+  function pruefen() {
+    const f = fragen[st.index];
+    if (st.phase === 'probieren' && f.pruefe()) {
+      st.phase = 'geloest';
+      sternVergeben(`${weltId}:${f.id}`);
+      zeichnen();
+    }
+  }
+  zeichnen();
+  return { el: box, pruefen, frage: () => fragen[st.index], phase: () => st.phase, zeichnen };
+}
+
+/* ================================================================ Lernwelt 1: Eine Welt ohne Strom ================================================================ */
+const DINGE = {
+  lampe: { strom: true, name: ['Lampe', 'Deckenlampe'], text: ['Die Lampe macht Licht mit Strom.', 'Die Lampe wandelt elektrische Energie in Licht um.'], marke: [300, 396] },
+  fernseher: { strom: true, name: ['Fernseher', 'Fernseher'], text: ['Der Fernseher braucht Strom für Bild und Ton.', 'Bildschirm und Lautsprecher des Fernsehers brauchen elektrische Energie.'], marke: [388, 452] },
+  lichterkette: { strom: true, name: ['Lichterkette', 'Lichterkette'], text: ['Die Lichterkette leuchtet mit Strom.', 'Die kleinen LEDs der Lichterkette leuchten nur, wenn Strom fließt.'], marke: [462, 396] },
+  kuehlschrank: { strom: true, name: ['Kühlschrank', 'Kühlschrank'], text: ['Der Kühlschrank kühlt mit Strom.', 'Ein Motor im Kühlschrank (Kompressor) braucht Strom. Ohne Strom wird es drinnen langsam warm.'], marke: [557, 392] },
+  herd: { strom: true, name: ['Herd', 'Elektroherd'], text: ['Der Herd wird mit Strom heiß.', 'Im Elektroherd wird elektrische Energie zu Wärme.'], marke: [658, 432] },
+  wasserkocher: { strom: true, name: ['Wasserkocher', 'Wasserkocher'], text: ['Der Wasserkocher macht Wasser heiß.', 'Im Wasserkocher wird ein Heizdraht durch Strom heiß.'], marke: [760, 428] },
+  radio: { strom: true, name: ['Musikbox', 'Musikbox'], text: ['Die Musikbox spielt Musik mit Strom.', 'Der Lautsprecher bewegt sich durch Strom und macht so Töne.'], marke: [345, 214] },
+  tablet: { strom: true, name: ['Tablet', 'Tablet mit Akku'], text: ['Das Tablet hat einen Akku. Der Akku wird mit Strom geladen.', 'Ein Akku speichert elektrische Energie. Ohne Strom aus der Steckdose läuft das Tablet noch eine Weile – dann ist der Akku leer.'], marke: [352, 288] },
+  waschmaschine: { strom: true, name: ['Waschmaschine', 'Waschmaschine'], text: ['Die Waschmaschine dreht sich mit Strom.', 'Ein Elektromotor dreht die Trommel, ein Heizstab macht das Wasser warm.'], marke: [588, 264] },
+  kerze: { strom: false, name: ['Kerze', 'Kerze'], text: ['Die Kerze brennt ohne Strom.', 'Die Kerze leuchtet durch Feuer. Das ist chemische Energie, kein Strom.'], marke: [207, 468] },
+  buch: { strom: false, name: ['Bücher', 'Bücher'], text: ['Bücher brauchen keinen Strom.', 'Zum Lesen brauchst du nur Licht – zum Beispiel von der Kerze.'], marke: [730, 202] },
+  teddy: { strom: false, name: ['Teddy', 'Teddy'], text: ['Der Teddy braucht keinen Strom.', 'Ein Kuscheltier funktioniert ganz ohne Strom.'], marke: [452, 286] },
+  bauklotz: { strom: false, name: ['Bauklötze', 'Bauklötze'], text: ['Bauklötze brauchen keinen Strom.', 'Spielen mit Bauklötzen geht ohne Strom.'], marke: [213, 312] },
+};
+const W1 = { strom: true, phase: 'raten', q1fertig: false, markiert: new Set(), info: null, ereignis: null, tabletGetippt: false };
+const SZENE_HAUS = `
+<svg viewBox="0 0 1000 640" role="img" aria-label="Ein Haus mit Geräten. Tippe die Dinge an.">
+<defs>
+  <linearGradient id="w1h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16224a"/><stop offset="1" stop-color="#3a5488"/></linearGradient>
+  <radialGradient id="w1g"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd76a" stop-opacity=".45"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient>
+  <linearGradient id="w1tv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc8f8"/><stop offset="1" stop-color="#cfefff"/></linearGradient>
+</defs>
+<rect width="1000" height="640" fill="url(#w1h)"/>
+<g fill="#fff" opacity=".8"><circle cx="60" cy="40" r="2"/><circle cx="130" cy="120" r="1.6"/><circle cx="230" cy="60" r="2.2"/><circle cx="380" cy="30" r="1.6"/><circle cx="620" cy="40" r="2"/><circle cx="760" cy="90" r="1.6"/><circle cx="880" cy="40" r="2.4"/><circle cx="960" cy="140" r="1.6"/><circle cx="40" cy="200" r="1.8"/><circle cx="900" cy="250" r="1.4"/></g>
+<circle cx="90" cy="96" r="34" fill="#fff6d6"/><circle cx="104" cy="88" r="30" fill="url(#w1h)"/>
+<rect y="556" width="1000" height="84" fill="#eef4fc"/>
+<path d="M0 560q80-18 160 0t170 0 180 0 170 0 160 0 160 0V640H0Z" fill="#fff"/>
+<!-- Strommast und Leitung -->
+<rect x="966" y="170" width="12" height="390" fill="#7a5a3a"/><rect x="944" y="178" width="56" height="9" rx="3" fill="#7a5a3a"/>
+<path id="w1leitung" d="M972 182 Q930 205 900 300" fill="none" stroke="#2a2f3f" stroke-width="4"/>
+<path d="M870 372 H832" stroke="#2a2f3f" stroke-width="4"/>
+<g class="leitungsfluss"><circle r="5" fill="#ffc83d"><animateMotion dur="1.4s" repeatCount="indefinite" path="M972 182 Q930 205 900 300"/></circle><circle r="5" fill="#ffc83d"><animateMotion dur="1.4s" begin=".7s" repeatCount="indefinite" path="M972 182 Q930 205 900 300"/></circle></g>
+<!-- Haus -->
+<rect x="690" y="88" width="44" height="90" fill="#8f3f2e"/><rect x="684" y="82" width="56" height="12" rx="4" fill="#fff"/>
+<path d="M140 214 L500 46 L860 214 Z" fill="#b5523b"/>
+<path d="M150 208 L500 52 L850 208" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="170" y="200" width="660" height="360" fill="#e7d2b4" stroke="#8f6a4a" stroke-width="8"/>
+<rect class="raum" x="174" y="204" width="322" height="172" fill="#fff1d6"/><rect class="raum" x="504" y="204" width="322" height="172" fill="#eef6ff"/>
+<rect class="raum" x="174" y="384" width="322" height="172" fill="#fff4e0"/><rect class="raum" x="504" y="384" width="322" height="172" fill="#f6fbf0"/>
+<path d="M170 380 H830 M500 200 V560" stroke="#8f6a4a" stroke-width="8"/>
+<rect x="200" y="222" width="72" height="54" rx="4" fill="#2a3e6e" stroke="#8f6a4a" stroke-width="5"/><path d="M236 222V276M200 249H272" stroke="#8f6a4a" stroke-width="3"/>
+<rect x="730" y="402" width="80" height="54" rx="4" fill="#2a3e6e" stroke="#8f6a4a" stroke-width="5"/><path d="M770 402V456M730 429H810" stroke="#8f6a4a" stroke-width="3"/>
+<!-- Kinderzimmer: Musikbox, Tablet, Teddy, Bauklötze -->
+<g class="ding" data-ding="radio" tabindex="0" role="button" aria-label="Musikbox">
+  <rect class="treffer" x="300" y="200" width="96" height="72" rx="10"/>
+  <rect x="300" y="262" width="96" height="8" fill="#a77b52"/><rect x="316" y="226" width="62" height="36" rx="8" fill="#3d6fb6"/>
+  <circle cx="333" cy="244" r="9" fill="#1b2745"/><circle cx="361" cy="244" r="9" fill="#1b2745"/>
+  <g class="noten" fill="#ffc83d"><path d="M384 222v-18l12-3v16" stroke="#ffc83d" stroke-width="3" fill="none"/><circle cx="381" cy="223" r="4"/><circle cx="393" cy="218" r="4"/></g>
+</g>
+<g class="ding" data-ding="tablet" tabindex="0" role="button" aria-label="Tablet">
+  <rect class="treffer" x="296" y="292" width="160" height="86" rx="10"/>
+  <rect x="296" y="330" width="116" height="10" fill="#a77b52"/><rect x="302" y="340" width="8" height="36" fill="#a77b52"/><rect x="398" y="340" width="8" height="36" fill="#a77b52"/>
+  <rect x="320" y="298" width="64" height="32" rx="4" fill="#1b2745"/><rect class="tablet-bild" x="324" y="302" width="56" height="24" fill="#7fc8f8"/>
+  <rect class="akku" x="330" y="318" width="26" height="5" rx="1" fill="#2f8a5a"/>
+  <path class="leuchtet" d="M366 306l-5 8h4l-2 7 6-9h-4Z" fill="#ffc83d"/>
+  <path d="M384 318 C420 318 424 350 442 350" fill="none" stroke="#4a5a80" stroke-width="3"/><rect x="440" y="342" width="14" height="16" rx="2" fill="#fff" stroke="#8d9bb5" stroke-width="2"/>
+</g>
+<g class="ding" data-ding="teddy" tabindex="0" role="button" aria-label="Teddy">
+  <rect class="treffer" x="416" y="282" width="80" height="96" rx="10"/>
+  <rect x="420" y="344" width="74" height="22" rx="6" fill="#6a8fd6"/><rect x="486" y="318" width="8" height="48" rx="3" fill="#4f6fb5"/>
+  <circle cx="452" cy="330" r="15" fill="#b8834e"/><circle cx="452" cy="309" r="11" fill="#b8834e"/><circle cx="443" cy="300" r="4.5" fill="#b8834e"/><circle cx="461" cy="300" r="4.5" fill="#b8834e"/>
+  <circle cx="448" cy="307" r="1.6" fill="#1b2745"/><circle cx="456" cy="307" r="1.6" fill="#1b2745"/><ellipse cx="452" cy="313" rx="3" ry="2" fill="#7a4f27"/>
+</g>
+<g class="ding" data-ding="bauklotz" tabindex="0" role="button" aria-label="Bauklötze">
+  <rect class="treffer" x="184" y="300" width="64" height="78" rx="8"/>
+  <rect x="190" y="348" width="24" height="26" fill="#d4463f"/><rect x="216" y="348" width="24" height="26" fill="#ffc83d"/><rect x="203" y="322" width="24" height="26" fill="#2f8a5a"/>
+</g>
+<!-- Waschküche: Waschmaschine, Bücherregal -->
+<g class="ding" data-ding="waschmaschine" tabindex="0" role="button" aria-label="Waschmaschine">
+  <rect class="treffer" x="530" y="250" width="116" height="128" rx="10"/>
+  <rect x="540" y="274" width="96" height="100" rx="8" fill="#fdfdfd" stroke="#8d9bb5" stroke-width="4"/><rect x="540" y="274" width="96" height="18" rx="6" fill="#dfe6ef"/>
+  <circle class="leuchtet" cx="624" cy="283" r="4" fill="#2f8a5a"/>
+  <circle cx="588" cy="330" r="30" fill="#cfe6f7" stroke="#8d9bb5" stroke-width="6"/>
+  <g class="trommel"><ellipse cx="578" cy="322" rx="10" ry="6" fill="#d4463f"/><ellipse cx="598" cy="340" rx="11" ry="6" fill="#3d6fb6"/><ellipse cx="596" cy="318" rx="6" ry="5" fill="#ffc83d"/></g>
+</g>
+<g class="ding" data-ding="buch" tabindex="0" role="button" aria-label="Bücher">
+  <rect class="treffer" x="680" y="196" width="112" height="70" rx="8"/>
+  <rect x="680" y="254" width="110" height="8" fill="#a77b52"/>
+  <rect x="690" y="216" width="14" height="38" fill="#3d6fb6"/><rect x="706" y="222" width="12" height="32" fill="#d4463f"/><rect x="720" y="212" width="16" height="42" fill="#2f8a5a"/><rect x="738" y="224" width="12" height="30" fill="#ffc83d"/><rect x="752" y="232" width="30" height="22" fill="#8e5bd8" transform="rotate(-12 767 243)"/>
+</g>
+<!-- Wohnzimmer: Lampe, Fernseher, Baum mit Lichterkette, Kerze -->
+<g class="ding" data-ding="lampe" tabindex="0" role="button" aria-label="Lampe">
+  <rect class="treffer" x="262" y="384" width="76" height="66" rx="8"/>
+  <path d="M300 384V410" stroke="#4a5a80" stroke-width="3"/><path d="M276 430 L324 430 L314 410 L286 410 Z" fill="#d4463f"/>
+  <circle cx="300" cy="436" r="8" fill="#9aa3b5"/><circle class="leuchtet" cx="300" cy="436" r="8" fill="#fff3c4"/>
+</g>
+<circle class="leuchtet schein" cx="300" cy="452" r="92" fill="url(#w1g)" pointer-events="none"/>
+<g class="ding" data-ding="fernseher" tabindex="0" role="button" aria-label="Fernseher">
+  <rect class="treffer" x="326" y="452" width="122" height="104" rx="8"/>
+  <rect x="330" y="520" width="116" height="36" fill="#a77b52"/><rect x="342" y="460" width="92" height="58" rx="6" fill="#1b2745"/>
+  <rect class="tv-bild" x="348" y="466" width="80" height="46" fill="url(#w1tv)"/>
+  <g class="tv-inhalt"><circle cx="372" cy="500" r="9" fill="#fff"/><circle cx="372" cy="486" r="6" fill="#fff"/><path d="M372 486l6 2-6 1Z" fill="#f59e0b"/><circle cx="406" cy="478" r="7" fill="#ffc83d"/></g>
+</g>
+<g class="ding" data-ding="lichterkette" tabindex="0" role="button" aria-label="Weihnachtsbaum mit Lichterkette">
+  <rect class="treffer" x="412" y="388" width="88" height="168" rx="8"/>
+  <path d="M460 396 L492 452 L428 452Z M460 422 L498 492 L422 492Z M460 454 L504 532 L416 532Z" fill="#2f8a5a"/>
+  <rect x="452" y="532" width="16" height="22" fill="#7a5a3a"/>
+  <path d="M460 388l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7Z" fill="#ffc83d"/>
+  <path d="M440 444 Q460 452 482 440 M432 482 Q460 492 488 478 M426 520 Q460 530 494 516" fill="none" stroke="#1f5e3d" stroke-width="2"/>
+  <g class="lichter"><circle class="lk" cx="444" cy="446" r="4" fill="#ffc83d"/><circle class="lk" cx="462" cy="449" r="4" fill="#ff5a4a" style="animation-delay:.3s"/><circle class="lk" cx="478" cy="443" r="4" fill="#7fc8f8" style="animation-delay:.6s"/>
+  <circle class="lk" cx="438" cy="485" r="4" fill="#7fc8f8" style="animation-delay:.2s"/><circle class="lk" cx="456" cy="489" r="4" fill="#ffc83d" style="animation-delay:.5s"/><circle class="lk" cx="474" cy="487" r="4" fill="#ff5a4a" style="animation-delay:.8s"/>
+  <circle class="lk" cx="432" cy="522" r="4" fill="#ff5a4a" style="animation-delay:.4s"/><circle class="lk" cx="452" cy="527" r="4" fill="#7fc8f8" style="animation-delay:.1s"/><circle class="lk" cx="472" cy="526" r="4" fill="#ffc83d" style="animation-delay:.7s"/><circle class="lk" cx="490" cy="519" r="4" fill="#7fc8f8" style="animation-delay:.9s"/></g>
+</g>
+<g class="ding" data-ding="kerze" tabindex="0" role="button" aria-label="Kerze">
+  <rect class="treffer" x="186" y="460" width="66" height="96" rx="8"/>
+  <rect x="190" y="520" width="58" height="8" fill="#a77b52"/><rect x="196" y="528" width="6" height="28" fill="#a77b52"/><rect x="236" y="528" width="6" height="28" fill="#a77b52"/>
+  <rect x="200" y="486" width="14" height="34" rx="2" fill="#fdfdfd" stroke="#d4463f" stroke-width="2"/>
+  <path class="flamme" d="M207 466c6 7 6 13 0 17-6-4-6-10 0-17Z" fill="#ffb02e"/>
+</g>
+<!-- Küche: Kühlschrank, Herd, Wasserkocher -->
+<g class="ding" data-ding="kuehlschrank" tabindex="0" role="button" aria-label="Kühlschrank">
+  <rect class="treffer" x="514" y="390" width="88" height="166" rx="8"/>
+  <rect x="520" y="396" width="74" height="156" rx="8" fill="#f7fbff" stroke="#8d9bb5" stroke-width="4"/><path d="M520 448H594" stroke="#8d9bb5" stroke-width="3"/>
+  <rect x="580" y="408" width="5" height="26" rx="2" fill="#8d9bb5"/><rect x="580" y="462" width="5" height="40" rx="2" fill="#8d9bb5"/>
+  <g class="kuehl" stroke="#7fb5e0" stroke-width="3" stroke-linecap="round"><path d="M548 492v28M534 506h28M538 496l20 20M558 496l-20 20"/></g>
+  <g class="summen" fill="none" stroke="#7fb5e0" stroke-width="2.5" stroke-linecap="round"><path d="M600 410q6 6 0 12M606 404q10 12 0 24"/></g>
+</g>
+<g class="ding" data-ding="herd" tabindex="0" role="button" aria-label="Herd">
+  <rect class="treffer" x="608" y="430" width="100" height="126" rx="8"/>
+  <rect x="612" y="476" width="92" height="76" rx="6" fill="#e9eef5" stroke="#8d9bb5" stroke-width="4"/><rect x="624" y="500" width="68" height="34" rx="4" fill="#2a3552"/>
+  <rect x="612" y="466" width="92" height="10" rx="3" fill="#1b2745"/>
+  <ellipse class="platte" cx="636" cy="467" rx="16" ry="3.5" fill="#ff5a3c"/><ellipse class="platte" cx="682" cy="467" rx="16" ry="3.5" fill="#ff5a3c"/>
+  <rect x="664" y="440" width="38" height="24" rx="4" fill="#8d9bb5"/><rect x="660" y="438" width="46" height="5" rx="2" fill="#4a5a80"/>
+  <g class="dampf2" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M676 432q-5-6 0-12t0-12M690 432q-5-6 0-12"/></g>
+</g>
+<g class="ding" data-ding="wasserkocher" tabindex="0" role="button" aria-label="Wasserkocher">
+  <rect class="treffer" x="712" y="404" width="116" height="152" rx="8"/>
+  <rect x="716" y="500" width="110" height="56" fill="#a77b52"/><rect x="712" y="494" width="118" height="8" rx="3" fill="#e9eef5"/>
+  <path d="M746 492 L742 456 Q762 444 782 456 L778 492 Z" fill="#d4463f"/><path d="M782 462q14 2 10 22l-12 2" fill="none" stroke="#9c2c27" stroke-width="5"/><rect x="740" y="488" width="44" height="6" rx="2" fill="#1b2745"/>
+  <circle class="leuchtet" cx="752" cy="484" r="3" fill="#ffc83d"/>
+  <g class="dampf" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M756 440q-6-6 0-12t0-12M770 440q-6-6 0-12t0-12"/></g>
+</g>
+<rect id="w1dunkel" x="174" y="204" width="652" height="352" fill="#0a1330" pointer-events="none"/>
+<circle class="kerzen-schein" cx="207" cy="480" r="70" fill="url(#w1g)" pointer-events="none"/>
+<!-- Hauptschalter -->
+<g class="klick" id="w1schalter" tabindex="0" role="button" aria-label="Hauptschalter: Strom an oder aus">
+  <rect class="treffer" x="846" y="292" width="108" height="150" rx="14"/>
+  <rect x="856" y="300" width="88" height="134" rx="14" fill="#e3eef8" stroke="#4a5a80" stroke-width="4"/>
+  <path d="M900 300V284" stroke="#2a2f3f" stroke-width="4"/>
+  <rect x="886" y="324" width="28" height="80" rx="14" fill="#c9dcee"/>
+  <g id="w1hebel"><rect x="880" y="324" width="40" height="34" rx="12" fill="#2f8a5a"/></g>
+  <text id="w1schalterText" x="900" y="426" text-anchor="middle" font-size="18" font-weight="800" fill="#1b2745">AN</text>
+  <path d="M893 315l-5 8h4l-2 7 6-9h-4Z" fill="#ffc83d"/>
+</g>
+<g id="w1marken"></g>
+</svg>`;
+function weltOhneStrom(main) {
+  const st = W1;
+  const buehne = h('div', { class: 'buehne w1', html: SZENE_HAUS });
+  const svg = buehne.firstElementChild;
+  const pult = h('div', { class: 'pult' });
+  main.append(h('div', { class: 'welt' }, buehne, pult));
+
+  const stilHaus = () => {
+    buehne.classList.toggle('aus', !st.strom);
+    $('#w1hebel', svg).setAttribute('transform', st.strom ? '' : 'translate(0 46)');
+    $('#w1hebel rect', svg).setAttribute('fill', st.strom ? '#2f8a5a' : '#d4463f');
+    $('#w1schalterText', svg).textContent = st.strom ? 'AN' : 'AUS';
+  };
+  function marken() {
+    const g = $('#w1marken', svg);
+    g.replaceChildren();
+    for (const [id, d] of Object.entries(DINGE)) {
+      const [x, y] = d.marke;
+      if (st.phase === 'raten' && st.markiert.has(id)) {
+        g.append(s('g', { 'pointer-events': 'none' }, s('circle', { cx: x, cy: y, r: 17, fill: '#ffc83d', stroke: '#fff', 'stroke-width': 4 }), s('text', { x, y: y + 7, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 900, fill: '#1b2745' }, '?')));
+      } else if (st.phase !== 'raten') {
+        const gefunden = st.markiert.has(id) && d.strom;
+        g.append(s('g', { 'pointer-events': 'none', transform: `translate(${x - 17} ${y - 17}) scale(.72)` },
+          s('circle', { cx: 24, cy: 24, r: 22, fill: d.strom ? (gefunden ? '#ffc83d' : '#fff3c4') : '#def2e6', stroke: d.strom ? '#f59e0b' : '#2f8a5a', 'stroke-width': 4 }),
+          d.strom ? s('path', { d: 'M27 8 14 27h10l-3 14 14-19H25Z', fill: '#1b2745' }) : s('path', { d: 'M14 25l7 7 13-15', fill: 'none', stroke: '#2f8a5a', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })));
+      }
+    }
+  }
+  const infoKarte = h('section', { class: 'karte' });
+  function info() {
+    infoKarte.replaceChildren();
+    const d = st.info && DINGE[st.info];
+    if (!d) { infoKarte.append(h('h3', {}, icoEl('hand'), T('Tippe etwas im Haus an!', 'Tippe ein Ding im Haus an.')), text(T('Was braucht Strom? Was nicht?', 'Finde heraus, welche Dinge elektrische Energie brauchen.'))); return; }
+    infoKarte.append(h('h3', {}, icoEl(d.strom ? 'blitz' : 'haken'), TT(d.name), h('span', { class: 'klein' }, d.strom ? T(' · braucht Strom', ' · braucht elektrische Energie') : T(' · ohne Strom', ' · ohne Strom'))));
+    infoKarte.append(text(TT(d.text)));
+    if (st.info === 'tablet' && !st.strom) infoKarte.append(h('p', { class: 'hinweis warm' }, T('Der Akku wird jetzt nicht mehr geladen.', 'Ohne Strom aus der Steckdose wird der Akku nicht mehr geladen – er wird langsam leer.')));
+  }
+  const schalterKarte = h('section', { class: 'karte' });
+  function schalterZeichnen() {
+    schalterKarte.replaceChildren(
+      h('h3', {}, icoEl('schalter'), T('Hauptschalter', 'Hauptschalter (Sicherung)')),
+      h('div', { class: 'reihe' }, h('button', { class: 'knopf ' + (st.strom ? 'rot' : 'gruen'), type: 'button', onclick: umschalten }, icoEl('blitz'), st.strom ? T('Strom aus', 'Strom ausschalten') : T('Strom an', 'Strom einschalten'))),
+      h('p', { class: 'klein' }, T('Du kannst auch den Schalter am Haus antippen.', 'Der Hauptschalter trennt das ganze Haus vom Stromnetz.')));
+  }
+  function umschalten() {
+    st.strom = !st.strom;
+    st.ereignis = st.strom ? 'an' : 'aus';
+    if (st.phase === 'raten' && !st.strom) st.phase = 'ergebnis';
+    stilHaus(); schalterZeichnen(); marken(); info(); ratekarte(); if (pultQ) pultQ.pruefen();
+    if (st.phase === 'ergebnis' && !st.strom && !zustand.sterne.has('ohne-strom:raten')) {
+      spaeter(() => sternVergeben('ohne-strom:raten', T('Toll geforscht!', 'Super beobachtet!')), 900);
+    }
+  }
+  // Forscherfrage 1: Dinge markieren, dann Strom aus
+  const rate = h('section', { class: 'karte forscher', 'aria-live': 'polite' });
+  function ratekarte() {
+    rate.replaceChildren(h('div', { class: 'forscher-kopf' }, icoEl('lupe'), T('Forscherfrage', 'Forscherfrage 1')));
+    if (st.phase === 'raten') {
+      rate.append(text(T('Was braucht Strom? Tippe alles an!', 'Welche Dinge brauchen Strom? Markiere sie im Haus.'), 'frage'));
+      rate.append(h('p', { class: 'klein' }, T(`Markiert: ${st.markiert.size}`, `Markiert: ${st.markiert.size} Dinge. Dann schalte den Strom aus und prüfe!`)));
+      rate.append(h('div', { class: 'reihe' }, h('button', { class: 'knopf an', type: 'button', disabled: st.markiert.size ? null : true, onclick: () => { if (st.strom) umschalten(); } }, icoEl('blitz'), T('Fertig! Strom aus!', 'Fertig – jetzt Strom ausschalten'))));
+    } else {
+      const strom = Object.entries(DINGE).filter(([, d]) => d.strom).map(([id]) => id);
+      const gefunden = strom.filter((id) => st.markiert.has(id)).length;
+      rate.append(h('p', { class: 'lob' }, icoEl('haken'), T(`Du hast ${gefunden} von ${strom.length} gefunden!`, `Du hast ${gefunden} von ${strom.length} Strom-Dingen gefunden!`)));
+      rate.append(text(T('Alles mit dem gelben Blitz braucht Strom. Ohne Strom geht es nicht mehr.', 'Alles mit Blitz braucht elektrische Energie. Ohne Strom bleiben diese Geräte dunkel und still – nur das Tablet läuft mit seinem Akku noch eine Weile.')));
+      rate.append(h('div', { class: 'reihe' },
+        h('button', { class: 'knopf', type: 'button', onclick: () => { st.phase = 'raten'; st.markiert.clear(); if (!st.strom) { st.strom = true; stilHaus(); schalterZeichnen(); } marken(); ratekarte(); } }, icoEl('nochmal'), T('Nochmal', 'Noch einmal markieren')),
+        h('button', { class: 'knopf an', type: 'button', onclick: () => { st.q1fertig = true; ratekarte(); } }, T('Nächste Frage', 'Nächste Forscherfrage'), icoEl('pfeil'))));
+    }
+    rate.hidden = !!st.q1fertig;
+    if (pultQ) pultQ.el.hidden = !st.q1fertig;
+  }
+  const fragen = [
+    { id: 'kerze', frage: ['Was leuchtet noch, wenn der Strom weg ist?', 'Was leuchtet noch, wenn der Strom ausfällt?'],
+      antworten: [{ wert: 'lampe', text: ['Lampe', 'Lampe'], ico: 'lampe' }, { wert: 'kerze', text: ['Kerze', 'Kerze'], ico: 'kerze' }, { wert: 'fernseher', text: ['Fernseher', 'Fernseher'], ico: 'fernseher' }],
+      aufgabe: ['Schalte den Strom aus und schau genau!', 'Schalte den Hauptschalter aus und beobachte das Wohnzimmer.'],
+      start: () => { st.ereignis = null; }, pruefe: () => st.ereignis === 'aus' && !st.strom, richtig: 'kerze',
+      ergebnis: ['Die Kerze! Sie brennt mit Feuer, nicht mit Strom.', 'Nur die Kerze leuchtet. Ihr Licht kommt aus Feuer – also aus chemischer Energie, nicht aus Strom.'] },
+    { id: 'akku', frage: ['Geht das Tablet ohne Strom noch?', 'Funktioniert das Tablet, wenn der Strom im Haus weg ist?'],
+      antworten: [{ wert: 'ja', text: ['Ja', 'Ja, eine Weile'], ico: 'ja' }, { wert: 'nein', text: ['Nein', 'Nein, sofort aus'], ico: 'nein' }],
+      aufgabe: ['Strom aus – dann tippe aufs Tablet!', 'Schalte den Strom aus und tippe danach auf das Tablet.'],
+      start: () => { st.tabletGetippt = false; }, pruefe: () => !st.strom && st.tabletGetippt, richtig: 'ja',
+      ergebnis: ['Ja, eine Weile! Das Tablet hat einen Akku. Aber er wird nicht mehr geladen.', 'Ja, eine Weile: Der Akku speichert elektrische Energie. Ohne Steckdose wird er aber nicht mehr geladen und ist irgendwann leer.'] },
+  ];
+  const pultQ = forscherPult('ohne-strom', fragen);
+  pult.append(rate, pultQ.el, schalterKarte, infoKarte);
+  for (const g of svg.querySelectorAll('.ding')) {
+    const tippen = () => {
+      const id = g.dataset.ding;
+      st.info = id;
+      if (id === 'tablet') st.tabletGetippt = true;
+      if (st.phase === 'raten') { if (st.markiert.has(id)) st.markiert.delete(id); else st.markiert.add(id); ratekarte(); }
+      marken(); info(); pultQ.pruefen();
+    };
+    g.addEventListener('click', tippen);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tippen(); } });
+  }
+  const sch = $('#w1schalter', svg);
+  sch.addEventListener('click', umschalten);
+  sch.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); umschalten(); } });
+  stilHaus(); schalterZeichnen(); marken(); info(); ratekarte();
+}
+
+/* ================================================================ Lernwelt 2: Das Stromkreis-Labor ================================================================ */
+const WIDERSTAENDE = [
+  { ohm: 100, text: '100 Ω', baender: ['#7a4a25', '#1b1b1b', '#7a4a25'] },
+  { ohm: 220, text: '220 Ω', baender: ['#d4463f', '#d4463f', '#7a4a25'] },
+  { ohm: 470, text: '470 Ω', baender: ['#f2c230', '#8e5bd8', '#7a4a25'] },
+  { ohm: 1000, text: '1 kΩ', baender: ['#7a4a25', '#1b1b1b', '#d4463f'] },
+  { ohm: 4700, text: '4,7 kΩ', baender: ['#f2c230', '#8e5bd8', '#d4463f'] },
+];
+const SPANNUNG = 4.5, LED_SPANNUNG = 2.0;     // Flachbatterie 4,5 V, rote LED ≈ 2 V
+const MATERIAL = {
+  kupfer: { leitet: true, metall: true, name: ['Kupfer', 'Kupferdraht'], bild: '<path d="M452 522c10-14 18 14 28 0s18 14 28 0 18 14 28 0 10 8 14 0" fill="none" stroke="#c7743b" stroke-width="7" stroke-linecap="round"/>' },
+  klammer: { leitet: true, metall: true, name: ['Büroklammer', 'Büroklammer (Eisen)'], bild: '<path d="M456 514h76a8 8 0 0 1 0 16h-66a5 5 0 0 1 0-10h58" fill="none" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round"/>' },
+  alu: { leitet: true, metall: true, name: ['Alufolie', 'Alufolie (Aluminium)'], bild: '<path d="M452 512l14 4 12-5 14 6 12-4 14 5 12-4 14 4v18l-14-3-12 4-14-5-12 4-14-4-12 4-14-4Z" fill="#d7dde6" stroke="#9aa3b5" stroke-width="2"/>' },
+  holz: { leitet: false, metall: false, name: ['Holz', 'Holzstab'], bild: '<rect x="450" y="512" width="100" height="18" rx="6" fill="#b07a45"/><path d="M460 518h30M500 524h36" stroke="#7a4f27" stroke-width="2" stroke-linecap="round"/>' },
+  plastik: { leitet: false, metall: false, name: ['Plastik', 'Kunststofflineal'], bild: '<rect x="450" y="510" width="100" height="22" rx="3" fill="#7fc8f8" stroke="#3d6fb6" stroke-width="2"/><path d="M462 510v8M474 510v5M486 510v8M498 510v5M510 510v8M522 510v5M534 510v8" stroke="#3d6fb6" stroke-width="2"/>' },
+  gummi: { leitet: false, metall: false, name: ['Gummi', 'Radiergummi'], bild: '<rect x="462" y="508" width="76" height="26" rx="6" fill="#ff8fb1"/><rect x="462" y="508" width="30" height="26" rx="6" fill="#3d6fb6"/>' },
+};
+const W2 = { schalter: true, ledUm: false, r: 1, material: 'kupfer', fehlend: new Set(), getestet: new Set(), ereignis: null };
+const KREIS = [[150, 270], [150, 140], [330, 140], [430, 140], [560, 140], [700, 140], [850, 140], [850, 270], [878, 316], [878, 344], [850, 390], [850, 520], [560, 520], [440, 520], [150, 520], [150, 390], [150, 270]];
+const KABEL = { w1: 'M150 270V140H330', w2: 'M430 140H560', w3: 'M700 140H850V270', w4: 'M850 390V520H560', w5: 'M440 520H150V390' };
+function strecke(punkte) {
+  const l = [0];
+  for (let i = 1; i < punkte.length; i++) l.push(l[i - 1] + Math.hypot(punkte[i][0] - punkte[i - 1][0], punkte[i][1] - punkte[i - 1][1]));
+  return { punkte, l, gesamt: l[l.length - 1] };
+}
+function punktAuf(k, d) {
+  d = ((d % k.gesamt) + k.gesamt) % k.gesamt;
+  let i = 1; while (i < k.l.length - 1 && k.l[i] < d) i++;
+  const a = k.punkte[i - 1], b = k.punkte[i], t = (d - k.l[i - 1]) / ((k.l[i] - k.l[i - 1]) || 1);
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+}
+function kreisZustand() {
+  const st = W2;
+  if (st.fehlend.size) return { fliesst: false, grund: 'kabel' };
+  if (!st.schalter) return { fliesst: false, grund: 'schalter' };
+  if (!MATERIAL[st.material].leitet) return { fliesst: false, grund: 'nichtleiter' };
+  if (st.ledUm) return { fliesst: false, grund: 'led' };
+  const I = (SPANNUNG - LED_SPANNUNG) / WIDERSTAENDE[st.r].ohm;
+  return { fliesst: true, I, hell: Math.min(1, Math.pow(I / 0.02, 0.6)) };
+}
+const SZENE_LABOR = `
+<svg viewBox="0 0 1000 640" role="img" aria-label="Stromkreis mit Batterie, Schalter, Widerstand, LED und Prüfstelle">
+<defs>
+  <radialGradient id="w2g"><stop offset="0" stop-color="#ffe9a8" stop-opacity="1"/><stop offset=".35" stop-color="#ff6a4a" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a4a" stop-opacity="0"/></radialGradient>
+  <pattern id="w2raster" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#dbe7f3" stroke-width="1.5"/></pattern>
+</defs>
+<rect width="1000" height="640" fill="#f7fbff"/><rect width="1000" height="640" fill="url(#w2raster)"/>
+<g id="w2kabel" fill="none" stroke="#c7743b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"></g>
+<g id="w2luecken"></g>
+<!-- Batterie -->
+<g id="w2batt">
+  <rect x="104" y="262" width="92" height="136" rx="16" fill="#2f8a5a"/><rect x="104" y="262" width="92" height="46" rx="16" fill="#ffc83d"/><rect x="104" y="290" width="92" height="18" fill="#ffc83d"/>
+  <rect x="134" y="250" width="32" height="14" rx="3" fill="#8d9bb5"/>
+  <text x="150" y="294" text-anchor="middle" font-size="34" font-weight="900" fill="#1b2745">+</text>
+  <text x="150" y="388" text-anchor="middle" font-size="40" font-weight="900" fill="#fff">−</text>
+  <text id="w2volt" x="150" y="346" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">4,5 V</text>
+</g>
+<!-- Schalter -->
+<g class="klick" id="w2schalter" tabindex="0" role="button" aria-label="Schalter öffnen oder schließen">
+  <rect class="treffer" x="300" y="66" width="164" height="110" rx="16"/>
+  <rect x="316" y="150" width="132" height="16" rx="6" fill="#c9dcee"/>
+  <circle cx="330" cy="140" r="11" fill="#4a5a80"/><circle cx="430" cy="140" r="11" fill="#4a5a80"/>
+  <g id="w2hebel"><path d="M330 140H432" stroke="#9aa3b5" stroke-width="10" stroke-linecap="round"/><circle cx="418" cy="140" r="10" fill="#d4463f"/></g>
+  <circle cx="330" cy="140" r="6" fill="#fff"/>
+  <text id="w2schalterText" x="380" y="96" text-anchor="middle" font-size="20" font-weight="800" fill="#4a5a80">Schalter</text>
+</g>
+<!-- Widerstand -->
+<g id="w2widerstand">
+  <path d="M560 140H580M680 140H700" stroke="#9aa3b5" stroke-width="5"/>
+  <rect x="578" y="118" width="104" height="44" rx="20" fill="#e8c99a"/>
+  <g id="w2baender"></g>
+  <text id="w2ohm" x="630" y="200" text-anchor="middle" font-size="20" font-weight="800" fill="#4a5a80"></text>
+</g>
+<!-- LED -->
+<circle id="w2glow" cx="905" cy="330" r="110" fill="url(#w2g)" opacity="0" pointer-events="none"/>
+<g class="klick" id="w2led" tabindex="0" role="button" aria-label="LED umdrehen">
+  <rect class="treffer" x="836" y="262" width="110" height="136" rx="16"/>
+  <g id="w2ledform">
+    <path d="M850 270V292L878 318" fill="none" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M850 390V366L878 344" fill="none" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="874" y="304" width="9" height="52" rx="2" fill="#a83228"/>
+    <path id="w2kuppel" d="M882 308H900A22 22 0 0 1 900 352H882Z" fill="#7a2a2a"/>
+    <path d="M878 302v8" stroke="#a83228" stroke-width="0"/>
+  </g>
+  <text id="w2bein" x="812" y="300" text-anchor="end" font-size="18" font-weight="800" fill="#4a5a80"></text>
+</g>
+<!-- Prüfstelle -->
+<g id="w2pruef">
+  <rect x="420" y="476" width="160" height="90" rx="18" fill="#fff" stroke="#c9dcee" stroke-width="3" stroke-dasharray="8 6"/>
+  <g id="w2mat"></g>
+  <path d="M430 520h22M548 520h22" stroke="#1b2745" stroke-width="8" stroke-linecap="round"/>
+  <text x="500" y="596" text-anchor="middle" font-size="20" font-weight="800" fill="#4a5a80">Prüfstelle</text>
+</g>
+<g id="w2punkte"></g>
+</svg>`;
+function weltLabor(main) {
+  const st = W2;
+  const buehne = h('div', { class: 'buehne', html: SZENE_LABOR });
+  const svg = buehne.firstElementChild;
+  const pult = h('div', { class: 'pult' });
+  main.append(h('div', { class: 'welt' }, buehne, pult));
+  const k = strecke(KREIS);
+  const N = 30, punkte = [];
+  for (let i = 0; i < N; i++) { const c = s('circle', { r: 6.5, fill: '#ffc83d', stroke: '#fff', 'stroke-width': 2 }); $('#w2punkte', svg).append(c); punkte.push(c); }
+  let versatz = 0;
+
+  function zeichneKreis() {
+    const kabel = $('#w2kabel', svg); kabel.replaceChildren();
+    for (const [id, d] of Object.entries(KABEL)) if (!st.fehlend.has(id)) kabel.append(s('path', { d }));
+    const lu = $('#w2luecken', svg); lu.replaceChildren();
+    for (const id of st.fehlend) {
+      const m = { w2: [495, 140], w4: [850, 455] }[id];
+      const g = s('g', { class: 'klick', tabindex: 0, role: 'button', 'aria-label': 'Kabel einsetzen' },
+        s('path', { d: KABEL[id], fill: 'none', stroke: '#c9dcee', 'stroke-width': 11, 'stroke-dasharray': '4 14', 'stroke-linecap': 'round' }),
+        s('circle', { class: 'puls', cx: m[0], cy: m[1], r: 26, fill: '#ffc83d', stroke: '#fff', 'stroke-width': 4 }),
+        s('path', { d: `M${m[0] - 11} ${m[1]}h22M${m[0]} ${m[1] - 11}v22`, stroke: '#1b2745', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+      const setzen = () => { st.fehlend.delete(id); st.ereignis = 'kabel'; alles(); };
+      g.addEventListener('click', setzen);
+      g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setzen(); } });
+      lu.append(g);
+    }
+    $('#w2hebel', svg).setAttribute('transform', st.schalter ? '' : 'rotate(-32 330 140)');
+    $('#w2schalterText', svg).textContent = st.schalter ? T('zu', 'geschlossen') : T('offen', 'offen');
+    const w = WIDERSTAENDE[st.r];
+    $('#w2baender', svg).replaceChildren(...w.baender.map((c, i) => s('rect', { x: 596 + i * 18, y: 118, width: 10, height: 44, fill: c })), s('rect', { x: 656, y: 118, width: 8, height: 44, fill: '#c9a227' }));
+    $('#w2ohm', svg).textContent = gross() ? `Widerstand ${w.text}` : 'Widerstand';
+    $('#w2ledform', svg).setAttribute('transform', st.ledUm ? 'translate(0 660) scale(1 -1)' : '');
+    const bein = $('#w2bein', svg);
+    bein.textContent = gross() ? 'langes Bein (+)' : 'langes Bein';
+    bein.setAttribute('y', st.ledUm ? 372 : 300);
+    $('#w2volt', svg).textContent = gross() ? '4,5 V' : '';
+    $('#w2mat', svg).innerHTML = MATERIAL[st.material].bild;
+    const z = kreisZustand();
+    $('#w2glow', svg).setAttribute('opacity', z.fliesst ? z.hell.toFixed(2) : '0');
+    const hell = z.fliesst ? z.hell : 0;
+    $('#w2kuppel', svg).setAttribute('fill', `rgb(${Math.round(122 + 133 * hell)},${Math.round(42 + 70 * hell)},${Math.round(42 + 40 * hell)})`);
+    for (const p of punkte) p.setAttribute('opacity', z.fliesst ? '1' : '.35');
+  }
+  schleife((dt) => {
+    const z = kreisZustand();
+    if (z.fliesst) versatz += dt * (25 + z.I * 1000 * 7.5);      // Tempo wächst mit der Stromstärke
+    punkte.forEach((p, i) => { const [x, y] = punktAuf(k, versatz + (i * k.gesamt) / N); p.setAttribute('cx', x.toFixed(1)); p.setAttribute('cy', y.toFixed(1)); });
+  });
+
+  const erklaerung = h('section', { class: 'karte' });
+  function erklaeren() {
+    const z = kreisZustand();
+    const r = WIDERSTAENDE[st.r];
+    const texte = {
+      kabel: [T('Hier fehlt ein Kabel. Der Kreis hat eine Lücke.', 'Es fehlt eine Verbindung. Der Stromkreis ist nicht geschlossen – es fließt kein Strom.'), 'kabel'],
+      schalter: [T('Der Schalter ist offen. Der Strom kann nicht fließen.', 'Der Schalter ist offen und unterbricht den Stromkreis. Nirgends fließt Strom – auch nicht vor dem Schalter.'), 'schalter'],
+      nichtleiter: [T(`${TT(MATERIAL[st.material].name)} lässt den Strom nicht durch.`, `${TT(MATERIAL[st.material].name)} ist ein Nichtleiter (Isolator). Er unterbricht den Stromkreis.`), 'holz'],
+      led: [T('Die LED ist falsch herum. Dreh sie um!', 'Die LED steckt falsch herum. Eine LED lässt Strom nur in eine Richtung durch: Das lange Bein (Anode) gehört zum Pluspol.'), 'led'],
+    };
+    erklaerung.replaceChildren();
+    if (z.fliesst) {
+      erklaerung.append(h('h3', {}, icoEl('heller'), T('Die LED leuchtet!', 'Der Stromkreis ist geschlossen')));
+      erklaerung.append(text(T('Der Kreis ist zu. Der Strom fließt rundherum.', `Strom fließt von Plus durch Schalter, Widerstand und LED zurück zu Minus. Stromstärke etwa ${(z.I * 1000).toLocaleString('de-DE', { maximumFractionDigits: 1 })} mA – ein größerer Widerstand macht sie kleiner.`)));
+    } else {
+      const [t, i] = texte[z.grund];
+      erklaerung.append(h('h3', {}, icoEl(i === 'holz' ? 'holz' : i === 'led' ? 'led' : i === 'kabel' ? 'kabel' : 'schalter'), T('Die LED bleibt dunkel', 'Kein Strom')), text(t));
+    }
+    erklaerung.append(h('span', { class: 'modell' }, 'Modell'));
+    erklaerung.append(h('p', { class: 'klein' }, T('Die gelben Punkte zeigen den Strom. Er fließt im ganzen Kreis zugleich und wird nicht verbraucht.',
+      'Die Punkte zeigen den Strom im ganzen Kreis zugleich – er wird nicht verbraucht. Sie laufen von Plus nach Minus (technische Stromrichtung). Die Elektronen selbst wandern andersherum und sehr langsam.')));
+  }
+  const bedienung = h('section', { class: 'karte' });
+  function bedienen() {
+    const w = WIDERSTAENDE[st.r];
+    bedienung.replaceChildren(
+      h('h3', {}, icoEl('hand'), T('Ausprobieren', 'Experimentieren')),
+      h('div', { class: 'reihe' },
+        h('button', { class: 'knopf ' + (st.schalter ? 'an' : ''), type: 'button', onclick: () => { st.schalter = !st.schalter; st.ereignis = 'schalter'; alles(); } }, icoEl('schalter'), st.schalter ? T('Schalter öffnen', 'Schalter öffnen') : T('Schalter schließen', 'Schalter schließen')),
+        h('button', { class: 'knopf', type: 'button', onclick: () => { st.ledUm = !st.ledUm; st.ereignis = 'led'; alles(); } }, icoEl('led'), T('LED umdrehen', 'LED umdrehen'))),
+      h('div', { class: 'reihe' },
+        h('button', { class: 'knopf', type: 'button', 'aria-label': 'Widerstand kleiner', disabled: st.r === 0 ? true : null, onclick: () => { st.r--; st.ereignis = 'widerstand'; alles(); } }, '−'),
+        h('div', { style: 'flex:3 1 8em;text-align:center' },
+          h('div', { class: 'wert' }, T(['kleine', 'kleine', 'mittlere', 'große', 'sehr große'][st.r] + ' Bremse', `Widerstand ${w.text}`)),
+          h('div', { 'aria-hidden': 'true', style: 'display:flex;gap:4px;justify-content:center;margin-top:4px' }, WIDERSTAENDE.map((_, i) => h('i', { style: `width:1.2em;height:.55em;border-radius:4px;background:${i <= st.r ? 'var(--kupfer)' : 'var(--eis-2)'}` })))),
+        h('button', { class: 'knopf', type: 'button', 'aria-label': 'Widerstand größer', disabled: st.r === WIDERSTAENDE.length - 1 ? true : null, onclick: () => { st.r++; st.ereignis = 'widerstand'; alles(); } }, '+')),
+      h('p', { class: 'klein' }, T('Prüfstelle: Was lässt den Strom durch?', 'Prüfstelle: Lege einen Stoff in die Lücke.')),
+      h('div', { class: 'antworten' }, Object.entries(MATERIAL).map(([id, m]) => h('button', {
+        class: 'knopf ' + (st.material === id ? 'an' : ''), type: 'button', onclick: () => { st.material = id; st.getestet.add(id); st.ereignis = 'material'; alles(); },
+      }, h('span', { class: 'ico', html: `<svg viewBox="440 496 120 50" style="width:3.2em;height:1.4em" aria-hidden="true">${m.bild}</svg>` }), TT(m.name)))));
+  }
+  const fragen = [
+    { id: 'schalter', frage: ['Leuchtet die LED, wenn der Schalter offen ist?', 'Leuchtet die LED, wenn du den Schalter öffnest?'],
+      antworten: [{ wert: 'ja', text: ['Ja', 'Ja'], ico: 'ja' }, { wert: 'nein', text: ['Nein', 'Nein'], ico: 'nein' }],
+      start: () => { st.schalter = true; st.fehlend.clear(); st.ereignis = null; }, aufgabe: ['Öffne den Schalter!', 'Öffne den Schalter und beobachte die Punkte.'],
+      pruefe: () => st.ereignis === 'schalter' && !st.schalter, richtig: 'nein',
+      ergebnis: ['Nein. Der Kreis hat jetzt eine Lücke. Der Strom kann nicht fließen.', 'Nein. Der offene Schalter unterbricht den Stromkreis. Alle Punkte bleiben stehen – überall gleichzeitig.'] },
+    { id: 'led', frage: ['Leuchtet die LED, wenn du sie umdrehst?', 'Leuchtet die LED auch, wenn sie andersherum eingebaut ist?'],
+      antworten: [{ wert: 'ja', text: ['Ja', 'Ja'], ico: 'ja' }, { wert: 'nein', text: ['Nein', 'Nein'], ico: 'nein' }],
+      start: () => { st.schalter = true; st.ledUm = false; st.fehlend.clear(); if (!MATERIAL[st.material].leitet) st.material = 'kupfer'; st.ereignis = null; },
+      aufgabe: ['Tippe auf „LED umdrehen“!', 'Drehe die LED um (Knopf oder auf die LED tippen).'],
+      pruefe: () => st.ereignis === 'led' && st.ledUm && st.schalter && !st.fehlend.size && MATERIAL[st.material].leitet, richtig: 'nein',
+      ergebnis: ['Nein! Die LED lässt den Strom nur in eine Richtung durch.', 'Nein. Eine LED ist eine Diode: Sie lässt Strom nur in eine Richtung durch. Das lange Bein (Anode) muss zum Pluspol.'] },
+    { id: 'widerstand', frage: ['Was passiert, wenn die Bremse größer wird?', 'Was passiert mit der LED, wenn der Widerstand größer wird?'],
+      antworten: [{ wert: 'heller', text: ['heller', 'heller'], ico: 'heller' }, { wert: 'dunkler', text: ['dunkler', 'dunkler'], ico: 'dunkler' }, { wert: 'gleich', text: ['bleibt gleich', 'bleibt gleich'], ico: 'gleich' }],
+      start: () => { st.schalter = true; st.ledUm = false; st.fehlend.clear(); if (!MATERIAL[st.material].leitet) st.material = 'kupfer'; st.r = Math.min(st.r, 1); st.ereignis = null; },
+      aufgabe: ['Drück auf + bis die Bremse ganz groß ist!', 'Erhöhe den Widerstand bis 4,7 kΩ und beobachte die LED.'],
+      pruefe: () => st.ereignis === 'widerstand' && st.r === WIDERSTAENDE.length - 1 && kreisZustand().fliesst, richtig: 'dunkler',
+      ergebnis: ['Die LED wird dunkler. Der Widerstand bremst den Strom.', 'Die LED wird dunkler: Ein größerer Widerstand macht die Stromstärke kleiner. Die Punkte werden langsamer.'] },
+    { id: 'leiter', frage: ['Was lässt den Strom durch?', 'Welche Stoffe leiten den Strom?'],
+      antworten: [{ wert: 'metall', text: ['Metall', 'Metalle'], ico: 'metall' }, { wert: 'holz', text: ['Holz und Plastik', 'Holz und Kunststoff'], ico: 'holz' }, { wert: 'alle', text: ['Alles', 'Alle Stoffe'], ico: 'alles' }],
+      start: () => { st.getestet.clear(); st.schalter = true; st.ledUm = false; st.fehlend.clear(); st.ereignis = null; },
+      aufgabe: ['Probiere 4 Dinge an der Prüfstelle!', 'Teste mindestens 4 Stoffe an der Prüfstelle – Metall und andere.'],
+      pruefe: () => st.getestet.size >= 4 && [...st.getestet].some((m) => MATERIAL[m].metall) && [...st.getestet].some((m) => !MATERIAL[m].metall), richtig: 'metall',
+      ergebnis: ['Metall lässt den Strom durch. Holz, Plastik und Gummi nicht.', 'Metalle sind Leiter. Holz, Kunststoff und Gummi sind Nichtleiter (Isolatoren). Darum ist ein Kabel innen aus Kupfer und außen aus Kunststoff.'] },
+    { id: 'kabel', frage: ['Hier fehlen Kabel! Was braucht die LED?', 'Zwei Kabel fehlen. Was braucht die LED zum Leuchten?'],
+      antworten: [{ wert: 'kreis', text: ['Einen ganzen Kreis', 'Einen geschlossenen Kreis'], ico: 'kabel' }, { wert: 'batterie', text: ['Mehr Batterien', 'Eine zweite Batterie'], ico: 'batterie' }],
+      start: () => { st.fehlend = new Set(['w2', 'w4']); st.schalter = true; st.ledUm = false; if (!MATERIAL[st.material].leitet) st.material = 'kupfer'; st.ereignis = null; },
+      aufgabe: ['Tippe auf die gelben Plus-Kreise!', 'Ergänze die fehlenden Verbindungen (gelbe Plus-Kreise).'],
+      pruefe: () => !st.fehlend.size && kreisZustand().fliesst, richtig: 'kreis',
+      ergebnis: ['Jetzt ist der Kreis ganz. Die LED leuchtet!', 'Strom fließt nur in einem geschlossenen Kreis: von Plus durch alle Bauteile zurück zu Minus.'] },
+  ];
+  const fp = forscherPult('labor', fragen, () => alles());
+  pult.append(fp.el, erklaerung, bedienung);
+  function alles() { zeichneKreis(); erklaeren(); bedienen(); fp.pruefen(); }
+  const knopfAuf = (el, fn) => { el.addEventListener('click', fn); el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fn(); } }); };
+  knopfAuf($('#w2schalter', svg), () => { st.schalter = !st.schalter; st.ereignis = 'schalter'; alles(); });
+  knopfAuf($('#w2led', svg), () => { st.ledUm = !st.ledUm; st.ereignis = 'led'; alles(); });
+  alles();
+}
+
+/* ================================================================ Lernwelt 3: Woher kommt unser Strom? ================================================================ */
+const QUELLEN = {
+  wind: { name: ['Windrad', 'Windkraftanlage'], ico: 'rotor', erneuerbar: true,
+    kette: [['wind', 'Wind', 'Wind'], ['rotor', 'Flügel drehen sich', 'Rotor dreht sich'], ['generator', 'Generator', 'Generator'], ['blitz', 'Strom', 'elektrische Energie']],
+    text: ['Der Wind dreht die Flügel. Ein Generator macht daraus Strom.', 'Der Wind dreht den Rotor. Die Drehung treibt einen Generator an. Er wandelt Bewegungsenergie in elektrische Energie um.'] },
+  sonne: { name: ['Solaranlage', 'Photovoltaik-Anlage'], ico: 'solarzelle', erneuerbar: true,
+    kette: [['sonne', 'Sonnenlicht', 'Sonnenlicht'], ['solarzelle', 'Solarzelle', 'Solarzelle'], ['blitz', 'Strom', 'elektrische Energie']],
+    text: ['Sonnenlicht fällt auf die Solarzellen. Sie machen direkt Strom.', 'In der Solarzelle wird Licht direkt in elektrische Energie umgewandelt – ohne Generator und ohne Bewegung.'] },
+  wasser: { name: ['Wasserkraftwerk', 'Wasserkraftwerk'], ico: 'wasser', erneuerbar: true,
+    kette: [['wasser', 'Wasser fließt', 'Wasser strömt nach unten'], ['turbine', 'Rad dreht sich', 'Turbine dreht sich'], ['generator', 'Generator', 'Generator'], ['blitz', 'Strom', 'elektrische Energie']],
+    text: ['Wasser fließt aus dem See nach unten und dreht ein Rad. Ein Generator macht Strom.', 'Wasser strömt vom Stausee nach unten und dreht eine Turbine. Die Turbine treibt einen Generator an.'] },
+  biomasse: { name: ['Biogasanlage', 'Biogasanlage (Biomasse)'], ico: 'biogas', erneuerbar: true,
+    kette: [['pflanzen', 'Pflanzen, Mist', 'Pflanzenreste, Gülle'], ['biogas', 'Gas entsteht', 'Biogas'], ['motor', 'Motor', 'Motor'], ['generator', 'Generator', 'Generator'], ['blitz', 'Strom', 'elektrische Energie']],
+    text: ['Aus Pflanzen und Mist entsteht Gas. Das Gas treibt einen Motor an.', 'Bakterien machen aus Pflanzenresten und Gülle Biogas. Es verbrennt in einem Motor, der einen Generator antreibt. Die Pflanzen wachsen wieder nach.'] },
+  kohle: { name: ['Kohlekraftwerk', 'Kohlekraftwerk'], ico: 'kohle', erneuerbar: false,
+    kette: [['kohle', 'Kohle brennt', 'Kohle verbrennt'], ['dampf', 'Wasser wird Dampf', 'Wasser wird Dampf'], ['turbine', 'Dampf dreht Rad', 'Dampf dreht Turbine'], ['generator', 'Generator', 'Generator'], ['blitz', 'Strom', 'elektrische Energie']],
+    text: ['Kohle brennt und macht Wasser heiß. Der Dampf dreht ein Rad.', 'Beim Verbrennen von Kohle wird Wasser zu Dampf. Der Dampf dreht eine Turbine, die einen Generator antreibt.'],
+    extra: ['Dabei entsteht viel CO₂. Das schadet dem Klima.', 'Dabei entsteht viel Kohlendioxid (CO₂). Es verstärkt den Klimawandel.'] },
+  gas: { name: ['Gaskraftwerk', 'Gaskraftwerk'], ico: 'gasflamme', erneuerbar: false,
+    kette: [['gasflamme', 'Gas brennt', 'Erdgas verbrennt'], ['turbine', 'heiße Luft dreht Rad', 'heiße Gase drehen Turbine'], ['generator', 'Generator', 'Generator'], ['blitz', 'Strom', 'elektrische Energie']],
+    text: ['Erdgas brennt. Die heiße Luft dreht ein Rad.', 'Erdgas verbrennt in einer Gasturbine. Die heißen Gase drehen die Turbine und den Generator.'],
+    extra: ['Auch hier entsteht CO₂.', 'Auch dabei entsteht CO₂ – weniger als bei Kohle. Erdgas wächst nicht nach.'] },
+  kern: { name: ['Kernkraftwerk', 'Kernkraftwerk'], ico: 'atom', erneuerbar: false,
+    kette: [['atom', 'Uran wird heiß', 'Uran-Atome spalten sich'], ['dampf', 'Wasser wird Dampf', 'Wärme macht Dampf'], ['turbine', 'Dampf dreht Rad', 'Dampf dreht Turbine'], ['generator', 'Generator', 'Generator'], ['blitz', 'Strom', 'elektrische Energie']],
+    text: ['Im Kraftwerk wird Uran sehr heiß. Das macht Dampf, und der Dampf dreht ein Rad.', 'Im Reaktor werden Uran-Atome gespalten. Die Wärme macht Wasser zu Dampf, der Turbine und Generator antreibt.'],
+    extra: ['Es macht kaum CO₂, aber gefährlichen Müll.', 'Dabei entsteht kaum CO₂, aber radioaktiver Abfall, der sehr lange gefährlich bleibt. In Deutschland sind seit April 2023 alle Kernkraftwerke abgeschaltet.'] },
+};
+const SCHILD3 = { wind: [165, 108], sonne: [160, 452], wasser: [478, 360], biomasse: [378, 446], kohle: [655, 232], gas: [806, 474], kern: [930, 300] };
+const windrad = (x, y, hoehe, s = 1) => `<path d="M${x - 4 * s} ${y + hoehe} L${x - 2 * s} ${y} H${x + 2 * s} L${x + 4 * s} ${y + hoehe}Z" fill="#fff" stroke="#c9dcee"/>
+  <g class="rotor" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y} L${x + 3 * s} ${y - 46 * s} L${x - 3 * s} ${y - 46 * s}Z M${x} ${y} L${x + 41 * s} ${y + 21 * s} L${x + 38 * s} ${y + 26 * s}Z M${x} ${y} L${x - 38 * s} ${y + 26 * s} L${x - 41 * s} ${y + 21 * s}Z" fill="#fff" stroke="#9fb6cc" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${5 * s}" fill="#dfe6ef" stroke="#9fb6cc"/></g>`;
+const SZENE_QUELLEN = `
+<svg viewBox="0 0 1000 600" role="img" aria-label="Landschaft mit Kraftwerken. Tippe ein Kraftwerk an.">
+<defs><linearGradient id="w3h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3f5"/><stop offset="1" stop-color="#eaf6ff"/></linearGradient></defs>
+<rect width="1000" height="600" fill="url(#w3h)"/>
+<circle cx="930" cy="74" r="38" fill="#ffc83d"/><circle cx="930" cy="74" r="54" fill="#ffc83d" opacity=".2"/>
+<path d="M300 300 L400 150 L462 222 L540 118 L662 300Z" fill="#9aa7c0"/>
+<path d="M400 150 L426 190 L408 184 L392 198 L378 184Z M540 118 L570 160 L550 154 L534 168 L520 152Z" fill="#fff"/>
+<path d="M0 330 Q120 226 300 300 T620 300 T1000 290 V600 H0Z" fill="#a9dbb0"/>
+<path d="M0 420 Q250 382 500 420 T1000 408 V600 H0Z" fill="#86c995"/>
+<g fill="#fff" opacity=".85"><ellipse cx="90" cy="586" rx="80" ry="14"/><ellipse cx="560" cy="590" rx="120" ry="12"/><ellipse cx="900" cy="584" rx="90" ry="14"/><ellipse cx="250" cy="300" rx="40" ry="8"/></g>
+<g class="ding quelle" data-q="wasser" tabindex="0" role="button" aria-label="Wasserkraftwerk">
+  <rect class="treffer" x="400" y="200" width="160" height="180" rx="14"/>
+  <path d="M420 232 Q470 210 532 228 L522 262 L428 262Z" fill="#5fb0e8"/>
+  <path d="M424 262 H528 L514 332 H438Z" fill="#d3d9e2" stroke="#8d9bb5" stroke-width="3"/>
+  <path d="M432 280 H520 M436 300 H517 M440 318 H515" stroke="#b5c0cf" stroke-width="2"/>
+  <rect x="448" y="320" width="56" height="26" rx="4" fill="#eef3f9" stroke="#8d9bb5" stroke-width="2"/>
+  <path d="M476 346 C470 390 540 400 520 450 S560 560 600 610" fill="none" stroke="#5fb0e8" stroke-width="16" stroke-linecap="round"/>
+  <path class="fliessen" d="M476 346 C470 390 540 400 520 450 S560 560 600 610" fill="none" stroke="#d6efff" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g class="ding quelle" data-q="wind" tabindex="0" role="button" aria-label="Windrad">
+  <rect class="treffer" x="30" y="120" width="270" height="210" rx="14"/>
+  ${windrad(80, 196, 112)}${windrad(165, 166, 120)}${windrad(250, 200, 104)}
+</g>
+<g class="ding quelle" data-q="sonne" tabindex="0" role="button" aria-label="Solaranlage">
+  <rect class="treffer" x="24" y="464" width="276" height="120" rx="14"/>
+  ${[0, 1].map((r) => [0, 1, 2, 3].map((c) => `<path d="M${46 + c * 62 + r * 10} ${478 + r * 52} h54 l-10 36 h-54Z" fill="#1f3f7a" stroke="#7fc8f8" stroke-width="2"/><path d="M${64 + c * 62 + r * 10} ${478 + r * 52} l-10 36 M${82 + c * 62 + r * 10} ${478 + r * 52} l-10 36 M${41 + c * 62 + r * 10} ${496 + r * 52} h54" stroke="#7fc8f8" stroke-width="1.2"/>`).join('')).join('')}
+</g>
+<g class="ding quelle" data-q="biomasse" tabindex="0" role="button" aria-label="Biogasanlage">
+  <rect class="treffer" x="306" y="458" width="150" height="120" rx="14"/>
+  <path d="M316 548 a34 34 0 0 1 68 0Z" fill="#2f8a5a"/><path d="M386 548 a28 28 0 0 1 56 0Z" fill="#3fa06a"/>
+  <rect x="316" y="546" width="128" height="10" fill="#8d9bb5"/>
+  <path d="M320 572 h120" stroke="#e8c26a" stroke-width="7" stroke-dasharray="6 5"/>
+  <circle cx="352" cy="500" r="8" fill="#5aa0ff" class="rauch"/>
+</g>
+<g class="ding quelle" data-q="kohle" tabindex="0" role="button" aria-label="Kohlekraftwerk">
+  <rect class="treffer" x="590" y="246" width="164" height="210" rx="14"/>
+  <g class="rauch" fill="#7f8796" opacity=".8"><circle cx="704" cy="246" r="14"/><circle cx="716" cy="230" r="12"/></g>
+  <path d="M612 440 Q624 384 606 330 H678 Q662 384 674 440Z" fill="#d3d9e2" stroke="#8d9bb5" stroke-width="2"/>
+  <g class="rauch" fill="#fff"><circle cx="630" cy="318" r="16"/><circle cx="652" cy="306" r="18"/></g>
+  <rect x="698" y="262" width="16" height="178" fill="#b5523b"/><path d="M698 280h16M698 300h16" stroke="#fff" stroke-width="5"/>
+  <rect x="684" y="392" width="62" height="48" fill="#8d9bb5"/>
+  <path d="M594 450 Q626 418 660 450Z" fill="#2a2f3f"/>
+</g>
+<g class="ding quelle" data-q="gas" tabindex="0" role="button" aria-label="Gaskraftwerk">
+  <rect class="treffer" x="758" y="310" width="96" height="140" rx="14"/>
+  <circle cx="790" cy="370" r="24" fill="#fff" stroke="#8d9bb5" stroke-width="3"/><path d="M790 394v14" stroke="#8d9bb5" stroke-width="5"/>
+  <rect x="770" y="392" width="76" height="52" fill="#e3eef8" stroke="#8d9bb5" stroke-width="2"/>
+  <rect x="824" y="330" width="12" height="62" fill="#8d9bb5"/>
+  <g class="rauch" fill="#c9cfd9"><circle cx="830" cy="320" r="9"/></g>
+  <path d="M800 412c5 6 5 10 0 13-5-3-5-7 0-13Z" fill="#5aa0ff"/>
+</g>
+<g class="ding quelle" data-q="kern" tabindex="0" role="button" aria-label="Kernkraftwerk">
+  <rect class="treffer" x="866" y="316" width="130" height="140" rx="14"/>
+  <path d="M940 440 Q950 392 936 350 H986 Q974 392 984 440Z" fill="#d3d9e2" stroke="#8d9bb5" stroke-width="2"/>
+  <g class="rauch" fill="#fff"><circle cx="952" cy="338" r="16"/><circle cx="972" cy="326" r="18"/></g>
+  <path d="M876 444 V398 A36 36 0 0 1 948 398 V444Z" fill="#eef3f9" stroke="#8d9bb5" stroke-width="3"/>
+  <path d="M870 446 H996" stroke="#8d9bb5" stroke-width="3" stroke-dasharray="3 5"/>
+</g>
+<g id="w3schilder"></g>
+</svg>`;
+const W3 = { wahl: null, besucht: new Set(), seitFrage: new Set() };
+function weltQuellen(main) {
+  const st = W3;
+  const buehne = h('div', { class: 'buehne w3', html: SZENE_QUELLEN });
+  const svg = buehne.firstElementChild;
+  const pult = h('div', { class: 'pult' });
+  main.append(h('div', { class: 'welt' }, buehne, pult));
+  for (const [id, q] of Object.entries(QUELLEN)) {
+    const [x, y] = SCHILD3[id], t = TT(q.name), b = t.length * 10 + 26;
+    $('#w3schilder', svg).append(s('g', { 'pointer-events': 'none' },
+      s('rect', { x: x - b / 2, y: y - 19, width: b, height: 30, rx: 15, fill: '#fff', opacity: 0.93 }),
+      s('text', { x, y: y + 2, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: '#1b2745' }, t)));
+  }
+  const infoKarte = h('section', { class: 'karte' });
+  const korbKarte = h('section', { class: 'karte' });
+  let tick = 0;
+  function info() {
+    infoKarte.replaceChildren();
+    if (tick) { clearInterval(tick); tick = 0; }
+    const q = st.wahl && QUELLEN[st.wahl];
+    if (!q) { infoKarte.append(h('h3', {}, icoEl('hand'), T('Tippe ein Kraftwerk an!', 'Tippe eine Energiequelle an.')), text(T('Wie macht es Strom?', 'Wie wird dort elektrische Energie gewonnen?'))); return; }
+    infoKarte.append(h('h3', {}, icoEl(q.ico), TT(q.name)),
+      h('span', { class: 'badge ' + (q.erneuerbar ? 'gruen' : 'braun') }, icoEl(q.erneuerbar ? 'blatt' : 'sanduhr'), q.erneuerbar ? T('kommt immer wieder', 'erneuerbar') : T('wird aufgebraucht', 'nicht erneuerbar')));
+    const reihe = h('div', { class: 'kette' });
+    q.kette.forEach(([i, k, g], n) => { if (n) reihe.append(h('span', { class: 'kette-pfeil', html: ico('pfeil') })); reihe.append(h('div', { class: 'kette-schritt' }, h('span', { html: ico(i) }), h('span', {}, T(k, g)))); });
+    infoKarte.append(reihe, text(TT(q.text)));
+    if (q.extra) infoKarte.append(h('p', { class: 'hinweis warm' }, TT(q.extra)));
+    const schritte = reihe.querySelectorAll('.kette-schritt');
+    let n = 0; schritte[0].classList.add('an');
+    tick = intervall(() => { schritte[n].classList.remove('an'); n = (n + 1) % schritte.length; schritte[n].classList.add('an'); }, ruhig ? 1800 : 1000);
+  }
+  function koerbe() {
+    const korb = (gruen) => h('div', { class: 'korb ' + (gruen ? 'gruen' : 'braun') },
+      h('b', {}, h('span', { html: ico(gruen ? 'blatt' : 'sanduhr') }), gruen ? T('Kommt immer wieder', 'Erneuerbar') : T('Wird aufgebraucht', 'Nicht erneuerbar')),
+      h('div', { class: 'inhalt' }, [...st.besucht].filter((id) => QUELLEN[id].erneuerbar === gruen).map((id) => h('span', { title: TT(QUELLEN[id].name), html: ico(QUELLEN[id].ico) }))));
+    korbKarte.replaceChildren(h('h3', {}, icoEl('lupe'), T('Geht es aus?', 'Erneuerbar oder nicht?'), h('span', { class: 'klein' }, ` ${st.besucht.size} von 7`)), h('div', { class: 'koerbe' }, korb(true), korb(false)));
+    if (st.besucht.size === 7) korbKarte.append(text(T('Sonne, Wind, Wasser und Pflanzen gibt es immer wieder. Kohle, Gas und Uran werden immer weniger.',
+      'Erneuerbare Energiequellen – Sonne, Wind, Wasser und Biomasse – erneuern sich immer wieder. Kohle, Erdgas und Uran sind vor sehr langer Zeit entstanden und werden aufgebraucht.')));
+  }
+  const fragen = [
+    { id: 'erneuerbar', frage: ['Welche Energie geht nie aus?', 'Welche Energiequellen gehen nie aus?'],
+      antworten: [{ wert: 'wind', text: ['Wind und Sonne', 'Wind und Sonne'], ico: 'wind' }, { wert: 'kohle', text: ['Kohle und Gas', 'Kohle und Erdgas'], ico: 'kohle' }, { wert: 'alle', text: ['Alle', 'Alle'], ico: 'alles' }],
+      aufgabe: ['Tippe alle 7 Kraftwerke an!', 'Schau dir alle sieben Energiequellen an und sortiere sie in die Körbe.'],
+      pruefe: () => st.besucht.size === 7, richtig: 'wind',
+      ergebnis: ['Sonne und Wind gehen nie aus. Kohle und Gas werden weniger.', 'Sonne, Wind, Wasser und Biomasse sind erneuerbar. Kohle, Erdgas und Uran werden aufgebraucht.'] },
+    { id: 'generator', frage: ['Welches Kraftwerk braucht kein drehendes Rad?', 'Welche Anlage braucht keinen Generator?'],
+      antworten: [{ wert: 'wind', text: ['Windrad', 'Windkraftanlage'], ico: 'rotor' }, { wert: 'sonne', text: ['Solaranlage', 'Solaranlage'], ico: 'solarzelle' }, { wert: 'wasser', text: ['Wasserkraft', 'Wasserkraftwerk'], ico: 'wasser' }],
+      start: () => st.seitFrage.clear(), aufgabe: ['Schau dir Windrad, Solaranlage und Wasserkraftwerk an!', 'Vergleiche Windkraft, Solaranlage und Wasserkraftwerk.'],
+      pruefe: () => ['wind', 'sonne', 'wasser'].every((x) => st.seitFrage.has(x)), richtig: 'sonne',
+      ergebnis: ['Die Solaranlage! Licht macht dort direkt Strom.', 'Die Solaranlage: Die Solarzelle wandelt Licht direkt in elektrische Energie um. Alle anderen Kraftwerke drehen einen Generator.'] },
+  ];
+  const fp = forscherPult('quellen', fragen);
+  pult.append(fp.el, infoKarte, korbKarte);
+  for (const g of svg.querySelectorAll('.quelle')) {
+    const tippen = () => {
+      st.wahl = g.dataset.q; st.besucht.add(st.wahl); st.seitFrage.add(st.wahl);
+      for (const x of svg.querySelectorAll('.quelle')) x.classList.toggle('gewaehlt', x === g);
+      info(); koerbe(); fp.pruefen();
+    };
+    g.addEventListener('click', tippen);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tippen(); } });
+    if (g.dataset.q === st.wahl) g.classList.add('gewaehlt');
+  }
+  info(); koerbe();
+}
+
+/* ================================================================ Lernwelt 4: Die Reise des Stroms ================================================================ */
+const REISE = [[100, 196], [100, 412], [232, 412], [255, 352], [360, 128], [440, 166], [520, 128], [600, 166], [680, 128], [785, 352], [830, 330], [880, 262], [930, 330], [958, 376], [958, 452], [1062, 452], [1062, 392], [1128, 392], [1150, 318]];
+const STATIONEN = [
+  { id: 'kraftwerk', p: 0, ico: 'rotor', name: ['Kraftwerk', 'Kraftwerk (Windpark)'], text: ['Hier wird Strom gemacht.', 'Hier wird elektrische Energie erzeugt – hier von Windrädern.'] },
+  { id: 'hoch', p: 3, ico: 'trafo', name: ['Umspannwerk', 'Umspannwerk: Spannung rauf'], text: ['Hier wird der Strom für die weite Reise stark gemacht.', 'Ein Transformator erhöht die Spannung auf bis zu 380 000 Volt. Dann geht auf langen Wegen weniger Energie verloren.'] },
+  { id: 'leitung', p: 6, ico: 'leitung', name: ['Hohe Masten', 'Hochspannungsleitung'], text: ['Hohe Masten tragen die Leitungen weit über das Land. Nie hinaufklettern!', 'Die Leitungen hängen an hohen Masten und laufen oft hunderte Kilometer weit. Lebensgefahr: Niemals in die Nähe gehen oder klettern!'] },
+  { id: 'runter', p: 9, ico: 'trafo', name: ['Umspannwerk', 'Umspannwerk: Spannung runter'], text: ['Hier wird der Strom wieder schwächer gemacht.', 'Ein Transformator senkt die Spannung für die Stadt, zum Beispiel auf 20 000 Volt.'] },
+  { id: 'trafo', p: 13, ico: 'trafo', name: ['Trafohäuschen', 'Ortsnetzstation'], text: ['Ein kleines Häuschen in deiner Straße macht den Strom passend für dein Haus.', 'Die Ortsnetzstation senkt die Spannung auf 230 Volt – so viel hat deine Steckdose.'] },
+  { id: 'haus', p: 16, ico: 'haus', name: ['Stromzähler', 'Hausanschluss und Zähler'], text: ['Ein Kabel unter der Erde bringt den Strom ins Haus. Ein Zähler zählt mit.', 'Ein Erdkabel führt zum Hausanschluss. Der Stromzähler misst die genutzte Energie in Kilowattstunden.'] },
+  { id: 'lampe', p: 18, ico: 'lampe', name: ['Lampe', 'Steckdose und Lampe'], text: ['Licht an!', 'Leitungen in der Wand bringen den Strom zur Steckdose – die Lampe leuchtet.'] },
+];
+const mast = (x) => `<path d="M${x - 30} 420 L${x - 8} 136 H${x + 8} L${x + 30} 420 M${x - 24} 340 L${x + 22} 290 M${x + 24} 340 L${x - 22} 290 M${x - 18} 260 L${x + 14} 210 M${x + 18} 260 L${x - 14} 210 M${x - 44} 138 H${x + 44} M${x - 34} 170 H${x + 34}" fill="none" stroke="#6b7690" stroke-width="5" stroke-linejoin="round"/>`;
+const SZENE_REISE = `
+<svg viewBox="0 70 1200 420" role="img" aria-label="Der Weg des Stroms vom Windpark über Leitungen bis zur Lampe">
+<defs><linearGradient id="w4h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3fb"/><stop offset="1" stop-color="#f3f9ff"/></linearGradient>
+<radialGradient id="w4g"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffd76a" stop-opacity=".6"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="560" fill="url(#w4h)"/>
+<path d="M0 330 Q200 260 420 320 T860 300 T1200 300 V560 H0Z" fill="#cfe9d6"/>
+<rect y="420" width="1200" height="140" fill="#8fd19e"/><path d="M0 422 Q300 410 600 424 T1200 420" fill="none" stroke="#fff" stroke-width="10"/>
+<rect x="930" y="430" width="150" height="40" rx="8" fill="#b98a5a" opacity=".55"/>
+<path d="M958 420 V452 H1062 V420" fill="none" stroke="#1b2745" stroke-width="6"/>
+${windrad(100, 196, 224, 1.4)}${windrad(170, 236, 184, 1.1)}
+<g><rect x="204" y="344" width="96" height="76" rx="6" fill="none" stroke="#8d9bb5" stroke-width="3" stroke-dasharray="6 5"/><rect x="220" y="372" width="30" height="44" rx="3" fill="#8d9bb5"/><path d="M224 380h22M224 390h22M224 400h22" stroke="#6b7690" stroke-width="3"/><rect x="262" y="380" width="22" height="36" rx="3" fill="#a9b4c6"/><path d="M235 372v-14M273 380v-16" stroke="#6b7690" stroke-width="4"/></g>
+${mast(360)}${mast(520)}${mast(680)}
+<path d="M255 352 L316 140 Q400 192 476 140 Q560 192 636 140 L785 352 M255 352 L404 140 Q480 188 564 140 Q640 188 724 140 L785 352" fill="none" stroke="#2a2f3f" stroke-width="2"/>
+<path d="M255 352 L360 128 Q440 182 520 128 Q600 182 680 128 L785 352" fill="none" stroke="#2a2f3f" stroke-width="3"/>
+<g><rect x="740" y="344" width="96" height="76" rx="6" fill="none" stroke="#8d9bb5" stroke-width="3" stroke-dasharray="6 5"/><rect x="772" y="372" width="30" height="44" rx="3" fill="#8d9bb5"/><path d="M776 380h22M776 390h22M776 400h22" stroke="#6b7690" stroke-width="3"/><path d="M787 372v-14" stroke="#6b7690" stroke-width="4"/></g>
+<rect x="876" y="262" width="8" height="158" fill="#7a5a3a"/><path d="M856 268h48" stroke="#7a5a3a" stroke-width="6"/>
+<path d="M785 352 L830 330 L880 262 L930 330 L958 376" fill="none" stroke="#2a2f3f" stroke-width="3"/>
+<g><rect x="930" y="372" width="58" height="48" fill="#e3eef8" stroke="#8d9bb5" stroke-width="3"/><path d="M924 374 L959 352 L994 374Z" fill="#8d9bb5"/><path d="M959 384 l-12 22 h24Z" fill="#ffc83d" stroke="#1b2745" stroke-width="2"/><path d="M961 389l-5 9h4l-2 6 6-9h-4Z" fill="#1b2745"/></g>
+<g><rect x="1022" y="300" width="160" height="120" fill="#e7d2b4" stroke="#8f6a4a" stroke-width="5"/><path d="M1012 302 L1102 236 L1192 302Z" fill="#b5523b"/><path d="M1020 298 L1102 240 L1184 298" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <rect x="1046" y="372" width="30" height="36" rx="3" fill="#fff" stroke="#4a5a80" stroke-width="3"/><circle cx="1061" cy="386" r="7" fill="#e3eef8" stroke="#4a5a80" stroke-width="2"/><path d="M1061 386l4-4" stroke="#d4463f" stroke-width="2"/>
+  <path d="M1062 392 H1128" stroke="#c7743b" stroke-width="3"/><rect x="1122" y="384" width="14" height="18" rx="3" fill="#fff" stroke="#8d9bb5" stroke-width="2"/>
+  <path d="M1136 396 q14 0 14 -12 V340" fill="none" stroke="#4a5a80" stroke-width="3"/><path d="M1150 418 V330" stroke="#4a5a80" stroke-width="4"/><path d="M1134 330 H1166 L1158 310 H1142Z" fill="#d4463f"/>
+  <circle id="w4glow" cx="1150" cy="336" r="70" fill="url(#w4g)"/><circle cx="1150" cy="334" r="7" fill="#fff3c4"/></g>
+<g id="w4stationen"></g>
+<g id="w4punkte"></g>
+</svg>`;
+const W4 = { stand: -1, laeuft: false, auto: true, fertig: false, info: null, angetippt: new Set() };
+function weltReise(main) {
+  const st = W4;
+  const buehne = h('div', { class: 'buehne w4' + (st.fertig ? ' hell' : ''), html: SZENE_REISE });
+  const svg = buehne.firstElementChild;
+  const pult = h('div', { class: 'pult' });
+  main.append(h('div', { class: 'welt breit' }, buehne, pult));
+  const k = strecke(REISE), abstand = STATIONEN.map((x) => k.l[x.p]);
+  const ringe = STATIONEN.map((sta) => {
+    const [x, y] = REISE[sta.p];
+    const g = s('g', { class: 'station klick', tabindex: 0, role: 'button', 'aria-label': TT(sta.name) },
+      s('rect', { class: 'treffer', x: x - 34, y: y - 34, width: 68, height: 68, rx: 34 }),
+      s('g', { class: 'ring' }, s('circle', { cx: x, cy: y, r: 28, fill: 'none', stroke: '#f59e0b', 'stroke-width': 5 })),
+      s('circle', { cx: x, cy: y, r: 9, fill: '#fff', stroke: '#1b2745', 'stroke-width': 3 }));
+    const tippen = () => { st.info = sta.id; st.angetippt.add(sta.id); markieren(); stationInfo(); fp.pruefen(); };
+    g.addEventListener('click', tippen);
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tippen(); } });
+    $('#w4stationen', svg).append(g);
+    return g;
+  });
+  const punkte = Array.from({ length: 7 }, () => { const c = s('circle', { r: 8, fill: '#ffc83d', stroke: '#fff', 'stroke-width': 2.5, opacity: 0 }); $('#w4punkte', svg).append(c); return c; });
+  let kopf = st.fertig ? k.gesamt : 0, ziel = kopf, pause = 0;
+  function markieren() { ringe.forEach((g, i) => g.classList.toggle('aktiv', STATIONEN[i].id === st.info)); }
+  const infoKarte = h('section', { class: 'karte' });
+  function stationInfo() {
+    infoKarte.replaceChildren();
+    const sta = STATIONEN.find((x) => x.id === st.info);
+    if (!sta) { infoKarte.append(h('h3', {}, icoEl('hand'), T('Schick den Strom los!', 'Verfolge den Weg des Stroms')), text(T('Tippe auf „Strom losschicken“ oder auf einen Punkt im Bild.', 'Starte die Reise oder tippe auf eine Station im Bild.'))); }
+    else infoKarte.append(h('h3', {}, icoEl(sta.ico), TT(sta.name)), text(TT(sta.text)));
+    infoKarte.append(h('div', { class: 'stationen' }, STATIONEN.map((x) => h('button', { class: 'knopf ' + (x.id === st.info ? 'an' : ''), type: 'button', onclick: () => { st.info = x.id; st.angetippt.add(x.id); markieren(); stationInfo(); fp.pruefen(); } }, icoEl(x.ico), TT(x.name).split(':')[0]))));
+  }
+  const steuer = h('section', { class: 'karte' });
+  function steuern() {
+    steuer.replaceChildren(h('h3', {}, icoEl('blitz'), T('Die Reise', 'Reise starten')),
+      h('div', { class: 'reihe' },
+        h('button', { class: 'knopf an', type: 'button', onclick: () => starten(true) }, icoEl('blitz'), T('Strom losschicken', 'Strom losschicken')),
+        h('button', { class: 'knopf', type: 'button', onclick: weiter }, icoEl('pfeil'), T('Nächste Station', 'Schritt für Schritt'))),
+      h('span', { class: 'modell' }, 'Modell'),
+      h('p', { class: 'klein' }, T('Die Punkte zeigen den Weg des Stroms.', 'Die Punkte zeigen, wie die Energie reist. Die Elektronen selbst schwingen in den Leitungen nur hin und her (Wechselstrom) – die Energie kommt trotzdem fast sofort an.')));
+  }
+  function starten(auto) {
+    st.auto = auto; st.stand = 0; st.fertig = false; kopf = 0; st.laeuft = true; pause = 0.9; ziel = abstand[1];
+    buehne.classList.remove('hell'); st.info = STATIONEN[0].id; markieren(); stationInfo();
+  }
+  function weiter() {
+    if (st.laeuft) return;
+    if (st.stand < 0 || st.fertig) { starten(false); return; }
+    ziel = abstand[st.stand + 1]; st.laeuft = true; pause = 0;
+  }
+  schleife((dt) => {
+    if (st.laeuft) {
+      if (pause > 0) pause -= dt;
+      else if (kopf < ziel) kopf = Math.min(ziel, kopf + dt * (ruhig ? 160 : 260));
+      else {
+        st.stand++;
+        st.info = STATIONEN[st.stand].id; markieren(); stationInfo();
+        if (st.stand >= STATIONEN.length - 1) { st.laeuft = false; st.fertig = true; buehne.classList.add('hell'); fp.pruefen(); }
+        else if (st.auto) { ziel = abstand[st.stand + 1]; pause = 1.2; }
+        else st.laeuft = false;
+      }
+    }
+    punkte.forEach((p, i) => {
+      const d = kopf - i * 15;
+      const sichtbar = (st.laeuft || st.stand >= 0) && d >= 0 && !st.fertig;
+      p.setAttribute('opacity', sichtbar ? String(1 - i * 0.11) : '0');
+      if (sichtbar) { const [x, y] = punktAuf(k, Math.min(d, k.gesamt - 0.1)); p.setAttribute('cx', x.toFixed(1)); p.setAttribute('cy', y.toFixed(1)); }
+    });
+  });
+  const fragen = [
+    { id: 'weg', frage: ['Wie kommt der Strom zu uns nach Hause?', 'Wie kommt der Strom vom Kraftwerk zu uns?'],
+      antworten: [{ wert: 'laster', text: ['Mit dem Lastwagen', 'Mit dem Lastwagen'], ico: 'laster' }, { wert: 'leitung', text: ['Durch Leitungen', 'Durch Leitungen'], ico: 'leitung' }, { wert: 'luft', text: ['Durch die Luft', 'Durch die Luft'], ico: 'luft' }],
+      aufgabe: ['Schick den Strom los!', 'Schicke den Strom los und verfolge ihn bis zur Lampe.'], pruefe: () => st.fertig, richtig: 'leitung',
+      ergebnis: ['Durch Leitungen! Manche hängen an Masten, manche liegen unter der Erde.', 'Durch Leitungen: Freileitungen an Masten und Erdkabel. Unterwegs verändern Umspannwerke die Spannung.'] },
+    { id: 'trafo', frage: ['Wo wird der Strom passend für dein Haus gemacht?', 'Wo wird die Spannung auf 230 Volt gesenkt?'],
+      antworten: [{ wert: 'kraftwerk', text: ['Im Kraftwerk', 'Im Kraftwerk'], ico: 'rotor' }, { wert: 'trafo', text: ['Im Trafohäuschen', 'In der Ortsnetzstation'], ico: 'trafo' }, { wert: 'lampe', text: ['In der Lampe', 'In der Steckdose'], ico: 'lampe' }],
+      start: () => st.angetippt.clear(), aufgabe: ['Tippe die Stationen an und lies nach!', 'Tippe die Stationen an und finde die richtige.'], pruefe: () => st.angetippt.has('trafo'), richtig: 'trafo',
+      ergebnis: ['Im Trafohäuschen in deiner Straße.', 'In der Ortsnetzstation: Dort wird die Spannung auf 230 Volt gesenkt – passend für die Steckdose.'] },
+  ];
+  const fp = forscherPult('reise', fragen);
+  pult.append(fp.el, steuer, infoKarte);
+  markieren(); steuern(); stationInfo();
+}
+
+/* ================================================================ Lernwelt 5: Die Stadt der Zukunft ================================================================ */
+ICON.schule = '<path d="M6 20 24 8l18 12v22H6Z" fill="#3d6fb6"/><rect x="20" y="28" width="8" height="14" fill="#ffc83d"/><rect x="10" y="24" width="7" height="7" fill="#fff3c4"/><rect x="31" y="24" width="7" height="7" fill="#fff3c4"/>';
+ICON.bahn = '<rect x="6" y="12" width="36" height="22" rx="6" fill="#d4463f"/><rect x="10" y="16" width="10" height="8" rx="2" fill="#cfefff"/><rect x="24" y="16" width="14" height="8" rx="2" fill="#cfefff"/><path d="M4 40h40" stroke="#4a5a80" stroke-width="3"/><circle cx="14" cy="36" r="3" fill="#1b2745"/><circle cx="34" cy="36" r="3" fill="#1b2745"/>';
+ICON.markt = '<path d="M6 22 12 10h24l6 12Z" fill="#d4463f"/><path d="M12 10l2 12M20 10v12M28 10v12M36 10l-2 12" stroke="#fff" stroke-width="2.5"/><rect x="9" y="22" width="30" height="18" fill="#e7d2b4"/><circle cx="14" cy="26" r="2.5" fill="#ffc83d"/><circle cx="24" cy="27" r="2.5" fill="#ffc83d"/><circle cx="34" cy="26" r="2.5" fill="#ffc83d"/>';
+const VERBRAUCHER = {
+  haeuser: { name: ['Häuser', 'Wohnhäuser'], p: 3, ico: 'haus', ziel: [320, 430] },
+  schule: { name: ['Schule', 'Schule'], p: 2, ico: 'schule', ziel: [636, 440] },
+  markt: { name: ['Weihnachtsmarkt', 'Weihnachtsmarkt'], p: 2, ico: 'markt', ziel: [800, 446] },
+  bahn: { name: ['Straßenbahn', 'Straßenbahn'], p: 2, ico: 'bahn', ziel: [700, 512] },
+  laternen: { name: ['Laternen', 'Straßenlaternen'], p: 1, ico: 'lampe', ziel: [560, 470] },
+};
+const SPEICHER_MAX = 10;
+const W5 = { tag: true, sonne: 2, wind: 2, speicher: 4, modus: 'laden', an: { haeuser: true, schule: true, markt: true, bahn: false, laternen: false }, auto: false, windAuto: false, takt: 0, letzte: null, bahnX: 600 };
+const SZENE_STADT = `
+<svg viewBox="0 0 1000 600" role="img" aria-label="Kleine Stadt mit Windrädern, Solardächern, Batteriespeicher und Verbrauchern">
+<defs>
+  <linearGradient id="w5tag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcdf5"/><stop offset="1" stop-color="#e6f5ff"/></linearGradient>
+  <linearGradient id="w5nacht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1a3a"/><stop offset="1" stop-color="#2d3f70"/></linearGradient>
+  <radialGradient id="w5g"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient>
+</defs>
+<rect id="w5himmel" width="1000" height="600" fill="url(#w5tag)"/>
+<g id="w5sterne" fill="#fff"><circle cx="90" cy="60" r="2"/><circle cx="260" cy="40" r="1.8"/><circle cx="410" cy="90" r="2.2"/><circle cx="560" cy="50" r="1.6"/><circle cx="700" cy="110" r="2"/><circle cx="960" cy="60" r="1.8"/><circle cx="330" cy="150" r="1.4"/><circle cx="620" cy="170" r="1.6"/></g>
+<g id="w5sonne"><circle cx="840" cy="96" r="58" fill="#ffc83d" opacity=".25"/><circle cx="840" cy="96" r="38" fill="#ffc83d"/></g>
+<g id="w5mond"><circle cx="840" cy="96" r="34" fill="#fff6d6"/><circle cx="856" cy="86" r="30" fill="#18244a"/></g>
+<g id="w5wolken" fill="#fff"></g>
+<path d="M0 420 Q200 360 420 410 T1000 400 V600 H0Z" fill="#dbe9f5"/>
+<rect y="480" width="1000" height="120" fill="#f4f8ff"/>
+<rect y="530" width="1000" height="26" fill="#b9c4d4"/><path d="M0 538 H1000 M0 548 H1000" stroke="#8d9bb5" stroke-width="2"/>
+<path d="M40 494 H960" stroke="#1b2745" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".55"/>
+<g id="w5wind1"><path d="M106 480 L108 262 H112 L114 480Z" fill="#fff" stroke="#c9dcee"/><g class="rotor-dyn" id="w5r1"><path d="M110 262 L114 196 L106 196Z M110 262 L166 294 L162 300Z M110 262 L58 300 L54 294Z" fill="#fff" stroke="#9fb6cc" stroke-width="1.5"/><circle cx="110" cy="262" r="7" fill="#dfe6ef" stroke="#9fb6cc"/></g></g>
+<g id="w5wind2"><path d="M186 480 L188 300 H192 L194 480Z" fill="#fff" stroke="#c9dcee"/><g class="rotor-dyn" id="w5r2"><path d="M190 300 L193 250 L187 250Z M190 300 L233 324 L230 329Z M190 300 L150 329 L147 324Z" fill="#fff" stroke="#9fb6cc" stroke-width="1.5"/><circle cx="190" cy="300" r="6" fill="#dfe6ef" stroke="#9fb6cc"/></g></g>
+<g id="w5haeuser">
+  ${[0, 1, 2].map((i) => { const x = 236 + i * 64; return `<rect x="${x}" y="410" width="54" height="70" fill="#e7d2b4" stroke="#8f6a4a" stroke-width="3"/><path d="M${x - 6} 412 L${x + 27} 378 L${x + 60} 412Z" fill="#1f3f7a" stroke="#7fc8f8" stroke-width="2"/><path d="M${x + 6} 404 L${x + 27} 384 M${x + 48} 404 L${x + 27} 384" stroke="#7fc8f8" stroke-width="1.5"/><rect class="fenster" x="${x + 8}" y="424" width="14" height="14" fill="#5b6786"/><rect class="fenster" x="${x + 32}" y="424" width="14" height="14" fill="#5b6786"/><rect x="${x + 20}" y="452" width="14" height="28" fill="#8f6a4a"/>`; }).join('')}
+</g>
+<g id="w5speicher"><rect x="436" y="384" width="108" height="96" rx="10" fill="#2f8a5a" stroke="#1f6342" stroke-width="3"/><rect x="474" y="374" width="32" height="12" rx="3" fill="#8d9bb5"/>
+  <text x="490" y="408" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" id="w5speicherText">Speicher</text>
+  <g id="w5balken"></g></g>
+<g id="w5schule"><rect x="574" y="370" width="124" height="110" fill="#3d6fb6" stroke="#2a4f8a" stroke-width="3"/><path d="M566 372 L636 334 L706 372Z" fill="#2a4f8a"/><rect x="626" y="440" width="20" height="40" fill="#ffc83d"/>
+  ${[0, 1, 2].map((c) => [0, 1].map((r) => `<rect class="fenster" x="${586 + c * 38}" y="${386 + r * 26}" width="22" height="16" fill="#5b6786"/>`).join('')).join('')}</g>
+<g id="w5markt">${[0, 1, 2].map((i) => { const x = 724 + i * 54; return `<rect x="${x}" y="444" width="46" height="36" fill="#e7d2b4"/><path d="M${x - 4} 446 L${x + 6} 424 H${x + 40} L${x + 50} 446Z" fill="#d4463f"/><path d="M${x + 8} 424 l-2 22 M${x + 23} 424 v22 M${x + 38} 424 l2 22" stroke="#fff" stroke-width="3"/>`; }).join('')}
+  <path d="M720 418 Q775 432 830 418 T940 418" fill="none" stroke="#1b2745" stroke-width="1.5"/>
+  ${Array.from({ length: 11 }, (_, i) => `<circle class="lichtlein" cx="${724 + i * 20}" cy="${422 + (i % 2) * 4}" r="4" fill="#5b6786"/>`).join('')}</g>
+<g id="w5laternen">${[330, 560, 900].map((x) => `<path d="M${x} 528 V462" stroke="#4a5a80" stroke-width="5"/><circle class="laterne" cx="${x}" cy="458" r="9" fill="#5b6786"/><circle class="laternenschein" cx="${x}" cy="466" r="40" fill="url(#w5g)" opacity="0"/>`).join('')}</g>
+<g id="w5bahn"><rect x="0" y="504" width="120" height="30" rx="10" fill="#d4463f"/><rect x="10" y="510" width="26" height="12" rx="3" fill="#cfefff"/><rect x="44" y="510" width="26" height="12" rx="3" fill="#cfefff"/><rect x="78" y="510" width="30" height="12" rx="3" fill="#cfefff"/><path d="M60 504 L52 488 H70" fill="none" stroke="#4a5a80" stroke-width="3"/></g>
+<path d="M0 488 H1000" stroke="#4a5a80" stroke-width="1.5" opacity=".6"/>
+<g id="w5punkte"></g>
+</svg>`;
+function weltZukunft(main) {
+  const st = W5;
+  const buehne = h('div', { class: 'buehne w5', html: SZENE_STADT });
+  const svg = buehne.firstElementChild;
+  const pult = h('div', { class: 'pult' });
+  main.append(h('div', { class: 'welt' }, buehne, pult));
+  const punkteG = $('#w5punkte', svg);
+  function flug(x1, y1, x2, y2, verz, farbe = '#ffc83d') {
+    const c = s('circle', { r: 9, fill: farbe, stroke: '#fff', 'stroke-width': 2.5, cx: 0, cy: 0 });
+    punkteG.append(c);
+    try {
+      const a = c.animate([{ transform: `translate(${x1}px, ${y1}px)`, opacity: 0 }, { transform: `translate(${x1}px, ${y1}px)`, opacity: 1, offset: 0.1 }, { transform: `translate(${x2}px, ${y2}px)`, opacity: 1, offset: 0.9 }, { transform: `translate(${x2}px, ${y2}px)`, opacity: 0 }],
+        { duration: ruhig ? 1400 : 1000, delay: verz, easing: 'ease-in-out', fill: 'both' });
+      a.onfinish = () => c.remove();
+    } catch { c.remove(); }
+  }
+  let winkel = 0;
+  schleife((dt) => {
+    winkel += dt * st.wind * 110;
+    $('#w5r1', svg).setAttribute('transform', `rotate(${winkel} 110 262)`);
+    $('#w5r2', svg).setAttribute('transform', `rotate(${winkel * 1.15} 190 300)`);
+    const z = st.letzte, faehrt = st.an.bahn && (!z || z.fehlt === 0);
+    if (faehrt) { st.bahnX += dt * 70; if (st.bahnX > 1000) st.bahnX = -130; }
+    $('#w5bahn', svg).setAttribute('transform', `translate(${st.bahnX.toFixed(1)} 0)`);
+  });
+  function himmel() {
+    $('#w5himmel', svg).setAttribute('fill', st.tag ? 'url(#w5tag)' : 'url(#w5nacht)');
+    $('#w5sterne', svg).setAttribute('opacity', st.tag ? 0 : 1);
+    $('#w5sonne', svg).setAttribute('opacity', st.tag ? 0.35 + st.sonne * 0.22 : 0);
+    $('#w5mond', svg).setAttribute('opacity', st.tag ? 0 : 1);
+    const wolken = $('#w5wolken', svg); wolken.replaceChildren();
+    const n = st.tag ? 3 - st.sonne : 1;
+    [[650, 90], [420, 70], [250, 120]].slice(0, n).forEach(([x, y]) => wolken.append(s('path', { d: `M${x - 50} ${y + 16}a20 20 0 0 1 10-32 28 28 0 0 1 52-6 22 22 0 0 1 34 18 16 16 0 0 1-4 20Z`, fill: st.tag ? '#fff' : '#4a5a80', opacity: 0.95 })));
+  }
+  function stadtLicht() {
+    const z = st.letzte, versorgt = !z || z.fehlt === 0, knapp = z && z.fehlt > 0;
+    const setz = (sel, an, farbe) => svg.querySelectorAll(sel).forEach((e) => { e.setAttribute('fill', an ? farbe : '#5b6786'); e.classList.toggle('flackern', !!(an && knapp)); });
+    setz('#w5haeuser .fenster', st.an.haeuser, '#ffd76a');
+    setz('#w5schule .fenster', st.an.schule, '#fff3c4');
+    setz('#w5markt .lichtlein', st.an.markt, '#ffc83d');
+    setz('#w5laternen .laterne', st.an.laternen, '#fff3c4');
+    svg.querySelectorAll('#w5laternen .laternenschein').forEach((e) => e.setAttribute('opacity', st.an.laternen && versorgt ? (st.tag ? 0.4 : 1) : 0));
+    const balken = $('#w5balken', svg); balken.replaceChildren();
+    for (let i = 0; i < SPEICHER_MAX; i++) balken.append(s('rect', { x: 446 + i * 9, y: 448 - 0, width: 7, height: 22, rx: 2, fill: i < st.speicher ? '#ffc83d' : '#1f6342' }));
+    $('#w5speicherText', svg).textContent = gross() ? `Speicher ${st.speicher}/${SPEICHER_MAX}` : 'Speicher';
+  }
+  function takt() {
+    const sonneP = st.tag ? st.sonne * 2 : 0, windP = st.wind * 2;
+    const bedarf = Object.keys(VERBRAUCHER).filter((id) => st.an[id]).reduce((n, id) => n + VERBRAUCHER[id].p, 0);
+    const diff = sonneP + windP - bedarf;
+    let rein = 0, raus = 0, uebrig = 0, fehlt = 0;
+    if (diff >= 0) { if (st.modus === 'laden') { rein = Math.min(diff, SPEICHER_MAX - st.speicher); st.speicher += rein; } uebrig = diff - rein; }
+    else { if (st.modus === 'entladen') { raus = Math.min(-diff, st.speicher); st.speicher -= raus; } fehlt = -diff - raus; }
+    st.letzte = { sonneP, windP, bedarf, rein, raus, uebrig, fehlt, tag: st.tag, wind: st.wind };
+    // Energiepunkte fliegen: Erzeuger → Netz → Verbraucher und Speicher (ein Punkt je Energiepunkt)
+    let v = 0;
+    for (let i = 0; i < sonneP; i++) flug(260 + (i % 3) * 64, 392, 260 + (i % 3) * 64, 494, (v++) * 70);
+    for (let i = 0; i < windP; i++) flug(i % 2 ? 190 : 110, i % 2 ? 300 : 262, i % 2 ? 190 : 110, 494, (v++) * 70);
+    for (let i = 0; i < raus; i++) flug(490, 430, 490, 494, i * 70, '#7cd38f');
+    let w = 0;
+    for (const id of Object.keys(VERBRAUCHER)) if (st.an[id]) {
+      const [x, y] = VERBRAUCHER[id].ziel;
+      const echteX = id === 'bahn' ? Math.max(40, Math.min(960, st.bahnX + 60)) : x;
+      for (let i = 0; i < VERBRAUCHER[id].p; i++) flug(echteX, 494, echteX, y, 700 + (w++) * 60);
+    }
+    for (let i = 0; i < rein; i++) flug(490, 494, 490, 430, 700 + i * 70, '#7cd38f');
+    stadtLicht(); bilanz(); fp.pruefen();
+    if (st.auto) { st.takt++; if (st.takt % 6 === 0) { st.tag = !st.tag; himmel(); regler(); } }
+    if (st.windAuto) { const neu = Math.max(0, Math.min(3, st.wind + [-1, 0, 1][Math.floor(Math.random() * 3)])); if (neu !== st.wind) { st.wind = neu; regler(); } }
+  }
+  intervall(takt, ruhig ? 2600 : 1900);
+  const bilanzKarte = h('section', { class: 'karte' });
+  function bilanz() {
+    const z = st.letzte;
+    bilanzKarte.replaceChildren(h('h3', {}, icoEl('blitz'), T('Energie-Rechnung', 'Energiebilanz (je Runde)')));
+    if (!z) return;
+    const reihe = (n, cls = '') => h('span', { class: 'energie' }, Array.from({ length: n }, () => h('i', { class: cls })), h('em', {}, n ? String(n) : '0'));
+    bilanzKarte.append(
+      h('div', { class: 'zeile' }, h('span', {}, icoEl('sonne'), T('Sonne', 'Solar')), reihe(z.sonneP)),
+      h('div', { class: 'zeile' }, h('span', {}, icoEl('wind'), 'Wind'), reihe(z.windP)),
+      h('div', { class: 'zeile' }, h('span', {}, icoEl('haus'), T('Verbrauch', 'Verbrauch')), reihe(z.bedarf, 'weg')));
+    if (z.rein || z.raus) bilanzKarte.append(h('div', { class: 'zeile' }, h('span', {}, icoEl('speicher'), 'Speicher'), z.rein ? h('span', { class: 'energie' }, Array.from({ length: z.rein }, () => h('i', { class: 'gruen' })), h('em', {}, T(`+${z.rein} gesammelt`, `+${z.rein} geladen`))) : h('span', { class: 'energie' }, Array.from({ length: z.raus }, () => h('i', { class: 'gruen' })), h('em', {}, T(`${z.raus} abgegeben`, `−${z.raus} entladen`)))));
+    let erg;
+    const pkt = (n) => (n === 1 ? '1 Punkt' : `${n} Punkte`), epkt = (n) => (n === 1 ? '1 Energiepunkt' : `${n} Energiepunkte`);
+    const fehlt = z.fehlt === 1 ? 'Es fehlt' : 'Es fehlen';
+    if (z.fehlt) erg = h('p', { class: 'ergebnis knapp' }, T(`${fehlt} ${pkt(z.fehlt)}! Die Lichter flackern.`, `${fehlt} ${epkt(z.fehlt)} – nicht alles kann versorgt werden.`));
+    else if (z.uebrig) erg = h('p', { class: 'ergebnis mehr' }, T(`${pkt(z.uebrig)} übrig. Niemand braucht das gerade.`, `Überschuss: ${pkt(z.uebrig)}. Ohne Speicher werden Wind- und Solaranlagen gedrosselt.`));
+    else erg = h('p', { class: 'ergebnis gut' }, T('Alles hat genug Strom!', 'Ausgeglichen: Alle Verbraucher sind versorgt.'));
+    bilanzKarte.append(erg, h('span', { class: 'modell' }, 'Modell'),
+      h('p', { class: 'klein' }, T('Ein gelber Punkt ist ein bisschen Energie.', 'Ein Punkt steht für eine Portion Energie. Echte Kraftwerke und Städte brauchen viel mehr – das Verhältnis ist vereinfacht.')));
+  }
+  const reglerKarte = h('section', { class: 'karte' });
+  function regler() {
+    const stufen = (wert, max, setzen, icoFn, label) => h('div', { class: 'stufen' + (max === 2 ? ' drei' : ''), role: 'group', 'aria-label': label },
+      Array.from({ length: max + 1 }, (_, i) => h('button', { class: 'knopf ' + (wert === i ? 'an' : ''), type: 'button', 'aria-pressed': String(wert === i), onclick: () => { setzen(i); aenderung(); } }, icoFn(i))));
+    const sonnenText = ['Wolken', 'wenig', 'Sonne', 'viel'], windText = ['still', 'leicht', 'Wind', 'Sturm'];
+    reglerKarte.replaceChildren(
+      h('h3', {}, icoEl('hand'), T('Steuerung', 'Steuerpult')),
+      h('div', { class: 'reihe' },
+        h('button', { class: 'knopf ' + (st.tag ? 'an' : ''), type: 'button', onclick: () => { st.tag = true; aenderung(); } }, icoEl('sonne'), 'Tag'),
+        h('button', { class: 'knopf ' + (!st.tag ? 'an' : ''), type: 'button', onclick: () => { st.tag = false; aenderung(); } }, icoEl('mond'), 'Nacht')),
+      h('p', { class: 'klein' }, st.tag ? T('Sonnenschein:', 'Sonnenschein:') : T('Nachts scheint keine Sonne.', 'Nachts liefern Solaranlagen nichts.')),
+      stufen(st.sonne, 3, (i) => { st.sonne = i; }, (i) => [h('span', { class: 'ico', html: ico(i ? 'sonne' : 'dampf') }), sonnenText[i]], 'Sonnenschein'),
+      h('p', { class: 'klein' }, 'Wind:'),
+      stufen(st.wind, 3, (i) => { st.wind = i; }, (i) => [h('span', { class: 'ico', html: ico('wind') }), windText[i]], 'Windstärke'),
+      h('p', { class: 'klein' }, T('Batteriespeicher:', 'Batteriespeicher:')),
+      stufen(['laden', 'aus', 'entladen'].indexOf(st.modus), 2, (i) => { st.modus = ['laden', 'aus', 'entladen'][i]; }, (i) => [h('span', { class: 'ico', html: ico('speicher') }), [T('Sammeln', 'Laden'), T('Pause', 'Aus'), T('Abgeben', 'Entladen')][i]], 'Speicher'),
+      h('p', { class: 'klein' }, T('Wer braucht Strom?', 'Verbraucher (Energiepunkte):')),
+      h('div', { class: 'verbraucher' }, Object.entries(VERBRAUCHER).map(([id, vb]) => h('button', { class: 'knopf ' + (st.an[id] ? 'an' : ''), type: 'button', 'aria-pressed': String(st.an[id]), onclick: () => { st.an[id] = !st.an[id]; aenderung(); } }, icoEl(vb.ico), h('span', {}, TT(vb.name), gross() ? h('small', {}, ` ${vb.p}`) : null)))),
+      h('div', { class: 'reihe' },
+        h('button', { class: 'knopf ' + (st.auto ? 'an' : ''), type: 'button', onclick: () => { st.auto = !st.auto; st.takt = 0; regler(); } }, icoEl('nochmal'), T('Tag und Nacht wechseln', 'Zeit läuft')),
+        h('button', { class: 'knopf ' + (st.windAuto ? 'an' : ''), type: 'button', onclick: () => { st.windAuto = !st.windAuto; regler(); } }, icoEl('wind'), T('Wind ändert sich', 'Wind schwankt'))));
+  }
+  function aenderung() { himmel(); regler(); takt(); }
+  const fragen = [
+    { id: 'nacht', frage: ['Was passiert nachts mit dem Sonnenstrom?', 'Wie viel Energie liefern die Solardächer nachts?'],
+      antworten: [{ wert: 'mehr', text: ['mehr', 'mehr als am Tag'], ico: 'heller' }, { wert: 'weniger', text: ['gar keiner', 'keine'], ico: 'mond' }, { wert: 'gleich', text: ['gleich viel', 'gleich viel'], ico: 'gleich' }],
+      start: () => { st.tag = true; himmel(); regler(); }, aufgabe: ['Mach es Nacht!', 'Schalte auf Nacht und schau in die Energiebilanz.'],
+      pruefe: () => st.letzte && !st.letzte.tag && st.letzte.sonneP === 0, richtig: 'weniger',
+      ergebnis: ['Nachts gibt es keinen Sonnenstrom.', 'Nachts liefern Solaranlagen keine Energie. Dann helfen Wind, Speicher oder andere Kraftwerke.'] },
+    { id: 'speicher', frage: ['Nacht und kein Wind. Wie bleibt das Licht an?', 'Nachts ist es windstill. Wie bleiben die Häuser hell?'],
+      antworten: [{ wert: 'speicher', text: ['Mit dem Speicher', 'Mit dem Batteriespeicher'], ico: 'speicher' }, { wert: 'lampen', text: ['Mit mehr Lampen', 'Mit mehr Laternen'], ico: 'lampe' }, { wert: 'gar', text: ['Gar nicht', 'Gar nicht'], ico: 'nein' }],
+      start: () => { st.speicher = SPEICHER_MAX; stadtLicht(); },
+      aufgabe: ['Nacht, Wind „still“, Häuser an – und Speicher auf „Abgeben“!', 'Stelle Nacht und Windstille ein, schalte die Häuser an und lass den Speicher entladen. Tipp: Schalte aus, was nachts niemand braucht.'],
+      pruefe: () => st.letzte && !st.letzte.tag && st.letzte.wind === 0 && st.an.haeuser && st.letzte.raus > 0 && st.letzte.fehlt === 0, richtig: 'speicher',
+      ergebnis: ['Der Speicher gibt Strom ab. Er hat ihn am Tag gesammelt!', 'Der Batteriespeicher hat tagsüber überschüssige Energie aufgenommen und gibt sie jetzt wieder ab.'] },
+    { id: 'zuviel', frage: ['Viel Sonne und Wind. Wohin mit dem vielen Strom?', 'Mittags: viel Sonne, viel Wind. Was tun mit dem Überschuss?'],
+      antworten: [{ wert: 'laden', text: ['In den Speicher', 'Speicher laden'], ico: 'speicher' }, { wert: 'weg', text: ['Wegwerfen', 'Wegwerfen'], ico: 'muell' }, { wert: 'lampen', text: ['Alle Lampen an', 'Alle Lampen an'], ico: 'lampe' }],
+      start: () => { st.speicher = Math.min(st.speicher, 4); stadtLicht(); },
+      aufgabe: ['Tag, viel Sonne, viel Wind – Speicher auf „Sammeln“!', 'Stelle Tag, viel Sonne und viel Wind ein und lade den Speicher.'],
+      pruefe: () => st.letzte && st.letzte.tag && st.sonne >= 2 && st.wind >= 2 && st.letzte.rein > 0, richtig: 'laden',
+      ergebnis: ['Der Speicher sammelt den Strom für später.', 'Der Speicher nimmt den Überschuss auf. Später, zum Beispiel nachts, gibt er ihn wieder ab.'] },
+  ];
+  const fp = forscherPult('zukunft', fragen);
+  pult.append(fp.el, bilanzKarte, reglerKarte);
+  himmel(); regler(); stadtLicht(); takt();
+}
+
+/* ================================================================ Lernwelt 6: Bring Weihnachten zum Leuchten ================================================================ */
+const MOTIVE = {
+  rentier: { name: ['Rentier', 'Rentier mit Leuchtnase'], farbe: '#ff3b30', glanz: '#ff8a80', led: [720, 296], leuchte: ['Die Nase leuchtet!', 'Die rote Nase leuchtet!'] },
+  baum: { name: ['Weihnachtsbaum', 'Baum mit Leuchtstern'], farbe: '#ffc400', glanz: '#fff1a6', led: [720, 110], leuchte: ['Der Stern leuchtet!', 'Der Stern auf dem Baum leuchtet!'] },
+  winter: { name: ['Winterlandschaft', 'Winterlandschaft mit Laterne'], farbe: '#ff9f1c', glanz: '#ffd9a0', led: [786, 222], leuchte: ['Die Laterne leuchtet!', 'Die Laterne leuchtet im Schnee!'] },
+};
+function motivBild(id) {
+  if (id === 'rentier') return `<rect x="540" y="20" width="340" height="460" rx="16" fill="#fdf6ea"/>
+    <path d="M650 150 C610 120 600 80 620 50 M630 110 C600 100 590 80 596 66 M790 150 C830 120 840 80 820 50 M810 110 C840 100 850 80 844 66" fill="none" stroke="#7a4f27" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="720" cy="240" rx="88" ry="104" fill="#a86b3a"/><ellipse cx="642" cy="176" rx="26" ry="14" fill="#a86b3a" transform="rotate(-30 642 176)"/><ellipse cx="798" cy="176" rx="26" ry="14" fill="#a86b3a" transform="rotate(30 798 176)"/>
+    <ellipse cx="720" cy="290" rx="52" ry="44" fill="#d9a873"/><circle cx="686" cy="212" r="12" fill="#1b2745"/><circle cx="754" cy="212" r="12" fill="#1b2745"/><circle cx="690" cy="208" r="4" fill="#fff"/><circle cx="758" cy="208" r="4" fill="#fff"/>
+    <path d="M700 330 q20 14 40 0" fill="none" stroke="#7a4f27" stroke-width="5" stroke-linecap="round"/>
+    <path d="M640 360 q80 40 160 0 v24 q-80 40 -160 0Z" fill="#d4463f"/><circle cx="720" cy="396" r="12" fill="#ffc83d"/>`;
+  if (id === 'baum') return `<rect x="540" y="20" width="340" height="460" rx="16" fill="#fdf6ea"/>
+    <path d="M720 118 L788 236 H652Z M720 180 L812 330 H628Z M720 260 L836 430 H604Z" fill="#2f8a5a"/><rect x="704" y="430" width="32" height="36" fill="#7a5a3a"/>
+    <circle cx="680" cy="250" r="9" fill="#d4463f"/><circle cx="760" cy="300" r="9" fill="#3d6fb6"/><circle cx="700" cy="380" r="9" fill="#ffc83d"/><circle cx="780" cy="396" r="9" fill="#d4463f"/><circle cx="740" cy="220" r="8" fill="#ffc83d"/>
+    <path d="M720 82 l9 20 22 2-16 15 5 22-20-11-20 11 5-22-16-15 22-2Z" fill="#ffe27a" stroke="#c9a227" stroke-width="3"/>`;
+  return `<rect x="540" y="20" width="340" height="460" rx="16" fill="#1f2f5c"/>
+    <g fill="#fff"><circle cx="580" cy="60" r="3"/><circle cx="640" cy="100" r="2"/><circle cx="830" cy="70" r="3"/><circle cx="700" cy="50" r="2"/></g>
+    <circle cx="610" cy="110" r="26" fill="#fff6d6"/>
+    <path d="M540 360 Q640 300 740 350 T880 330 V480 H540Z" fill="#fff"/><path d="M540 410 Q660 380 760 420 T880 400 V480 H540Z" fill="#e3eef8"/>
+    <circle cx="650" cy="360" r="28" fill="#fff" stroke="#c9dcee" stroke-width="3"/><circle cx="650" cy="318" r="20" fill="#fff" stroke="#c9dcee" stroke-width="3"/><path d="M650 318 l12 4-12 3Z" fill="#f59e0b"/><circle cx="644" cy="312" r="2.5" fill="#1b2745"/><circle cx="656" cy="312" r="2.5" fill="#1b2745"/>
+    <path d="M786 400 V244" stroke="#2a2f3f" stroke-width="8"/><path d="M770 244 h32 l-6 -26 h-20Z" fill="#2a2f3f"/><rect x="774" y="204" width="24" height="16" rx="3" fill="#2a2f3f"/>`;
+}
+// Innenseite: LED oben links (Kathode links, Anode rechts), Widerstand in der Minus-Bahn, Knopfzelle unten rechts unter der Klappe
+const BAHN_PLUS = 'M176 150 H300 V250 H420 V318';
+const BAHN_MINUS = 'M124 162 V244 M124 302 V420 H396';
+const W6 = { motiv: null, seite: 'basteln', gelegt: { batterie: false, plus: false, minus: false, widerstand: false, led: false }, ledUm: false, battUm: false, zu: false, ereignis: null, schritt: 0 };
+const TEILE = {
+  batterie: { name: ['Knopfzelle', 'Knopfzelle 3 V'], ico: 'batterie' },
+  plus: { name: ['Kupferband +', 'Kupferband (Plus)'], ico: 'kabel' },
+  minus: { name: ['Kupferband −', 'Kupferband (Minus)'], ico: 'kabel' },
+  widerstand: { name: ['Widerstand', 'Widerstand 100 Ω'], ico: 'gleich' },
+  led: { name: ['LED', 'LED'], ico: 'led' },
+};
+const kartenLeuchtet = () => Object.values(W6.gelegt).every(Boolean) && W6.zu && !W6.ledUm && !W6.battUm;
+function weltKarte(main) {
+  const st = W6;
+  if (!st.motiv) { motivWahl(main); return; }
+  if (st.seite === 'anleitung') { anleitung(main); return; }
+  const m = MOTIVE[st.motiv];
+  const buehne = h('div', { class: 'buehne w6' });
+  const pult = h('div', { class: 'pult' });
+  main.append(h('div', { class: 'welt' }, buehne, pult));
+  function bild() {
+    const g = st.gelegt, an = kartenLeuchtet();
+    buehne.classList.toggle('leuchtet', an);
+    const ledX = 150, ledY = 150;
+    const led = g.led ? `<g ${st.ledUm ? `transform="translate(${2 * ledX} 0) scale(-1 1)"` : ''}>
+        <path d="M140 150 H124 V162" fill="none" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round"/>
+        <path d="M160 150 H176" fill="none" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="150" cy="150" r="16" fill="${an ? m.glanz : m.farbe}" stroke="#7a2a2a" stroke-width="2" opacity=".9"/>
+        <text x="182" y="140" font-size="18" font-weight="900" fill="#d4463f">+</text></g>` : `<circle class="slot" cx="${ledX}" cy="${ledY}" r="18"/>`;
+    const batt = g.batterie ? `<g><circle cx="420" cy="410" r="48" fill="#cfd6e0" stroke="#8d9bb5" stroke-width="4"/><circle cx="420" cy="410" r="38" fill="#e3e8ef"/>
+        <text x="420" y="${st.battUm ? 426 : 422}" text-anchor="middle" font-size="${st.battUm ? 40 : 34}" font-weight="900" fill="#1b2745">${st.battUm ? '−' : '+'}</text>
+        ${gross() ? `<text x="420" y="448" text-anchor="middle" font-size="13" font-weight="800" fill="#4a5a80">${st.battUm ? 'Unterseite' : 'CR2032 · 3 V'}</text>` : ''}</g>` : '<circle class="slot" cx="420" cy="410" r="48"/>';
+    const wid = g.widerstand ? `<path d="M124 244 V252 M124 294 V302" stroke="#9aa3b5" stroke-width="4"/><rect x="112" y="252" width="24" height="42" rx="10" fill="#e8c99a"/><rect x="112" y="260" width="24" height="5" fill="#7a4a25"/><rect x="112" y="270" width="24" height="5" fill="#1b1b1b"/><rect x="112" y="280" width="24" height="5" fill="#7a4a25"/>${gross() ? '<text x="146" y="280" font-size="15" font-weight="800" fill="#4a5a80">100 Ω</text>' : ''}` : '<rect class="slot" x="110" y="250" width="28" height="46" rx="10"/>';
+    const plus = g.plus ? `<path d="${BAHN_PLUS}" fill="none" stroke="#c7743b" stroke-width="12" stroke-linejoin="round"/>${st.zu ? '<path d="M420 318 V364" stroke="#c7743b" stroke-width="12"/>' : ''}` : `<path class="slot" d="${BAHN_PLUS}"/>`;
+    const minus = g.minus ? `<path d="${BAHN_MINUS}" fill="none" stroke="#c7743b" stroke-width="12" stroke-linejoin="round"/>` : `<path class="slot" d="${BAHN_MINUS}"/>`;
+    buehne.innerHTML = `<svg viewBox="0 0 900 500" role="img" aria-label="Bastelkarte: innen der Stromkreis, vorne das Motiv">
+      <defs><radialGradient id="w6g"><stop offset="0" stop-color="${m.glanz}"/><stop offset=".45" stop-color="${m.farbe}" stop-opacity=".55"/><stop offset="1" stop-color="${m.farbe}" stop-opacity="0"/></radialGradient></defs>
+      <rect width="900" height="500" fill="#f2f6fb"/>
+      <rect x="20" y="20" width="490" height="460" rx="16" fill="#fffaf0" stroke="#e6d7bd" stroke-width="3"/>
+      <text x="44" y="56" font-size="20" font-weight="900" fill="#8a6a3a">${T('Innen', 'Innenseite')}</text>
+      <path d="M340 300 H510 M340 300 V480" stroke="#c9b896" stroke-width="3" stroke-dasharray="10 8"/>
+      <text x="350" y="292" font-size="15" font-weight="800" fill="#8a6a3a">${T('Klappe', 'Klappe (Schalter)')}</text>
+      <circle id="w6glowInnen" cx="150" cy="150" r="60" fill="url(#w6g)"/>
+      ${minus}${plus}${wid}${batt}${led}
+      ${gross() && g.plus ? '<text x="300" y="236" font-size="15" font-weight="800" fill="#8a6a3a">Plus-Bahn</text>' : ''}${gross() && g.minus ? '<text x="200" y="412" font-size="15" font-weight="800" fill="#8a6a3a">Minus-Bahn</text>' : ''}
+      ${st.zu ? '<path d="M340 300 L510 300 L510 480 L340 480Z" fill="#fff6e0" opacity=".55"/><text x="425" y="474" text-anchor="middle" font-size="16" font-weight="900" fill="#8a6a3a">gedrückt</text>' : ''}
+      ${motivBild(st.motiv)}
+      <circle id="w6glow" cx="${m.led[0]}" cy="${m.led[1]}" r="70" fill="url(#w6g)"/>
+      <circle cx="${m.led[0]}" cy="${m.led[1]}" r="14" fill="${an ? m.glanz : m.farbe}" stroke="#7a2a2a" stroke-width="2"/>
+      <text x="564" y="56" font-size="20" font-weight="900" fill="${st.motiv === 'winter' ? '#fff' : '#8a6a3a'}">${T('Vorne', 'Vorderseite')}</text>
+    </svg>`;
+    const svg = buehne.firstElementChild;
+    // Teile auf der Karte antippen: LED oder Knopfzelle umdrehen
+    svg.addEventListener('click', (e) => {
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+      if (st.gelegt.led && Math.hypot(p.x - 150, p.y - 150) < 34) { st.ledUm = !st.ledUm; st.ereignis = 'led'; alles(); }
+      else if (st.gelegt.batterie && Math.hypot(p.x - 420, p.y - 410) < 52) { st.battUm = !st.battUm; st.ereignis = 'batterie'; alles(); }
+    });
+  }
+  const teileKarte = h('section', { class: 'karte' });
+  function teile() {
+    const fehlt = Object.keys(st.gelegt).filter((t) => !st.gelegt[t]);
+    teileKarte.replaceChildren(h('h3', {}, icoEl('hand'), fehlt.length ? T('Lege die Teile auf die Karte!', 'Baue den Stromkreis: Teile antippen') : T('Alles liegt!', 'Alle Teile liegen')),
+      h('div', { class: 'teile' }, Object.entries(TEILE).map(([id, t]) => h('button', { class: 'knopf ' + (st.gelegt[id] ? 'gruen' : ''), type: 'button', disabled: st.gelegt[id] ? true : null, onclick: () => { st.gelegt[id] = true; st.ereignis = 'gelegt'; alles(); } },
+        icoEl(st.gelegt[id] ? 'haken' : t.ico), TT(t.name)))));
+    if (!fehlt.length) {
+      teileKarte.append(h('div', { class: 'reihe' },
+        h('button', { class: 'knopf ' + (st.zu ? 'rot' : 'an'), type: 'button', onclick: () => { st.zu = !st.zu; st.ereignis = st.zu ? 'zu' : 'auf'; alles(); } }, icoEl('hand'), st.zu ? T('Klappe loslassen', 'Klappe öffnen') : T('Klappe zudrücken!', 'Klappe zudrücken')),
+        h('button', { class: 'knopf', type: 'button', onclick: () => { st.ledUm = !st.ledUm; st.ereignis = 'led'; alles(); } }, icoEl('drehen'), T('LED drehen', 'LED umdrehen')),
+        h('button', { class: 'knopf', type: 'button', onclick: () => { st.battUm = !st.battUm; st.ereignis = 'batterie'; alles(); } }, icoEl('drehen'), T('Batterie drehen', 'Knopfzelle umdrehen'))));
+    }
+    let hinweis;
+    if (kartenLeuchtet()) hinweis = h('p', { class: 'ergebnis gut' }, T(m.leuchte[0], m.leuchte[1]));
+    else if (st.zu && st.ledUm) hinweis = h('p', { class: 'ergebnis knapp' }, T('Die LED ist falsch herum. Dreh sie um!', 'Die LED sperrt: Ihr langes Bein (+) muss an die Plus-Bahn.'));
+    else if (st.zu && st.battUm) hinweis = h('p', { class: 'ergebnis knapp' }, T('Die Batterie liegt falsch herum.', 'Die Knopfzelle liegt verkehrt: Plus muss nach oben zur Plus-Bahn.'));
+    else if (!fehlt.length && !st.zu) hinweis = h('p', { class: 'hinweis' }, T('Drück die Klappe zu – wie ein Schalter.', 'Die Klappe ist der Schalter: Zudrücken schließt den Stromkreis.'));
+    if (hinweis) teileKarte.append(hinweis);
+    if (gross()) teileKarte.append(h('p', { class: 'klein' }, 'Knopfzelle 3 V, rote oder gelbe LED (etwa 2 V), Widerstand 100 Ω: Es fließen nur wenige Milliampere.'));
+  }
+  const fragen = [
+    { id: 'leuchten', frage: ['Was braucht die LED zum Leuchten?', 'Was braucht die LED, damit sie leuchtet?'],
+      antworten: [{ wert: 'kreis', text: ['Einen ganzen Kreis', 'Einen geschlossenen Stromkreis'], ico: 'kabel' }, { wert: 'kleber', text: ['Nur Kleber', 'Nur Klebeband'], ico: 'anleitung' }, { wert: 'licht', text: ['Sonnenlicht', 'Sonnenlicht'], ico: 'sonne' }],
+      aufgabe: ['Leg alle Teile und drück die Klappe zu!', 'Lege alle Teile und schließe den Stromkreis mit der Klappe.'], pruefe: () => kartenLeuchtet(), richtig: 'kreis',
+      ergebnis: ['Ja! Batterie, Kupferband, Widerstand und LED bilden einen Kreis.', 'Strom fließt von Plus über das Kupferband, die LED und den Widerstand zurück zu Minus – ein geschlossener Stromkreis.'] },
+    { id: 'falsch', frage: ['Leuchtet sie, wenn die Batterie falsch herum liegt?', 'Leuchtet die LED, wenn die Knopfzelle verkehrt herum liegt?'],
+      antworten: [{ wert: 'ja', text: ['Ja', 'Ja'], ico: 'ja' }, { wert: 'nein', text: ['Nein', 'Nein'], ico: 'nein' }],
+      start: () => { st.battUm = false; st.ereignis = null; },
+      aufgabe: ['Dreh die Batterie um und drück die Klappe!', 'Drehe die Knopfzelle um (antippen oder Knopf) und drücke die Klappe.'],
+      pruefe: () => st.battUm && st.zu && Object.values(st.gelegt).every(Boolean) && !st.ledUm, richtig: 'nein',
+      ergebnis: ['Nein! Dann fließt der Strom falsch herum. Die LED bleibt dunkel.', 'Nein. Jetzt liegt Plus am kurzen Bein der LED – sie sperrt wie eine Einbahnstraße.'] },
+  ];
+  const fp = forscherPult('karte', fragen);
+  const nav = h('section', { class: 'karte' }, h('div', { class: 'reihe' },
+    h('button', { class: 'knopf', type: 'button', onclick: () => { st.motiv = null; st.zu = false; zeige(); } }, icoEl('karte'), T('Anderes Motiv', 'Motiv wechseln')),
+    h('button', { class: 'knopf an', type: 'button', onclick: () => { st.seite = 'anleitung'; zeige(); } }, icoEl('anleitung'), T('Bastelanleitung', 'Bastelanleitung'))));
+  pult.append(fp.el, teileKarte, nav);
+  let warLeuchtend = kartenLeuchtet();
+  function alles() {
+    bild(); teile(); fp.pruefen();
+    const jetzt = kartenLeuchtet();
+    if (jetzt && !warLeuchtend && fp.phase() !== 'geloest' && !zustand.sterne.has('karte:leuchtet')) { sternVergeben('karte:leuchtet', T(m.leuchte[0], m.leuchte[1])); }
+    warLeuchtend = jetzt;
+  }
+  alles();
+}
+function motivWahl(main) {
+  main.append(h('section', { class: 'karte' }, text(T('Such dir ein Bild für deine Karte aus!', 'Wähle ein Motiv für deine LED-Weihnachtskarte.'), 'frage'),
+    h('div', { class: 'motive' }, Object.entries(MOTIVE).map(([id, m]) => h('button', { class: 'motiv', type: 'button', onclick: () => { W6.motiv = id; W6.seite = 'basteln'; zeige(); } },
+      h('span', { html: `<svg viewBox="540 20 340 460" aria-hidden="true">${motivBild(id)}<circle cx="${m.led[0]}" cy="${m.led[1]}" r="14" fill="${m.farbe}"/></svg>` }), TT(m.name))))),
+    h('section', { class: 'karte' }, h('div', { class: 'reihe' }, h('button', { class: 'knopf', type: 'button', onclick: () => { W6.motiv = W6.motiv || 'baum'; W6.seite = 'anleitung'; zeige(); } }, icoEl('anleitung'), T('Gleich zur Bastelanleitung', 'Direkt zur Bastelanleitung')))));
+}
+/* Bastelanleitung für die echte Karte (Bilder: Innenseite, Schritt für Schritt) */
+function anleitungsBild(n, motiv) {
+  const m = MOTIVE[motiv || 'baum'];
+  const karte = '<rect x="20" y="20" width="360" height="240" rx="12" fill="#fffaf0" stroke="#e6d7bd" stroke-width="3"/>';
+  const led = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="${m.farbe}"/><path d="M${x - 10} ${y + 8} l-12 10 M${x + 10} ${y + 8} l18 12" stroke="#8d9bb5" stroke-width="4" stroke-linecap="round"/><text x="${x + 30}" y="${y + 30}" font-size="16" font-weight="900" fill="#d4463f">+</text>`;
+  const plus = '<path d="M108 92 H200 V150 H300 V182" fill="none" stroke="#c7743b" stroke-width="10" stroke-linejoin="round"/>';
+  const minus = '<path d="M68 88 V140 M68 172 V226 H282" fill="none" stroke="#c7743b" stroke-width="10" stroke-linejoin="round"/>';
+  const wid = '<rect x="58" y="140" width="20" height="32" rx="8" fill="#e8c99a"/><rect x="58" y="148" width="20" height="4" fill="#7a4a25"/><rect x="58" y="156" width="20" height="4" fill="#1b1b1b"/><rect x="58" y="164" width="20" height="4" fill="#7a4a25"/>';
+  const batt = '<circle cx="300" cy="216" r="30" fill="#cfd6e0" stroke="#8d9bb5" stroke-width="3"/><text x="300" y="226" text-anchor="middle" font-size="26" font-weight="900" fill="#1b2745">+</text>';
+  const falz = '<path d="M240 170 H380 M240 170 V260" stroke="#c9b896" stroke-width="3" stroke-dasharray="8 6"/>';
+  const bilder = [
+    `${karte}<g transform="translate(40 50)"><rect width="80" height="60" rx="6" fill="#fdf6ea" stroke="#d4463f" stroke-width="3"/><path d="M40 10 58 44H22Z" fill="#2f8a5a"/></g><g transform="translate(150 60)"><circle cx="22" cy="22" r="20" fill="#cfd6e0" stroke="#8d9bb5" stroke-width="3"/><text x="22" y="30" text-anchor="middle" font-size="20" font-weight="900">+</text></g><g transform="translate(210 50)">${'<path d="M10 20 a12 12 0 0 1 24 0 v14 h-24Z" fill="#ff5a4a"/><path d="M16 34v26M28 34v20" stroke="#8d9bb5" stroke-width="3"/>'}</g><g transform="translate(270 52)"><circle cx="30" cy="30" r="24" fill="none" stroke="#c7743b" stroke-width="10"/></g><g transform="translate(60 150)"><rect width="50" height="16" rx="7" fill="#e8c99a"/></g><g transform="translate(140 140)"><rect width="70" height="22" rx="4" fill="#cfefff" stroke="#7fb5e0"/></g><g transform="translate(240 140)"><path d="M0 40 L60 0 M8 46 L68 6" stroke="#4a5a80" stroke-width="6" stroke-linecap="round"/></g>`,
+    `${karte}<g transform="translate(-340 -10) scale(1)"></g><rect x="120" y="40" width="160" height="200" rx="10" fill="#fdf6ea" stroke="#d4463f" stroke-width="3"/><g transform="translate(200 ${motiv === 'baum' ? 80 : 130})"><circle r="26" fill="none" stroke="#d4463f" stroke-width="3" stroke-dasharray="6 5"/><circle r="5" fill="#1b2745"/></g><path d="M300 70 l40 -30" stroke="#4a5a80" stroke-width="6" stroke-linecap="round"/><path d="M296 74 l-8 6" stroke="#8d9bb5" stroke-width="3"/>`,
+    `${karte}${led(88, 84)}<path d="M60 60 h80" stroke="#c9b896" stroke-width="2" stroke-dasharray="5 4"/><text x="150" y="70" font-size="15" font-weight="800" fill="#8a6a3a">langes Bein = Plus</text>`,
+    `${karte}${falz}${led(88, 84)}${plus}`,
+    `${karte}${falz}${led(88, 84)}${plus}${minus}${wid}`,
+    `${karte}${falz}${led(88, 84)}${plus}${minus}${wid}${batt}<path d="M330 150 q30 20 10 50" fill="none" stroke="#4a5a80" stroke-width="4" marker-end=""/><path d="M336 196l4 10 6-10" fill="none" stroke="#4a5a80" stroke-width="4" stroke-linecap="round"/>`,
+    `${karte}${falz}${led(88, 84)}${plus}${minus}${wid}${batt}<circle cx="88" cy="84" r="46" fill="${m.glanz}" opacity=".55"/><path d="M240 170 H380 V260 H240Z" fill="#fff6e0" opacity=".6"/><g transform="translate(300 200)"><path d="M-14 -6 v-22 a6 6 0 0 1 12 0 v16 v-6 a6 6 0 0 1 12 0 v10 c0 12-8 20-18 20 h-2 c-8 0-12-6-14-10l-6-12" fill="#fff3c4" stroke="#1b2745" stroke-width="3"/></g>`,
+  ];
+  return `<svg viewBox="0 0 400 280" role="img" aria-label="Bild zum Bastelschritt">${bilder[n]}</svg>`;
+}
+const ANLEITUNG = [
+  { titel: ['Das brauchst du', 'Material'], text: null },
+  { titel: ['Bild malen', 'Motiv malen, Loch stechen'], text: ['Male dein Bild vorne auf die Karte. Ein Erwachsener sticht ein kleines Loch für die LED.', 'Male das Motiv auf die Vorderseite und markiere die Stelle für die LED (Nase, Stern oder Laterne). Ein Erwachsener sticht dort ein kleines Loch.'] },
+  { titel: ['LED durchstecken', 'LED einsetzen'], text: ['Steck die LED von vorne durch. Biege die Beinchen hinten flach. Das lange Bein ist Plus!', 'Stecke die LED von vorne durch das Loch. Biege die Beinchen auf der Innenseite flach auseinander. Das lange Bein (Anode) ist Plus – markiere es mit „+“.'] },
+  { titel: ['Plus-Band kleben', 'Plus-Bahn kleben'], text: ['Klebe Kupferband vom langen Bein bis in die Ecke auf die Klappe.', 'Klebe Kupferband vom langen Bein bis zur unteren Ecke über die Faltlinie auf die Klappe. An Ecken das Band falten statt abreißen.'] },
+  { titel: ['Minus-Band kleben', 'Minus-Bahn mit Widerstand'], text: ['Klebe zweites Band vom kurzen Bein bis zur Batterie-Stelle. Der Widerstand kommt dazwischen. Die Bänder dürfen sich nicht berühren!', 'Klebe eine zweite Bahn vom kurzen Bein (Kathode) bis zum Platz der Knopfzelle. Setze den Widerstand in eine Lücke dieser Bahn. Plus- und Minus-Bahn dürfen sich nie berühren.'] },
+  { titel: ['Batterie einlegen', 'Knopfzelle einlegen'], text: ['Leg die Batterie auf das Minus-Band. Plus zeigt nach oben. Falte die Klappe darüber.', 'Lege die Knopfzelle mit Minus nach unten auf die Minus-Bahn – die beschriftete Plus-Seite zeigt nach oben. Falte die Klappe so, dass die Plus-Bahn auf der Knopfzelle liegt.'] },
+  { titel: ['Drücken – es leuchtet!', 'Festkleben und testen'], text: ['Klebe alles gut fest. Drück auf die Klappe: Es leuchtet! Wenn nicht: LED umdrehen und Band fest andrücken.', 'Klebe die LED-Beine mit Klebeband fest auf die Bahnen. Drücke die Klappe: Die LED leuchtet. Wenn nicht: LED umdrehen, Band andrücken, Lücken suchen.'] },
+];
+function anleitung(main) {
+  const st = W6, n = st.schritt, a = ANLEITUNG[n];
+  const inhalt = [h('h3', {}, h('span', { class: 'schritt-nr' }, String(n + 1)), TT(a.titel))];
+  if (n === 0) {
+    inhalt.push(h('ul', { class: 'liste' },
+      ['Karte aus festem Papier (Tonkarton)', T('Knopfzelle (3 Volt)', 'Knopfzelle CR2032 (3 V)'), T('LED (rot oder gelb)', 'LED, rot oder gelb (das lange Bein ist Plus)'), T('Kupferband zum Kleben', 'Kupferklebeband mit leitfähigem Kleber'), T('kleiner Widerstand', 'Widerstand 100 Ω (schützt die LED)'), 'Klebeband, Stifte'].map((x) => h('li', {}, x))),
+      h('p', { class: 'hinweis warm' }, h('b', {}, 'Sicherheit: '), T('Knopfzellen nie in den Mund nehmen! Nach dem Basteln einsammeln. Schere und Nadel nur mit Erwachsenen.', 'Knopfzellen sind sehr gefährlich, wenn man sie verschluckt – nie in den Mund nehmen und nach dem Basteln einsammeln. Loch stechen und schneiden nur mit Erwachsenen.')));
+  } else inhalt.push(text(TT(a.text)));
+  const leiste = h('div', { class: 'punkte-leiste' }, ANLEITUNG.map((_, i) => h('button', { type: 'button', class: i === n ? 'an' : '', 'aria-label': `Schritt ${i + 1}`, onclick: () => { st.schritt = i; zeige(); } })));
+  main.append(h('div', { class: 'menue' },
+    h('div', { class: 'schrittbild' }, h('span', { html: anleitungsBild(n, st.motiv) }), h('div', { class: 'pult' }, ...inhalt,
+      h('div', { class: 'reihe' },
+        h('button', { class: 'knopf', type: 'button', disabled: n === 0 ? true : null, onclick: () => { st.schritt--; zeige(); } }, T('Zurück', 'Zurück')),
+        n < ANLEITUNG.length - 1 ? h('button', { class: 'knopf an', type: 'button', onclick: () => { st.schritt++; zeige(); } }, T('Weiter', 'Nächster Schritt'), icoEl('pfeil'))
+          : h('button', { class: 'knopf gruen', type: 'button', onclick: () => { st.seite = 'basteln'; zeige(); } }, icoEl('karte'), T('Zum Bastel-Spiel', 'Zurück zum Simulator'))),
+      leiste)),
+    h('div', { class: 'reihe' }, h('button', { class: 'knopf', type: 'button', onclick: () => { st.seite = 'basteln'; zeige(); } }, icoEl('karte'), T('Zurück zur Karte', 'Zurück zum Bastelsimulator')))));
+}
+
+/* ================================================================ Hauptmenü und Steuerung ================================================================ */
+const KACHELBILD = {
+  'ohne-strom': '<rect width="200" height="120" fill="#24345f"/><rect y="100" width="200" height="20" fill="#fff"/><path d="M50 60 100 24l50 36Z" fill="#b5523b"/><rect x="58" y="58" width="84" height="44" fill="#e7d2b4"/><rect x="66" y="66" width="28" height="22" fill="#ffc83d"/><rect x="106" y="66" width="28" height="22" fill="#2a3e6e"/><rect x="162" y="56" width="20" height="30" rx="5" fill="#e3eef8"/><rect x="166" y="60" width="12" height="12" rx="4" fill="#2f8a5a"/>',
+  labor: '<rect width="200" height="120" fill="#f7fbff"/><path d="M50 40H150V92H50Z" fill="none" stroke="#c7743b" stroke-width="6" stroke-linejoin="round"/><rect x="36" y="52" width="28" height="34" rx="6" fill="#2f8a5a"/><rect x="36" y="52" width="28" height="12" rx="6" fill="#ffc83d"/><circle cx="150" cy="66" r="26" fill="#ffd76a" opacity=".5"/><path d="M144 58h10a10 10 0 0 1 0 20h-10Z" fill="#ff5a4a"/><circle cx="100" cy="40" r="7" fill="#ffc83d"/><circle cx="76" cy="92" r="7" fill="#ffc83d"/><circle cx="124" cy="92" r="7" fill="#ffc83d"/>',
+  quellen: '<rect width="200" height="120" fill="#bfe1f7"/><circle cx="168" cy="26" r="14" fill="#ffc83d"/><path d="M0 92q50-30 100 0t100 0v28H0Z" fill="#7cc48f"/><rect x="58" y="34" width="5" height="52" fill="#fff"/><g transform="translate(60 34)"><path d="M0 0 4-30-4-30Z M0 0 28 14 24 20Z M0 0-27 16-24 21Z" fill="#fff" stroke="#c9dcee"/></g><rect x="120" y="78" width="46" height="16" fill="#1b2745" transform="skewX(-20)"/><path d="M118 80h40M122 86h40" stroke="#7fc8f8" stroke-width="2"/>',
+  reise: '<rect width="200" height="120" fill="#e3eef8"/><path d="M20 100 40 30l20 70M28 70h24M33 50h14" fill="none" stroke="#4a5a80" stroke-width="4"/><path d="M40 32Q100 58 160 40" fill="none" stroke="#1b2745" stroke-width="2.5"/><rect x="140" y="62" width="44" height="40" fill="#e7d2b4"/><path d="M134 64 162 42l28 22Z" fill="#b5523b"/><circle cx="162" cy="84" r="10" fill="#ffc83d"/><circle cx="90" cy="47" r="5" fill="#ffc83d"/><circle cx="120" cy="49" r="5" fill="#ffc83d"/>',
+  zukunft: '<rect width="200" height="120" fill="#24345f"/><circle cx="170" cy="22" r="11" fill="#fff3c4"/><rect x="20" y="52" width="30" height="50" fill="#3d6fb6"/><rect x="56" y="38" width="26" height="64" fill="#4a5a80"/><rect x="88" y="60" width="34" height="42" fill="#2f8a5a"/><rect x="132" y="66" width="34" height="36" rx="6" fill="#2f8a5a" stroke="#ffc83d" stroke-width="3"/><path d="M152 72l-6 10h5l-2 9 7-11h-5Z" fill="#ffc83d"/><g fill="#ffc83d"><rect x="26" y="60" width="6" height="6"/><rect x="38" y="72" width="6" height="6"/><rect x="62" y="46" width="6" height="6"/><rect x="70" y="62" width="6" height="6"/><rect x="96" y="70" width="6" height="6"/></g><rect y="102" width="200" height="18" fill="#eef4fc"/>',
+  karte: '<rect width="200" height="120" fill="#fde4e1"/><rect x="50" y="10" width="100" height="100" rx="8" fill="#fff" stroke="#d4463f" stroke-width="3"/><path d="M100 30 124 70H76Z M100 48 130 92H70Z" fill="#2f8a5a"/><circle cx="100" cy="28" r="16" fill="#ffd76a" opacity=".6"/><path d="M100 18l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7Z" fill="#ffc83d"/><rect x="94" y="92" width="12" height="10" fill="#7a5a3a"/>',
+};
+const WELTEN = [
+  { id: 'ohne-strom', name: ['Ohne Strom', 'Eine Welt ohne Strom'], mount: weltOhneStrom },
+  { id: 'labor', name: ['Stromkreis-Labor', 'Das Stromkreis-Labor'], mount: weltLabor },
+  { id: 'quellen', name: ['Woher kommt der Strom?', 'Woher kommt unser Strom?'], mount: (m) => typeof weltQuellen === 'function' ? weltQuellen(m) : bald(m) },
+  { id: 'reise', name: ['Die Reise des Stroms', 'Die Reise des Stroms'], mount: (m) => typeof weltReise === 'function' ? weltReise(m) : bald(m) },
+  { id: 'zukunft', name: ['Stadt der Zukunft', 'Die Stadt der Zukunft'], mount: (m) => typeof weltZukunft === 'function' ? weltZukunft(m) : bald(m) },
+  { id: 'karte', name: ['Weihnachten leuchtet', 'Bring Weihnachten zum Leuchten'], mount: (m) => typeof weltKarte === 'function' ? weltKarte(m) : bald(m) },
+];
+function bald(m) { m.append(h('p', { class: 'karte' }, 'Diese Lernwelt wird gerade gebaut.')); }
+const sterneVon = (id) => [...zustand.sterne].filter((x) => x.startsWith(id + ':')).length;
+function girlande() {
+  const farben = ['#ffc83d', '#ff5a4a', '#7fc8f8', '#7cd38f', '#ffc83d', '#ff8fb1'];
+  let g = '<path d="M0 18 Q83 52 166 18 T333 18 T500 18 T666 18 T833 18 T1000 18" fill="none" stroke="#0f1830" stroke-width="3"/>';
+  WELTEN.forEach((w, i) => {
+    const x = 83 + i * 167, an = sterneVon(w.id) > 0;
+    g += `<g transform="translate(${x} 36)">${an ? `<circle r="26" fill="${farben[i]}" opacity=".35"/>` : ''}<rect x="-5" y="-14" width="10" height="9" rx="2" fill="#4a5a80"/><path d="M0 -6c10 0 13 9 13 16a13 13 0 0 1-26 0c0-7 3-16 13-16Z" fill="${an ? farben[i] : '#5a6890'}" stroke="${an ? '#fff' : '#3d4b70'}" stroke-width="2"/></g>`;
+  });
+  return `<svg class="girlande" viewBox="0 0 1000 72" role="img" aria-label="Lichterkette: Jede Lernwelt mit einem Leuchtstern lässt eine Lampe leuchten">${g}</svg>`;
+}
+function menue(main) {
+  main.append(h('div', { class: 'menue' },
+    h('section', { class: 'menue-kopf' },
+      h('h2', {}, 'Die kleine Weihnachts-Stromwerkstatt'),
+      h('p', {}, T('Sechs Welten voller Strom. Wo willst du forschen?', 'Sechs Lernwelten rund um Strom und Energie. Für jedes Experiment gibt es einen Leuchtstern.')),
+      h('div', { html: girlande() })),
+    h('div', { class: 'wer', role: 'group', 'aria-label': 'Wer forscht heute?' },
+      h('button', { class: 'knopf ' + (gross() ? '' : 'an'), type: 'button', onclick: () => stufeSetzen('klein') }, h('span', { class: 'ico', html: ico('lupe') }), h('span', {}, h('b', {}, 'Kleine Stromforscher'), h('br'), h('small', {}, 'Klasse 1–2 · viele Bilder'))),
+      h('button', { class: 'knopf ' + (gross() ? 'an' : ''), type: 'button', onclick: () => stufeSetzen('gross') }, h('span', { class: 'ico', html: ico('blitz') }), h('span', {}, h('b', {}, 'Große Stromforscher'), h('br'), h('small', {}, 'Klasse 3–4 · mit Fachbegriffen')))),
+    h('nav', { class: 'kacheln', 'aria-label': 'Lernwelten' }, WELTEN.map((w, i) => {
+      const n = sterneVon(w.id);
+      return h('a', { class: 'kachel', href: '#' + w.id },
+        h('span', { html: `<svg viewBox="0 0 200 120" aria-hidden="true">${KACHELBILD[w.id]}</svg>` }),
+        h('span', { class: 'name' }, h('span', { class: 'nr' }, String(i + 1)), TT(w.name), n ? h('span', { class: 'mini-sterne', 'aria-label': `${n} Leuchtsterne` }, '★ ' + n) : null));
+    })),
+    h('div', { class: 'fuss' },
+      h('span', {}, T('Tipp: Auf den Lautsprecher tippen – dann wird vorgelesen.', 'Tipp: Der Lautsprecher-Knopf liest Texte vor. Vollbild oben rechts.')),
+      h('button', { class: 'knopf', type: 'button', onclick: (e) => {
+        const b = e.currentTarget;
+        if (b.dataset.sicher !== '1') { b.dataset.sicher = '1'; b.lastChild.textContent = 'Wirklich alle Sterne löschen? Nochmal tippen'; spaeter(() => { b.dataset.sicher = ''; b.lastChild.textContent = 'Sterne zurücksetzen (neue Gruppe)'; }, 4000); return; }
+        zustand.sterne.clear(); speicher.schreib('sterne', []); for (const k of Object.keys(forscherStand)) delete forscherStand[k]; zeige();
+      } }, icoEl('nochmal'), h('span', {}, 'Sterne zurücksetzen (neue Gruppe)')))));
+}
+function stufeSetzen(stufe) { zustand.stufe = stufe; speicher.schreib('stufe', stufe); zeige(); }
+function zeige() {
+  for (const f of aufraeumen) { try { f(); } catch { /* egal */ } }
+  aufraeumen = [];
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch { /* egal */ }
+  const id = location.hash.slice(1);
+  const w = WELTEN.find((x) => x.id === id);
+  const main = $('#inhalt');
+  main.replaceChildren();
+  $('#kopfTitel').textContent = w ? TT(w.name) : 'Weihnachts-Stromwerkstatt';
+  $('#heim').hidden = !w;
+  kopfAktualisieren();
+  if (w) w.mount(main); else menue(main);
+}
+for (const el of document.querySelectorAll('[data-ico]')) el.innerHTML = ico(el.dataset.ico);
+$('#stufeKlein').addEventListener('click', () => stufeSetzen('klein'));
+$('#stufeGross').addEventListener('click', () => stufeSetzen('gross'));
+$('#vollbild').addEventListener('click', () => {
+  try {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else document.documentElement.requestFullscreen().catch(() => {});
+  } catch { /* Vollbild nicht verfügbar */ }
+});
+window.addEventListener('hashchange', zeige);
+try { if ('speechSynthesis' in window) speechSynthesis.getVoices(); } catch { /* egal */ }
+zeige();
+</script>
