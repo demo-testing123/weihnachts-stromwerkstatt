@@ -52,42 +52,92 @@ svg { overflow: visible; }
 .knopf .ico svg { width: 1.5em; height: 1.5em; }
 .knopf small { font-weight: 600; opacity: .75; }
 
-/* Kopfleiste */
-.kopf { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.kopf h1 { font-size: 1.3em; flex: 1 1 9em; min-width: 0; }
-.kopf .knopf { min-height: 2.7em; }
-.schnell { display: flex; gap: 6px; flex-wrap: wrap; }
-.schnell .knopf { min-width: 2.9em; padding: .3em .55em; gap: .25em; box-shadow: 0 4px 0 var(--eis-2); }
-.schnell .knopf b { font-size: .9em; }
-.schnell .knopf .ico svg { width: 1.45em; height: 1.45em; }
-.schnell .knopf.an { background: var(--licht); box-shadow: 0 4px 0 var(--licht-2); }
-.logo-box { display: inline-flex; align-items: center; background: var(--weiss); border-radius: 14px; padding: 7px 11px; box-shadow: 0 4px 0 var(--eis-2); }
-.logo { display: block; height: 24px; width: auto; }
-@media (max-width: 1300px) { .kopf .wort { display: none; } }
-@media (max-width: 1100px) { .kopf .logo-box { display: none; } }
+/* Kopf (Handbuch 2.0): Menü, Kapitelnummer und Titel, Vorlesen, Ton, Pause, Vollbild, Logo. Keine zweite Kapitelnavigation. */
+.kopf { display: flex; align-items: center; gap: 10px; position: relative; z-index: 4; }
+.kopf .knopf { min-height: 2.75em; min-width: 2.75em; padding: .35em .85em; border-radius: 999px; box-shadow: 0 4px 0 rgba(15, 24, 48, .28); }
+.kopf .knopf .ico svg { width: 1.45em; height: 1.45em; }
+.kopf .knopf.an { box-shadow: 0 4px 0 var(--licht-2); }
+.kopf .knopf.spricht { background: var(--licht); }
+.kopf-titel { display: flex; align-items: center; gap: .45em; background: var(--weiss); border-radius: 999px; padding: .28em 1em .28em .3em; box-shadow: 0 4px 0 rgba(15, 24, 48, .28); font-size: 1.3em; font-weight: 850; min-width: 0; line-height: 1.15; }
+.kopf-titel .ico svg { width: 1.35em; height: 1.35em; }
+.kopf-nr { flex: none; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--licht); display: grid; place-items: center; font-size: .95em; }
+.kopf-nr:empty { display: none; }
+.kopf-luecke { flex: 1 1 0; }
+.logo-box { display: inline-flex; align-items: center; background: var(--weiss); border-radius: 999px; padding: 8px 16px; box-shadow: 0 4px 0 rgba(15, 24, 48, .28); }
+.logo { display: block; height: 26px; width: auto; }
+#tonKnopf.fehlt { opacity: .6; }
+@media (max-width: 1500px) { .kopf .wort.schmal-weg { display: none; } }
+@media (max-width: 1100px) { .kopf .logo-box { display: none; } .kopf .wort { display: none; } }
 
-/* Hauptmenü */
-.menue { display: flex; flex-direction: column; gap: 18px; }
-.menue-kopf { position: relative; background: linear-gradient(180deg, var(--himmel), #3d5a91); color: var(--weiss); border-radius: 32px; padding: 18px 24px 16px; overflow: hidden; }
-.menue-kopf h2 { font-size: clamp(1.6em, 3.2vw, 3em); font-weight: 850; }
-.menue-kopf p { opacity: .92; margin-top: .3em; font-size: 1.05em; }
-.girlande { width: 100%; height: auto; display: block; margin-top: 8px; }
-.menue-kopf .klein { color: #dfe8f7; margin-top: 2px; }
-.kacheln { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 1000px) { .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .kacheln { grid-template-columns: 1fr; } }
-.kachel { font: inherit; color: var(--nacht); text-align: left; border: 0; cursor: pointer; background: var(--weiss); border-radius: 28px; padding: 12px 12px 16px; box-shadow: 0 7px 0 var(--eis-2); display: flex; flex-direction: column; gap: 8px; text-decoration: none; transition: transform .1s; }
+/* Startseite: kompakter Kopf mit Lichterkette und 3 × 2 Bildkacheln, alles ohne Scrollen */
+#app.startseite { background: linear-gradient(180deg, #16224a 0%, #2a3f73 45%, #3a5893 100%); }
+#app.startseite .kopf-titel { background: none; box-shadow: none; color: var(--weiss); padding: 0; font-size: 1.45em; flex: 1 1 0; justify-content: center; text-align: center; }
+#app.startseite .kopf-luecke { display: none; }
+.start { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
+.start-kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; color: var(--weiss); }
+.start-kopf .deko { height: clamp(80px, 16vh, 180px); width: auto; display: block; }
+.start-kopf .deko.rechts { justify-self: end; }
+.start-mitte { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.start-mitte h2 { font-size: clamp(1.5em, 3vh + 1.1vw, 3.2em); font-weight: 900; text-align: center; text-shadow: 0 3px 0 rgba(0, 0, 0, .25); white-space: nowrap; }
+.start .girlande { width: min(58vw, 900px); height: auto; display: block; }
+.kachel-feld { flex: 1; min-height: 0; background: #dceaf7; border-radius: 30px; padding: 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (orientation: portrait) { .kachel-feld { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); } }
+.kachel { position: relative; display: flex; flex-direction: column; min-height: 0; background: var(--weiss); border-radius: 24px; overflow: hidden; text-decoration: none; color: var(--nacht); box-shadow: 0 6px 0 var(--eis-2); transition: transform .1s; touch-action: manipulation; }
 .kachel:hover { transform: translateY(-3px); }
-.kachel:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--eis-2); }
-.kachel:focus-visible { outline: 4px solid var(--licht-2); outline-offset: 3px; }
-.kachel svg { display: block; width: 100%; height: auto; aspect-ratio: 200 / 96; border-radius: 20px; background: var(--eis); }
-.kachel .name { display: flex; align-items: center; gap: .5em; font-size: 1.2em; font-weight: 800; padding-inline: 6px; }
-.kachel .nr { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--licht); display: inline-grid; place-items: center; font-size: .85em; }
-.kachel .besucht { margin-left: auto; color: var(--tanne); font-size: .72em; font-weight: 800; white-space: nowrap; }
-.kachel .worum { font-size: .85em; color: var(--nacht-2); padding-inline: 6px; }
-.fuss { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; color: var(--nacht-2); font-size: .85em; }
-.fuss .knopf { min-height: 2.6em; font-size: .9em; }
-.fuss .logo { height: 34px; }
+.kachel:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--eis-2); }
+.kachel:focus-visible { outline: 5px solid var(--licht-2); outline-offset: 3px; }
+.kachel-bild { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+.kachel-bild > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
+.kachel-stern { position: absolute; left: 8px; top: 6px; width: 3.2em; height: 3.2em; }
+.kachel-fuss { display: flex; align-items: center; gap: .6em; padding: .4em .6em .4em 1em; }
+.kachel-fuss b { flex: 1; font-size: 1.25em; font-weight: 850; line-height: 1.15; }
+.kachel-play { flex: none; width: 2.5em; height: 2.5em; border-radius: 50%; background: var(--licht); display: grid; place-items: center; box-shadow: 0 3px 0 var(--licht-2); }
+.kachel-play svg { width: 1.2em; height: 1.2em; margin-left: .15em; }
+
+/* Kapitel im Layout des Handbuchs: Das Bild füllt die Fläche, unten Hinweis (höchstens zwei Sätze) und höchstens drei Aktionen */
+#app.voll { height: 100vh; height: 100dvh; min-height: 0; overflow: hidden; padding-block: 10px 12px; gap: 8px; }
+#app.voll > main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+body.nacht { background: #16224a; }
+.kapitel { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+.kapitel > .bild { flex: 1; min-height: 0; position: relative; }
+.kapitel > .bild > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.leiste { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 12px; }
+.pille { display: flex; align-items: center; gap: .6em; background: var(--weiss); border-radius: 999px; padding: .4em 1.4em .4em .5em; box-shadow: 0 5px 0 var(--eis-2); font-weight: 750; font-size: 1.08em; min-width: 0; max-width: 54em; min-height: 2.9em; box-sizing: border-box; line-height: 1.25; }
+.pille .ico svg { width: 1.9em; height: 1.9em; }
+.aktionen { display: flex; gap: 10px; align-items: center; flex: none; }
+.aktionen .knopf { min-height: 3em; border-radius: 999px; }
+.knopf.klein-symbol { background: var(--eis); font-size: .82em; min-height: 3.6em !important; padding: .3em .9em; }
+.ding:focus-visible > .treffer, .klick:focus-visible > .treffer { fill: rgba(255, 200, 61, .25); stroke: var(--licht-2); stroke-width: 5; }
+
+/* Detailfenster: Bild, kurze Erklärung, Anhören, Schließen */
+.detail { position: absolute; z-index: 6; top: 50%; transform: translateY(-50%); width: min(24em, 44%); max-height: calc(100% - 16px); overflow: auto; box-sizing: border-box; background: var(--weiss); border-radius: 26px; padding: 16px 18px 18px; box-shadow: 0 16px 40px rgba(10, 19, 48, .45), 0 0 0 5px var(--licht); display: flex; flex-direction: column; gap: 10px; }
+.detail.links { left: 10px; }
+.detail.rechts { right: 10px; }
+.detail .zu { position: absolute; top: 10px; right: 10px; width: 54px; height: 54px; border-radius: 50%; border: 0; background: var(--eis); font: inherit; font-size: 1.5em; font-weight: 900; line-height: 1; cursor: pointer; color: var(--nacht); display: grid; place-items: center; }
+.detail .zu:focus-visible { outline: 4px solid var(--licht-2); outline-offset: 2px; }
+.detail h2 { font-size: 1.4em; padding-right: 2.6em; min-height: 1.6em; }
+.detail-bild { background: var(--schnee); border-radius: 18px; padding: 8px; }
+.detail-bild svg { display: block; width: 100%; height: clamp(90px, 22vh, 210px); }
+.detail p { font-size: 1.12em; }
+.detail .anhoeren { align-self: flex-start; min-height: 3em; }
+.detail .anhoeren.spricht { background: var(--licht); box-shadow: 0 5px 0 var(--licht-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: .35em; font-weight: 800; font-size: .92em; border-radius: 999px; padding: .2em .85em .2em .3em; }
+.chip svg { width: 1.6em; height: 1.6em; display: block; }
+.chip.gelb { background: var(--licht-hell); color: #7a5200; }
+.chip.gruen { background: var(--tanne-hell); color: #1f6342; }
+.chip.rot { background: var(--beere-hell); color: #9c2c27; }
+.chip.blau { background: var(--eis); color: var(--nacht); }
+.detail .modellhinweis { font-size: .9em; background: #ece6fb; color: #4a3285; border-radius: 14px; padding: .45em .75em; }
+.detail .warnhinweis { font-size: .95em; background: var(--beere-hell); color: #7d211c; border-radius: 14px; padding: .45em .75em; font-weight: 700; }
+
+/* Rückfrage (z. B. neue Gruppe) und Hinweis bei fehlender Sprachausgabe */
+.dialog-hinter { position: fixed; inset: 0; z-index: 20; background: rgba(10, 19, 48, .55); display: grid; place-items: center; padding: 20px; }
+.dialog { background: var(--weiss); border-radius: 26px; padding: 22px; max-width: 30em; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 0 0 5px var(--licht); }
+.dialog h2 { font-size: 1.4em; }
+.dialog .reihe .knopf { flex: 1 1 auto; }
+.toast { position: fixed; z-index: 15; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: .7em; background: var(--weiss); border-radius: 20px; padding: .6em .7em .6em 1.1em; box-shadow: 0 10px 30px rgba(10, 19, 48, .35), 0 0 0 4px var(--licht); max-width: min(40em, 92vw); font-weight: 700; }
+.toast .knopf { min-height: 2.8em; }
 
 /* Lernwelt: Bühne + Steuerpult, darunter Mehr wissen und Gesprächsimpulse */
 .welt { --rand: 190px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 20em); grid-template-areas: "buehne steuer" "unten unten"; gap: 14px; align-items: start; }
@@ -204,18 +254,23 @@ details.mehr > summary:focus-visible { outline: 4px solid var(--licht-2); outlin
 .w1 .noten { animation: schweben 1.8s ease-out infinite; transform-box: fill-box; }
 .w1 .dampf, .w1 .dampf2 { animation: schweben 2.2s ease-out infinite; transform-box: fill-box; }
 .w1 .trommel { transform-box: view-box; transform-origin: 588px 330px; animation: drehen 1.3s linear infinite; }
-.w1 .lk { animation: funkeln 1s ease-in-out infinite alternate; }
 .w1 .flamme { animation: flackern .9s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-.w1 .summen { animation: funkeln .5s ease-in-out infinite alternate; }
-.w1 .aus .noten, .w1 .aus .dampf, .w1 .aus .dampf2, .w1 .aus .summen, .w1 .aus .tv-inhalt, .w1 .aus .flamme { display: none; }
+.w1 .aus .noten, .w1 .aus .dampf, .w1 .aus .dampf2, .w1 .aus .summen, .w1 .aus .tv-inhalt, .w1 .aus .lichtschein { display: none; }
 .w1 .aus .trommel { animation-play-state: paused; }
-.w1 .aus .lk { fill: #5d6886; animation: none; }
+.w1 .aus .lk { fill: #5d6886; }
+.w1 .aus .stern-licht { fill: #8d93a8; }
 .w1 .aus .tv-bild { fill: #141b2e; }
 .w1 .aus .platte { fill: #2a2f3f; }
 .w1 .aus .kuehl { opacity: .3; }
+.w1 .akkusymbol { display: none; }
+.w1 .akkubetrieb .akkusymbol { display: inline; }
+.w1 .akkubetrieb .ladeblitz { display: none; }
 .w1 .hebel { transition: transform .3s; }
 .w1 .fluss { stroke-dasharray: 5 15; animation: fliessen 1.3s linear infinite; }
-.ohne-netz .leitungsfluss { display: none; }
+.w1 .zuleitung-fluss { display: none; }
+.w1.netz-an .zuleitung-fluss { display: inline; }
+.w1 .hopp { animation: hopp .45s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
+@keyframes hopp { 0%, 100% { transform: none; } 45% { transform: translateY(-7px); } }
 
 /* Welt „Woher kommt der Strom?“: Landschaft und animierte Umwandlung */
 .w3 .quelle.gewaehlt { filter: drop-shadow(0 0 10px #ffc83d) drop-shadow(0 0 4px #ffc83d); }
@@ -311,11 +366,14 @@ body.pausiert #inhalt *, body.pausiert #inhalt *::before, body.pausiert #inhalt 
 </style>
 
 <div id="app">
-  <header class="kopf">
-    <a class="knopf" href="#" id="heim" aria-label="Zum Hauptmenü"><span class="ico" data-ico="haus"></span><span class="wort">Menü</span></a>
-    <h1 id="kopfTitel">Weihnachts-Stromwerkstatt</h1>
-    <nav class="schnell" id="schnell" aria-label="Lernwelten"></nav>
-    <button class="knopf" id="pause" type="button" aria-pressed="false"><span class="ico" data-ico="pause"></span><span class="wort" id="pauseText">Animation anhalten</span></button>
+  <header class="kopf" id="kopf">
+    <a class="knopf" href="#" id="heim" aria-label="Zum Menü" title="Zum Menü"><span class="ico" data-ico="haus"></span><span class="wort">Menü</span></a>
+    <button class="knopf" id="neueGruppe" type="button" title="Neue Gruppe: Lichterkette zurücksetzen"><span class="ico" data-ico="nochmal"></span><span class="wort">Neue Gruppe</span></button>
+    <h1 class="kopf-titel" id="kopfTitel"><span class="kopf-nr" id="kopfNr"></span><span id="kopfName">Weihnachts-Stromwerkstatt</span><span class="ico" id="kopfIco"></span></h1>
+    <span class="kopf-luecke"></span>
+    <button class="knopf" id="vorlesenKnopf" type="button" title="Vorlesen"><span class="ico" data-ico="lautsprecher"></span><span class="wort">Vorlesen</span></button>
+    <button class="knopf" id="tonKnopf" type="button" aria-pressed="true" title="Automatisch vorlesen: an"><span class="ico" id="tonIco"></span><span class="wort schmal-weg" id="tonText">Ton an</span></button>
+    <button class="knopf" id="pause" type="button" aria-pressed="false" title="Bewegung anhalten"><span class="ico" data-ico="pause"></span><span class="wort schmal-weg" id="pauseText">Pause</span></button>
     <button class="knopf" id="vollbild" type="button" aria-label="Vollbild" title="Vollbild"><span class="ico" data-ico="vollbild"></span></button>
     <span class="logo-box"><img class="logo" id="logo" alt="START IT SMART" src="data:image/png;base64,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"></span>
   </header>
@@ -352,7 +410,7 @@ const speicher = {
 try { localStorage.removeItem('stromwerkstatt.stufe'); localStorage.removeItem('stromwerkstatt.sterne'); } catch { /* egal */ }
 const zustand = { besucht: new Set(speicher.lies('besucht', [])) };
 const ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let pausiert = false;
+let pausiert = ruhig;                  // reduzierte Bewegung: Animationen starten angehalten
 let aufraeumen = [];
 function schleife(fn) {
   let id = 0, vorher = performance.now();
@@ -448,28 +506,62 @@ const ICON = {
   sparen: '<path d="M16 20a8 8 0 0 1 16 0c0 5-4 7-4 11h-8c0-4-4-6-4-11Z" fill="#def2e6" stroke="#2f8a5a" stroke-width="2.5"/><rect x="19" y="32" width="10" height="7" rx="2" fill="#8d9bb5"/><path d="M30 8l8-4M33 16h8" stroke="#2f8a5a" stroke-width="3" stroke-linecap="round"/>',
   schule: '<path d="M6 20 24 8l18 12v22H6Z" fill="#3d6fb6"/><rect x="20" y="28" width="8" height="14" fill="#ffc83d"/><rect x="10" y="24" width="7" height="7" fill="#fff3c4"/><rect x="31" y="24" width="7" height="7" fill="#fff3c4"/>',
   bahn: '<rect x="6" y="12" width="36" height="22" rx="6" fill="#d4463f"/><rect x="10" y="16" width="10" height="8" rx="2" fill="#cfefff"/><rect x="24" y="16" width="14" height="8" rx="2" fill="#cfefff"/><path d="M4 40h40" stroke="#4a5a80" stroke-width="3"/><circle cx="14" cy="36" r="3" fill="#1b2745"/><circle cx="34" cy="36" r="3" fill="#1b2745"/>',
+  kippAn: '<rect x="4" y="13" width="40" height="22" rx="11" fill="#2f8a5a"/><circle cx="33" cy="24" r="8" fill="#fff"/>',
+  kippAus: '<rect x="4" y="13" width="40" height="22" rx="11" fill="#8d9bb5"/><circle cx="15" cy="24" r="8" fill="#fff"/>',
+  stern: '<path d="M24 3l6.2 13.3 14.6 1.7-10.8 10 2.9 14.4L24 35.2 11.1 42.4 14 28 3.2 18l14.6-1.7Z" fill="#ffc83d" stroke="#e0a100" stroke-width="2.5" stroke-linejoin="round"/>',
   markt: '<path d="M6 22 12 10h24l6 12Z" fill="#d4463f"/><path d="M12 10l2 12M20 10v12M28 10v12M36 10l-2 12" stroke="#fff" stroke-width="2.5"/><rect x="9" y="22" width="30" height="18" fill="#e7d2b4"/><circle cx="14" cy="26" r="2.5" fill="#ffc83d"/><circle cx="24" cy="27" r="2.5" fill="#ffc83d"/><circle cx="34" cy="26" r="2.5" fill="#ffc83d"/>',
 };
 const ico = (n) => `<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[n] || ''}</svg>`;
 function icoEl(n) { return h('span', { class: 'ico', html: ico(n) }); }
 
-/* ---------------------------------------------------------------- Vorlesen (Stimmen des Geräts, ohne Internet) */
+/* ---------------------------------------------------------------- Sprachausgabe (Stimmen des Geräts, ohne Internet)
+   Immer nur eine Stimme: Jeder neue Text bricht den vorigen ab, beim Kapitelwechsel wird gestoppt.
+   „Ton an“: Erklärungen und Aktionen werden automatisch vorgelesen. „Vorlesen“ wiederholt den aktuellen Text. */
+const SPRACHE = { an: speicher.lies('ton', true), text: '', geht: 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined', gemeldet: false };
 let sprechKnopf = null;
+function deutscheStimme() {
+  try { const v = speechSynthesis.getVoices(); return v.find((x) => /^de[-_]DE/i.test(x.lang)) || v.find((x) => /^de/i.test(x.lang)) || null; } catch { return null; }
+}
+function toastZeigen(t) {
+  for (const x of document.querySelectorAll('.toast')) x.remove();
+  const el = h('div', { class: 'toast', role: 'status' }, icoEl('info'), h('span', {}, t));
+  el.append(h('button', { class: 'knopf', type: 'button', 'aria-label': 'Hinweis schließen', onclick: () => el.remove() }, '×'));
+  document.body.append(el);
+}
+function spracheFehlt(warum) {
+  if (SPRACHE.gemeldet) return;
+  SPRACHE.gemeldet = true;
+  const k = document.getElementById('tonKnopf'); if (k) k.classList.add('fehlt');
+  toastZeigen(warum === 'stimme' ? 'Auf diesem Gerät gibt es keine deutsche Stimme. Die Texte stehen im Bild, bitte vorlesen.'
+    : 'Die Sprachausgabe ist auf diesem Gerät nicht verfügbar. Die Texte stehen im Bild, bitte vorlesen.');
+}
+function sprechenStoppen() {
+  try { if (SPRACHE.geht) speechSynthesis.cancel(); } catch { /* egal */ }
+  if (sprechKnopf) sprechKnopf.classList.remove('spricht');
+  sprechKnopf = null;
+}
 function sprich(text, knopf) {
+  if (!text) return;
+  if (!SPRACHE.geht) { spracheFehlt(); return; }
+  const warSelbst = !!knopf && sprechKnopf === knopf && speechSynthesis.speaking;
+  sprechenStoppen();
+  if (warSelbst) return;                   // zweites Antippen beendet das Vorlesen
   try {
-    if (!('speechSynthesis' in window)) return;
-    const warSelbst = sprechKnopf && sprechKnopf === knopf && speechSynthesis.speaking;
-    speechSynthesis.cancel();
-    if (sprechKnopf) sprechKnopf.classList.remove('spricht');
-    sprechKnopf = null;
-    if (warSelbst) return;                 // zweites Antippen beendet das Vorlesen
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'de-DE'; u.rate = 0.92; u.pitch = 1.05;
-    const st = speechSynthesis.getVoices().find((v) => /^de/i.test(v.lang));
-    if (st) u.voice = st;
-    if (knopf) { sprechKnopf = knopf; knopf.classList.add('spricht'); u.onend = u.onerror = () => { knopf.classList.remove('spricht'); if (sprechKnopf === knopf) sprechKnopf = null; }; }
+    const st = deutscheStimme(); if (st) u.voice = st;
+    if (knopf) { sprechKnopf = knopf; knopf.classList.add('spricht'); }
+    const fertig = () => { if (knopf) knopf.classList.remove('spricht'); if (sprechKnopf === knopf) sprechKnopf = null; };
+    u.onend = fertig;
+    u.onerror = (e) => { fertig(); if (e && e.error && !/interrupted|canceled|not-allowed/.test(e.error)) spracheFehlt(); };
     speechSynthesis.speak(u);
-  } catch { /* Vorlesen nicht verfügbar */ }
+  } catch { spracheFehlt(); }
+}
+function sage(text) { if (SPRACHE.an) sprich(text); }      // automatisch, nur bei „Ton an“
+function sprechtext(t) { SPRACHE.text = t || ''; }           // das liest „Vorlesen“ im Kopf
+if (SPRACHE.geht) {
+  try { speechSynthesis.getVoices(); } catch { /* egal */ }
+  setTimeout(() => { try { const v = speechSynthesis.getVoices(); if (v.length && !deutscheStimme()) spracheFehlt('stimme'); } catch { /* egal */ } }, 3000);
 }
 function vorleseKnopf(t) {
   const b = h('button', { class: 'vorlesen', type: 'button', 'aria-label': 'Vorlesen', title: 'Vorlesen', html: ico('lautsprecher') });
@@ -541,120 +633,224 @@ function blaseZeigen(buehne, svg, [x, y], kinder, seite = 'oben') {
 }
 function blaseSchliessen(buehne) { for (const b of buehne.querySelectorAll('.blase')) b.remove(); }
 function svgPunkt(svg, e) { return new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); }
+/* ---------------------------------------------------------------- Bausteine im Layout des Handbuchs 2.0 */
+function kapitelGeruest(main, { cls, svg }) {
+  const bild = h('div', { class: 'bild', html: svg });
+  const pille = h('div', { class: 'pille', role: 'status', 'aria-live': 'polite' });
+  const aktionen = h('div', { class: 'aktionen' });
+  const kap = h('div', { class: 'kapitel ' + cls }, bild, h('div', { class: 'leiste' }, pille, aktionen));
+  main.append(kap);
+  return { kap, bild, svg: bild.firstElementChild, pille, aktionen };
+}
+/* Hinweis unten: höchstens zwei kurze Sätze sichtbar; gesprochen werden darf etwas mehr */
+function hinweisSetzen(pille, { ico: i = 'hand', zeigen, sprechen }, jetztSprechen = false) {
+  pille.replaceChildren(icoEl(i), h('span', {}, zeigen));
+  sprechtext(sprechen || zeigen);
+  if (jetztSprechen) sage(SPRACHE.text);
+}
+function chip(i, t, farbe = 'blau') { return h('span', { class: 'chip ' + farbe }, h('span', { html: ico(i) }), t); }
+/* Ausschnitt aus dem Bild als Bild im Detailfenster (zeigt den aktuellen Zustand) */
+function svgAusschnitt(el, rand = 10) {
+  const bb = el.getBBox();
+  const svg = s('svg', { viewBox: `${bb.x - rand} ${bb.y - rand} ${bb.width + 2 * rand} ${bb.height + 2 * rand}`, 'aria-hidden': 'true' });
+  const k = el.cloneNode(true);
+  for (const x of [k, ...k.querySelectorAll('[id],[tabindex],[role]')]) { x.removeAttribute('id'); x.removeAttribute('tabindex'); x.removeAttribute('role'); x.removeAttribute('aria-label'); }
+  for (const t of k.querySelectorAll('.treffer')) t.remove();
+  k.classList.remove('gewaehlt', 'hopp');
+  svg.append(k);
+  return svg;
+}
+/* Detailfenster neben dem angetippten Teil: Bild, Erklärung, Anhören, Schließen */
+let detailFokus = null;
+function seiteFuer(bild, el) {
+  const r = el.getBoundingClientRect(), b = bild.getBoundingClientRect();
+  return r.left + r.width / 2 < b.left + b.width / 2 ? 'rechts' : 'links';
+}
+function detailZeigen(bild, { titel, bildEl, chips, text: t, modell, warn, seite = 'rechts', beimSchliessen }) {
+  detailSchliessen(bild, false);
+  const anhoeren = h('button', { class: 'knopf anhoeren', type: 'button' }, icoEl('lautsprecher'), h('span', {}, 'Anhören'));
+  const saetze = [].concat(t || []);
+  const d = h('div', { class: 'detail ' + seite, role: 'dialog', 'aria-label': titel },
+    h('button', { class: 'zu', type: 'button', 'aria-label': 'Schließen', title: 'Schließen', onclick: () => detailSchliessen(bild) }, '×'),
+    h('h2', {}, titel),
+    bildEl ? h('div', { class: 'detail-bild' }, bildEl) : null,
+    chips && chips.length ? h('div', { class: 'chips' }, chips) : null,
+    saetze.map((x) => h('p', {}, x)),
+    modell ? h('p', { class: 'modellhinweis' }, h('b', {}, 'Modell: '), modell) : null,
+    warn ? h('p', { class: 'warnhinweis' }, warn) : null,
+    anhoeren);
+  d._zu = beimSchliessen;
+  const gesprochen = [titel + '.', ...saetze, modell ? 'Modell: ' + modell : '', warn || ''].filter(Boolean).join(' ');
+  anhoeren.addEventListener('click', () => sprich(gesprochen, anhoeren));
+  const vorher = document.activeElement;
+  detailFokus = vorher && vorher.closest && vorher.closest('svg') && vorher.matches(':focus-visible') ? vorher : null;
+  bild.append(d);
+  if (detailFokus) d.querySelector('.zu').focus({ preventScroll: true });
+  if (SPRACHE.an) sprich(gesprochen, anhoeren);
+  return d;
+}
+function detailSchliessen(bild, fokusZurueck = true) {
+  const d = bild && bild.querySelector('.detail');
+  if (!d) return false;
+  d.remove();
+  sprechenStoppen();
+  if (d._zu) d._zu();
+  if (fokusZurueck && detailFokus && detailFokus.isConnected) detailFokus.focus({ preventScroll: true });
+  detailFokus = null;
+  return true;
+}
+/* Rückfrage mit Bestätigung */
+function bestaetigen({ titel, text: t, ja, nein = 'Abbrechen' }, fn) {
+  const hinter = h('div', { class: 'dialog-hinter' });
+  const vorher = document.activeElement;
+  const zu = () => { hinter.remove(); document.removeEventListener('keydown', taste, true); if (vorher && vorher.focus) vorher.focus({ preventScroll: true }); };
+  const taste = (e) => { if (e.key === 'Escape') { e.stopPropagation(); zu(); } };
+  const neinK = h('button', { class: 'knopf', type: 'button', onclick: zu }, h('span', {}, nein));
+  const jaK = h('button', { class: 'knopf rot', type: 'button', onclick: () => { zu(); fn(); } }, icoEl('nochmal'), h('span', {}, ja));
+  hinter.append(h('div', { class: 'dialog', role: 'alertdialog', 'aria-modal': 'true', 'aria-label': titel }, h('h2', {}, titel), h('p', {}, t), h('div', { class: 'reihe' }, neinK, jaK)));
+  hinter.addEventListener('click', (e) => { if (e.target === hinter) zu(); });
+  document.addEventListener('keydown', taste, true);
+  document.body.append(hinter);
+  neinK.focus({ preventScroll: true });
+}
 
 
-/* ================================================================ Welt 1: Eine Welt ohne Strom ================================================================ */
-const WIRKUNG = {
-  licht: { name: 'Licht', ico: 'lampe' },
-  waerme: { name: 'Wärme', ico: 'waerme' },
-  bewegung: { name: 'Bewegung', ico: 'bewegung' },
-  kuehlung: { name: 'Kühlung', ico: 'kuehlung' },
-  ton: { name: 'Ton', ico: 'ton' },
+/* ================================================================ Kapitel 1: Eine Welt ohne Strom (Handbuch 2.0, S. 4–5) ================================================================
+   Bedienung nur im Bild: Geräte antippen (Detailfenster), Hauptschalter und vier Raum-Schalter im Sicherungskasten,
+   FI, Sicherung und Sicherungskasten als Wissensobjekte. Eine optionale Aktion „Leitungen zeigen“, Zurücksetzen als kleines Symbol. */
+const RAEUME = {
+  kinder: { name: 'Kinderzimmer', wer: 'das Kinderzimmer', farbe: '#3d6fb6', zeichen: '<circle cx="12" cy="14" r="7"/><circle cx="6" cy="7.5" r="3.2"/><circle cx="18" cy="7.5" r="3.2"/>' },
+  wasch: { name: 'Waschraum', wer: 'der Waschraum', farbe: '#8e5bd8', zeichen: '<rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="12" cy="13.5" r="4.4" fill="none" stroke="#fff" stroke-width="2.6"/>' },
+  wohn: { name: 'Wohnzimmer', wer: 'das Wohnzimmer', farbe: '#d97a00', zeichen: '<path d="M12 2 20 18H4Z"/><rect x="10" y="18" width="4" height="4"/>' },
+  kueche: { name: 'Küche', wer: 'die Küche', farbe: '#2f8a5a', zeichen: '<rect x="4" y="10" width="16" height="10" rx="3"/><path d="M1.5 10h21M9 6h6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>' },
 };
-const KREISE = {
-  kinder: { name: 'Kinderzimmer', farbe: '#3d6fb6', nr: 1 },
-  wasch: { name: 'Waschraum', farbe: '#8e5bd8', nr: 2 },
-  wohn: { name: 'Wohnzimmer', farbe: '#f59e0b', nr: 3 },
-  kueche: { name: 'Küche', farbe: '#2f8a5a', nr: 4 },
-};
-/* Schematische Leitungen vom Sicherungskasten (rechts am Haus) unter der Decke zu den Geräten */
+/* Leitungen vom Sicherungskasten (links am Kasten) unter der Decke zu den Geräten */
 const LEITUNGEN = {
-  wasch: 'M846 236 H842 V214 H612 V276',
-  kinder: 'M846 248 H836 V222 H447 V342 M348 222 V228',
-  wohn: 'M846 390 H300 V410 M338 390 V488 H344 M490 390 V538 H470',
-  kueche: 'M846 397 H557 M818 397 V494 M690 397 V440',
+  wasch: 'M878 236 H846 V214 H612 V276',
+  kinder: 'M878 250 H838 V222 H447 V342 M348 222 V228',
+  wohn: 'M878 390 H300 V410 M338 390 V488 H344 M490 390 V538 H470',
+  kueche: 'M878 404 H850 V398 H557 M818 398 V494 M690 398 V440',
 };
-const ENDEN = { wasch: [[612, 276]], kinder: [[447, 342], [348, 228]], wohn: [[300, 410], [344, 488], [470, 538]], kueche: [[557, 397], [818, 494], [690, 440]] };
+const ENDEN = { wasch: [[612, 276]], kinder: [[447, 342], [348, 228]], wohn: [[300, 410], [344, 488], [470, 538]], kueche: [[557, 398], [818, 494], [690, 440]] };
+/* Sprechtexte aus dem Handbuch (S. 5) */
+const LAMPENTEXT = 'Elektrische Energie bringt die Lampen zum Leuchten.';
 const DINGE = {
-  lampe: { kreis: 'wohn', ico: 'lampe', name: 'Lampe', wirkung: ['licht'], text: 'Die Lampe wandelt elektrische Energie in Licht um.', marke: [300, 396], wp: [250, 440] },
-  fernseher: { kreis: 'wohn', ico: 'fernseher', name: 'Fernseher', wirkung: ['licht', 'ton'], text: 'Der Bildschirm leuchtet und der Lautsprecher macht Töne. Beides braucht Strom.', marke: [388, 452], wp: [388, 540] },
-  lichterkette: { kreis: 'wohn', ico: 'lampe', name: 'Lichterkette', wirkung: ['licht'], text: 'Viele kleine LEDs leuchten, solange Strom durch sie fließt.', marke: [462, 396], wp: [460, 478] },
-  kuehlschrank: { kreis: 'kueche', ico: 'kuehlung', name: 'Kühlschrank', wirkung: ['kuehlung', 'bewegung'], text: 'Ein kleiner Motor pumpt ein Kühlmittel durch Rohre und holt so die Wärme aus dem Kühlschrank. Ohne Strom wird es drinnen langsam warm.', marke: [557, 392], wp: [557, 474] },
-  herd: { kreis: 'kueche', ico: 'waerme', name: 'Herd', wirkung: ['waerme'], text: 'Die Kochplatten werden durch Strom heiß.', marke: [658, 432], wp: [658, 517] },
-  wasserkocher: { kreis: 'kueche', ico: 'waerme', name: 'Wasserkocher', wirkung: ['waerme'], text: 'Unten im Wasserkocher wird eine Heizplatte durch Strom heiß. Sie erhitzt das Wasser.', marke: [760, 428], wp: [804, 472] },
-  radio: { kreis: 'kinder', ico: 'ton', name: 'Musikbox', wirkung: ['ton'], text: 'Strom bringt die Lautsprecher zum Schwingen. So entstehen Töne.', marke: [345, 214], wp: [404, 250] },
-  tablet: { kreis: 'kinder', ico: 'tablet', name: 'Tablet mit Akku', wirkung: ['licht', 'ton'], text: 'Der Akku im Tablet speichert elektrische Energie. Am Ladekabel wird er geladen. Ohne Strom aus der Steckdose läuft das Tablet weiter, bis der Akku leer ist.', marke: [352, 288], wp: [272, 312] },
-  waschmaschine: { kreis: 'wasch', ico: 'bewegung', name: 'Waschmaschine', wirkung: ['bewegung', 'waerme'], text: 'Ein Elektromotor dreht die Trommel. Ein Heizstab macht das Wasser warm.', marke: [588, 264], wp: [664, 330] },
-  kerze: { ico: 'kerze', name: 'Kerze', text: 'Die Kerze leuchtet durch eine Flamme: Das Wachs verbrennt. Dafür braucht sie keinen Strom.', marke: [207, 468] },
-  buch: { ico: 'anleitung', name: 'Bücher', text: 'Bücher brauchen keinen Strom. Zum Lesen braucht ihr nur Licht.', marke: [730, 202] },
-  teddy: { ico: 'ja', name: 'Teddy', text: 'Ein Kuscheltier funktioniert ganz ohne Strom.', marke: [452, 286] },
-  bauklotz: { ico: 'holz', name: 'Bauklötze', text: 'Bauklötze brauchen keinen Strom.', marke: [213, 312] },
+  dach: { kreis: 'haus', name: 'Lichterkette am Dach', text: LAMPENTEXT },
+  lampe: { kreis: 'wohn', name: 'Lampe', text: LAMPENTEXT },
+  lichterkette: { kreis: 'wohn', name: 'Weihnachtsbaum', text: LAMPENTEXT },
+  fernseher: { kreis: 'wohn', name: 'Fernseher', text: 'Strom macht Bilder und Töne möglich.' },
+  kuehlschrank: { kreis: 'kueche', name: 'Kühlschrank', text: 'Mit Strom hält er Lebensmittel kühl.' },
+  herd: { kreis: 'kueche', name: 'Herd', text: 'Strom kann Dinge warm machen.' },
+  wasserkocher: { kreis: 'kueche', name: 'Wasserkocher', text: 'Strom kann Dinge warm machen.' },
+  radio: { kreis: 'kinder', name: 'Radio', text: 'Mit Strom kann das Radio Töne machen.' },
+  tablet: { kreis: 'kinder', akku: true, name: 'Tablet', text: 'Das Tablet hat einen geladenen Akku. Er speichert Energie für später.' },
+  waschmaschine: { kreis: 'wasch', name: 'Waschmaschine', text: 'Ein Motor dreht die Trommel.' },
+  kerze: { name: 'Kerze', text: 'Die Kerze braucht keinen Strom. Beim Brennen gibt das Wachs Energie als Licht und Wärme ab.' },
+  buch: { name: 'Bücher', text: 'Das braucht keinen Strom.' },
+  teddy: { name: 'Teddy', text: 'Das braucht keinen Strom.' },
+  bauklotz: { name: 'Bauklötze', text: 'Das braucht keinen Strom.' },
 };
-const neuW1 = () => ({ netz: true, haupt: true, fi: true, sich: { kinder: true, wasch: true, wohn: true, kueche: true }, kerze: true, akku: 80,
-  leitungen: false, wirkungen: false, markieren: false, markiert: new Set(), aufloesen: false, wahl: null, meldung: null });
+const WISSEN1 = {
+  kasten: { titel: 'Sicherungskasten', sel: '#w1kastenGanz', text: 'Hier kommen Leitungen zusammen. Der Hauptschalter trennt das Hausmodell vom Stromnetz.',
+    modell: 'Ein Raum pro Stromkreis ist vereinfacht.', warn: 'Echte Sicherungskästen und Steckdosen sind nichts zum Experimentieren.' },
+  sicherung: { titel: 'Sicherung', sel: '.raumschalter', text: 'Eine Sicherung schaltet ab, wenn zu viel Strom durch eine Leitung fließt. So schützt sie die Leitung.' },
+  fi: { titel: 'FI-Schutzschalter', sel: '#w1fi', text: 'Der FI merkt, wenn Strom einen unerwünschten Weg nimmt, und schaltet schnell ab.' },
+};
+const START1 = { ico: 'hand', zeigen: 'Tippt auf ein Gerät: Braucht es Strom? Schaltet dann den Strom aus und wieder an!',
+  sprechen: 'Schaut in das Haus! Tippt auf ein Gerät. Was braucht Strom? Schaltet dann den Strom aus und schaut, was passiert.' };
+const neuW1 = () => ({ haupt: true, sich: { kinder: true, wasch: true, wohn: true, kueche: true }, leitungen: false, hinweis: 'start', geschaltet: false });
 let W1 = neuW1();
-const hatStrom = (k) => !!k && W1.netz && W1.haupt && W1.fi && W1.sich[k];
-const sicherungSvg = (k, i) => {
-  const x = 864 + i * 44, kr = KREISE[k];
-  return `<g class="klick sicherung" data-kreis="${k}" tabindex="0" role="button" aria-label="Sicherung ${kr.nr}: ${kr.name}">
-    <rect class="treffer" x="${x - 3}" y="396" width="44" height="112" rx="8"/>
-    <rect x="${x}" y="400" width="38" height="96" rx="8" fill="#fff" stroke="#4a5a80" stroke-width="3"/>
-    <rect x="${x + 5}" y="405" width="28" height="11" rx="3" fill="${kr.farbe}"/>
-    <rect x="${x + 12}" y="422" width="14" height="54" rx="7" fill="#c9dcee"/>
-    <rect class="hebel" x="${x + 8}" y="422" width="22" height="24" rx="7" fill="#2f8a5a"/>
-    <text x="${x + 19}" y="491" text-anchor="middle" font-size="14" font-weight="900" fill="#1b2745">${kr.nr}</text></g>`;
+const hatStrom = (k) => (k === 'haus' ? W1.haupt : !!k && W1.haupt && W1.sich[k]);
+function aufzaehlen(liste) { return liste.length < 2 ? liste.join('') : liste.slice(0, -1).join(', ') + ' und ' + liste[liste.length - 1]; }
+
+const info = (x, y) => `<g pointer-events="none"><circle cx="${x}" cy="${y}" r="15" fill="#3d6fb6" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${y - 6}" r="2.6" fill="#fff"/><path d="M${x} ${y - 1}v10" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`;
+const raumSchalterSvg = (k, i) => {
+  const x = 893 + i * 62, r = RAEUME[k];
+  return `<g class="klick raumschalter" data-kreis="${k}" tabindex="0" role="button" aria-pressed="true" aria-label="Schalter ${r.name}">
+    <rect class="treffer" x="${x - 3}" y="431" width="62" height="125" rx="10"/>
+    <rect x="${x}" y="432" width="56" height="120" rx="10" fill="#fff" stroke="#4a5a80" stroke-width="3"/>
+    <rect x="${x + 5}" y="437" width="46" height="31" rx="7" fill="${r.farbe}"/>
+    <g transform="translate(${x + 16} 440.5)" fill="#fff">${r.zeichen}</g>
+    <rect x="${x + 17}" y="474" width="22" height="72" rx="11" fill="#c9dcee"/>
+    <g class="hebel"><rect x="${x + 6}" y="474" width="44" height="36" rx="10" fill="#2f8a5a"/><text x="${x + 28}" y="498" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">AN</text></g></g>`;
 };
-const hauptSvg = (id, x, label1, label2, name) => `<g class="klick" id="${id}" tabindex="0" role="button" aria-label="${name}">
-    <rect class="treffer" x="${x - 8}" y="222" width="86" height="148" rx="10"/>
-    <rect x="${x}" y="230" width="70" height="104" rx="10" fill="#fff" stroke="#4a5a80" stroke-width="3"/>
-    <rect x="${x + 21}" y="242" width="28" height="80" rx="14" fill="#c9dcee"/>
-    <g class="hebel"><rect x="${x + 15}" y="242" width="40" height="36" rx="12" fill="#2f8a5a"/><text x="${x + 35}" y="265" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">AN</text></g>
-    <text x="${x + 35}" y="351" text-anchor="middle" font-size="14" font-weight="900" fill="#1b2745">${label1}</text>
-    <text x="${x + 35}" y="367" text-anchor="middle" font-size="14" font-weight="800" fill="#1b2745">${label2}</text></g>`;
+const dachLichter = () => {
+  const farben = ['#ffc83d', '#ff5a4a', '#7fd38f', '#7fc8f8'];
+  let g = '<path d="M196 200 L488 68 M512 68 L804 200" stroke="#1f2a44" stroke-width="2.5"/>', n = 0;
+  for (const [x0, y0, x1, y1] of [[196, 200, 488, 68], [512, 68, 804, 200]]) {
+    for (let i = 0; i <= 6; i++) {
+      const x = x0 + (x1 - x0) * i / 6, y = y0 + (y1 - y0) * i / 6;
+      if (x > 676 && x < 748) continue;                       // hinter dem Schornstein
+      g += `<circle class="lk" cx="${x.toFixed(1)}" cy="${(y + 8).toFixed(1)}" r="7.5" fill="${farben[n++ % 4]}" stroke="#1f2a44" stroke-width="1.5"/>`;
+    }
+  }
+  return g;
+};
 const SZENE_HAUS = `
-<svg viewBox="0 0 1100 640" role="img" aria-label="Ein Haus mit Geräten und Sicherungskasten. Tippt die Dinge an.">
+<svg viewBox="0 0 1160 640" role="img" aria-label="Ein Haus mit vier Räumen und ein Sicherungskasten. Tippt die Geräte und Schalter an.">
 <defs>
-  <linearGradient id="w1h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16224a"/><stop offset="1" stop-color="#3a5488"/></linearGradient>
+  <linearGradient id="w1h" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="560"><stop offset="0" stop-color="#16224a"/><stop offset="1" stop-color="#3a5488"/></linearGradient>
   <radialGradient id="w1g"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd76a" stop-opacity=".45"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient>
   <linearGradient id="w1tv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc8f8"/><stop offset="1" stop-color="#cfefff"/></linearGradient>
 </defs>
-<rect width="1100" height="640" fill="url(#w1h)"/>
-<g fill="#fff" opacity=".8"><circle cx="60" cy="40" r="2"/><circle cx="130" cy="120" r="1.6"/><circle cx="230" cy="60" r="2.2"/><circle cx="380" cy="30" r="1.6"/><circle cx="620" cy="40" r="2"/><circle cx="760" cy="90" r="1.6"/><circle cx="880" cy="40" r="2.4"/><circle cx="980" cy="110" r="1.6"/><circle cx="40" cy="200" r="1.8"/><circle cx="1040" cy="60" r="2"/><circle cx="1010" cy="300" r="1.4"/></g>
-<circle cx="90" cy="96" r="34" fill="#fff6d6"/><circle cx="104" cy="88" r="30" fill="url(#w1h)"/>
-<rect y="556" width="1100" height="84" fill="#eef4fc"/>
-<path d="M0 560q80-18 160 0t170 0 180 0 170 0 160 0 160 0 100 0V640H0Z" fill="#fff"/>
-<!-- Strommast und Zuleitung zum Sicherungskasten -->
-<rect x="1066" y="170" width="12" height="390" fill="#7a5a3a"/><rect x="1044" y="178" width="56" height="9" rx="3" fill="#7a5a3a"/>
-<path id="w1zuleitung" d="M1072 182 Q1000 190 945 212" fill="none" stroke="#2a2f3f" stroke-width="4"/>
-<g class="leitungsfluss"><circle r="5" fill="#ffc83d"><animateMotion dur="1.4s" repeatCount="indefinite" path="M1072 182 Q1000 190 945 212"/></circle><circle r="5" fill="#ffc83d"><animateMotion dur="1.4s" begin=".7s" repeatCount="indefinite" path="M1072 182 Q1000 190 945 212"/></circle></g>
+<!-- Himmel und Schnee reichen über den Bildrand hinaus, damit breite Bildschirme keinen Rand zeigen -->
+<rect x="-3000" y="-2000" width="7160" height="2560" fill="url(#w1h)"/>
+<g fill="#fff" opacity=".8"><circle cx="60" cy="40" r="2"/><circle cx="160" cy="150" r="1.6"/><circle cx="230" cy="60" r="2.2"/><circle cx="380" cy="24" r="1.6"/><circle cx="640" cy="30" r="2"/><circle cx="790" cy="70" r="1.6"/><circle cx="880" cy="40" r="2.4"/><circle cx="1000" cy="90" r="1.6"/><circle cx="1120" cy="30" r="2"/><circle cx="-60" cy="80" r="2"/><circle cx="-160" cy="200" r="1.6"/><circle cx="1230" cy="120" r="2"/><circle cx="1300" cy="40" r="1.6"/></g>
+<circle cx="96" cy="86" r="32" fill="#fff6d6"/><circle cx="110" cy="78" r="28" fill="#1b2a55"/>
+<rect x="-3000" y="556" width="7160" height="2000" fill="#eef4fc"/>
+<path d="M-3000 562 H0 q80-18 160 0t170 0 180 0 170 0 160 0 160 0 160 0 H4160 V2600 H-3000Z" fill="#fff"/>
+<!-- Tanne und Schneemann -->
+<path d="M70 300 112 380H92l36 70H102l40 80H-2l40-80H12l36-70H28Z" fill="#2c6e4c"/>
+<path d="M70 300 84 326 70 320 56 326Z M60 392l10-8 12 8M46 468l18-10 18 10" fill="#fff"/>
+<rect x="64" y="530" width="12" height="28" fill="#6b4a2e"/>
+<circle cx="92" cy="560" r="36" fill="#fff" stroke="#d5e2f0" stroke-width="3"/><circle cx="92" cy="508" r="26" fill="#fff" stroke="#d5e2f0" stroke-width="3"/><circle cx="92" cy="468" r="20" fill="#fff" stroke="#d5e2f0" stroke-width="3"/>
+<rect x="70" y="446" width="44" height="7" rx="3" fill="#1b2745"/><rect x="77" y="420" width="30" height="28" rx="3" fill="#1b2745"/><rect x="77" y="438" width="30" height="5" fill="#d4463f"/>
+<circle cx="85" cy="465" r="2.6" fill="#1b2745"/><circle cx="99" cy="465" r="2.6" fill="#1b2745"/><path d="M92 470 l16 4 -16 3Z" fill="#f59e0b"/>
+<path d="M70 486 h44 v9 h-44Z M100 492 v22 h9 v-22Z" fill="#d4463f"/><circle cx="92" cy="508" r="2.6" fill="#1b2745"/><circle cx="92" cy="522" r="2.6" fill="#1b2745"/>
+<!-- Zuleitung vom Stromnetz in den Sicherungskasten -->
+<path d="M1260 64 H1062 Q1044 64 1044 82 V142" fill="none" stroke="#4a5a80" stroke-width="16" stroke-linecap="round"/>
+<path d="M1260 64 H1062 Q1044 64 1044 82 V142" fill="none" stroke="#8d9bb5" stroke-width="7" stroke-linecap="round"/>
+<rect x="1034" y="96" width="20" height="16" rx="3" fill="#ffc83d"/>
+<g class="zuleitung-fluss"><circle r="5" fill="#ffc83d"><animateMotion dur="1.6s" repeatCount="indefinite" path="M1180 64 H1062 Q1044 64 1044 82 V142"/></circle><circle r="5" fill="#ffc83d"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite" path="M1180 64 H1062 Q1044 64 1044 82 V142"/></circle></g>
 <!-- Haus -->
 <rect x="690" y="88" width="44" height="90" fill="#8f3f2e"/><rect x="684" y="82" width="56" height="12" rx="4" fill="#fff"/>
+<g fill="#c3cbdb" opacity=".75"><circle cx="716" cy="62" r="13"/><circle cx="738" cy="44" r="16"/><circle cx="768" cy="30" r="19"/></g>
 <path d="M140 214 L500 46 L860 214 Z" fill="#b5523b"/>
 <path d="M150 208 L500 52 L850 208" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="170" y="200" width="660" height="360" fill="#e7d2b4" stroke="#8f6a4a" stroke-width="8"/>
-<rect class="raum" x="174" y="204" width="322" height="172" fill="#fff1d6"/><rect class="raum" x="504" y="204" width="322" height="172" fill="#eef6ff"/>
-<rect class="raum" x="174" y="384" width="322" height="172" fill="#fff4e0"/><rect class="raum" x="504" y="384" width="322" height="172" fill="#f6fbf0"/>
+<rect x="174" y="204" width="322" height="172" fill="#fff1d6"/><rect x="504" y="204" width="322" height="172" fill="#eef6ff"/>
+<rect x="174" y="384" width="322" height="172" fill="#fff4e0"/><rect x="504" y="384" width="322" height="172" fill="#f6fbf0"/>
 <path d="M170 380 H830 M500 200 V560" stroke="#8f6a4a" stroke-width="8"/>
 <rect x="200" y="222" width="72" height="54" rx="4" fill="#2a3e6e" stroke="#8f6a4a" stroke-width="5"/><path d="M236 222V276M200 249H272" stroke="#8f6a4a" stroke-width="3"/>
 <rect x="730" y="402" width="80" height="54" rx="4" fill="#2a3e6e" stroke="#8f6a4a" stroke-width="5"/><path d="M770 402V456M730 429H810" stroke="#8f6a4a" stroke-width="3"/>
 <g id="w1leitungen"></g>
-<!-- Kinderzimmer: Musikbox, Tablet, Teddy, Bauklötze -->
-<g class="ding" data-ding="radio" tabindex="0" role="button" aria-label="Musikbox">
-  <rect class="treffer" x="300" y="200" width="96" height="72" rx="10"/>
-  <rect x="300" y="262" width="96" height="8" fill="#a77b52"/><rect x="316" y="226" width="62" height="36" rx="8" fill="#3d6fb6"/>
-  <circle cx="333" cy="244" r="9" fill="#1b2745"/><circle cx="361" cy="244" r="9" fill="#1b2745"/>
-  <g class="noten" fill="#ffc83d"><path d="M384 222v-18l12-3v16" stroke="#ffc83d" stroke-width="3" fill="none"/><circle cx="381" cy="223" r="4"/><circle cx="393" cy="218" r="4"/></g>
+<!-- Kinderzimmer: Radio, Tablet, Teddy, Bauklötze -->
+<g class="ding" data-ding="radio" tabindex="0" role="button" aria-label="Radio">
+  <rect class="treffer" x="298" y="192" width="116" height="80" rx="10"/>
+  <rect x="300" y="262" width="96" height="8" fill="#a77b52"/><path d="M366 228 L384 204" stroke="#1b2745" stroke-width="3" stroke-linecap="round"/>
+  <rect x="314" y="226" width="66" height="36" rx="8" fill="#3d6fb6"/>
+  <circle cx="332" cy="244" r="9" fill="#1b2745"/><rect x="348" y="236" width="24" height="7" rx="2" fill="#cfefff"/><circle cx="364" cy="252" r="4" fill="#1b2745"/>
+  <g class="noten" fill="#ffc83d"><path d="M398 216v-18l12-3v16" stroke="#ffc83d" stroke-width="3" fill="none"/><circle cx="395" cy="217" r="4"/><circle cx="407" cy="212" r="4"/></g>
 </g>
 <g class="ding" data-ding="tablet" tabindex="0" role="button" aria-label="Tablet mit Akku">
-  <rect class="treffer" x="296" y="292" width="160" height="86" rx="10"/>
+  <rect class="treffer" x="296" y="292" width="164" height="86" rx="10"/>
   <rect x="296" y="330" width="116" height="10" fill="#a77b52"/><rect x="302" y="340" width="8" height="36" fill="#a77b52"/><rect x="398" y="340" width="8" height="36" fill="#a77b52"/>
-  <rect x="320" y="298" width="64" height="32" rx="4" fill="#1b2745"/><rect class="tablet-bild" x="324" y="302" width="56" height="24" fill="#7fc8f8"/>
-  <rect x="329.5" y="317.5" width="27" height="6" rx="1.5" fill="#fff" stroke="#1b2745" stroke-width="1"/>
-  <rect id="w1akku" x="330" y="318" width="21" height="5" rx="1" fill="#2f8a5a"/>
-  <path class="leuchtet" d="M366 306l-5 8h4l-2 7 6-9h-4Z" fill="#ffc83d" stroke="#b97700" stroke-width=".8"/>
+  <rect x="320" y="298" width="64" height="32" rx="4" fill="#1b2745"/><rect x="324" y="302" width="56" height="24" fill="#7fc8f8"/>
+  <path class="ladeblitz" d="M356 304l-6 10h5l-2 9 7-11h-5Z" fill="#ffc83d" stroke="#b97700" stroke-width=".8"/>
+  <g class="akkusymbol"><rect x="335" y="307" width="30" height="14" rx="2.5" fill="#fff" stroke="#1b2745" stroke-width="1.5"/><rect x="365" y="311" width="3.5" height="6" rx="1" fill="#1b2745"/><rect x="337.5" y="309.5" width="20" height="9" rx="1.2" fill="#2f8a5a"/></g>
   <path d="M384 318 C420 318 424 350 442 350" fill="none" stroke="#4a5a80" stroke-width="3"/><rect x="440" y="342" width="14" height="16" rx="2" fill="#fff" stroke="#8d9bb5" stroke-width="2"/>
 </g>
 <g class="ding" data-ding="teddy" tabindex="0" role="button" aria-label="Teddy">
-  <rect class="treffer" x="416" y="282" width="80" height="96" rx="10"/>
+  <rect class="treffer" x="416" y="280" width="80" height="98" rx="10"/>
   <rect x="420" y="344" width="74" height="22" rx="6" fill="#6a8fd6"/><rect x="486" y="318" width="8" height="48" rx="3" fill="#4f6fb5"/>
   <circle cx="452" cy="330" r="15" fill="#b8834e"/><circle cx="452" cy="309" r="11" fill="#b8834e"/><circle cx="443" cy="300" r="4.5" fill="#b8834e"/><circle cx="461" cy="300" r="4.5" fill="#b8834e"/>
   <circle cx="448" cy="307" r="1.6" fill="#1b2745"/><circle cx="456" cy="307" r="1.6" fill="#1b2745"/><ellipse cx="452" cy="313" rx="3" ry="2" fill="#7a4f27"/>
 </g>
 <g class="ding" data-ding="bauklotz" tabindex="0" role="button" aria-label="Bauklötze">
-  <rect class="treffer" x="184" y="300" width="64" height="78" rx="8"/>
+  <rect class="treffer" x="182" y="298" width="68" height="80" rx="8"/>
   <rect x="190" y="348" width="24" height="26" fill="#d4463f"/><rect x="216" y="348" width="24" height="26" fill="#ffc83d"/><rect x="203" y="322" width="24" height="26" fill="#2f8a5a"/>
 </g>
-<!-- Waschraum: Waschmaschine, Bücherregal -->
+<!-- Waschraum: Waschmaschine, Bücher -->
 <g class="ding" data-ding="waschmaschine" tabindex="0" role="button" aria-label="Waschmaschine">
   <rect class="treffer" x="530" y="250" width="116" height="128" rx="10"/>
   <rect x="540" y="274" width="96" height="100" rx="8" fill="#fdfdfd" stroke="#8d9bb5" stroke-width="4"/><rect x="540" y="274" width="96" height="18" rx="6" fill="#dfe6ef"/>
@@ -667,9 +863,9 @@ const SZENE_HAUS = `
   <rect x="680" y="254" width="110" height="8" fill="#a77b52"/>
   <rect x="690" y="216" width="14" height="38" fill="#3d6fb6"/><rect x="706" y="222" width="12" height="32" fill="#d4463f"/><rect x="720" y="212" width="16" height="42" fill="#2f8a5a"/><rect x="738" y="224" width="12" height="30" fill="#ffc83d"/><rect x="752" y="232" width="30" height="22" fill="#8e5bd8" transform="rotate(-12 767 243)"/>
 </g>
-<!-- Wohnzimmer: Lampe, Fernseher, Baum mit Lichterkette, Kerze -->
+<!-- Wohnzimmer: Lampe, Fernseher, Weihnachtsbaum, Kerze -->
 <g class="ding" data-ding="lampe" tabindex="0" role="button" aria-label="Lampe">
-  <rect class="treffer" x="262" y="384" width="76" height="66" rx="8"/>
+  <rect class="treffer" x="260" y="384" width="80" height="68" rx="8"/>
   <path d="M300 384V410" stroke="#4a5a80" stroke-width="3"/><path d="M276 430 L324 430 L314 410 L286 410 Z" fill="#d4463f"/>
   <circle cx="300" cy="436" r="8" fill="#9aa3b5"/><circle class="leuchtet" cx="300" cy="436" r="8" fill="#fff3c4"/>
 </g>
@@ -681,31 +877,32 @@ const SZENE_HAUS = `
   <g class="tv-inhalt"><circle cx="372" cy="500" r="9" fill="#fff"/><circle cx="372" cy="486" r="6" fill="#fff"/><path d="M372 486l6 2-6 1Z" fill="#f59e0b"/><circle cx="406" cy="478" r="7" fill="#ffc83d"/></g>
 </g>
 <g class="ding" data-ding="lichterkette" tabindex="0" role="button" aria-label="Weihnachtsbaum mit Lichterkette">
-  <rect class="treffer" x="412" y="388" width="88" height="168" rx="8"/>
+  <rect class="treffer" x="412" y="384" width="88" height="172" rx="8"/>
   <path d="M460 396 L492 452 L428 452Z M460 422 L498 492 L422 492Z M460 454 L504 532 L416 532Z" fill="#2f8a5a"/>
   <rect x="452" y="532" width="16" height="22" fill="#7a5a3a"/>
-  <path d="M460 388l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7Z" fill="#ffc83d"/>
+  <rect x="420" y="538" width="26" height="18" rx="2" fill="#d4463f"/><path d="M433 538v18M420 546h26" stroke="#ffc83d" stroke-width="3"/>
+  <rect x="474" y="542" width="22" height="14" rx="2" fill="#3d6fb6"/><path d="M485 542v14" stroke="#fff" stroke-width="3"/>
+  <path class="stern-licht" d="M460 384l4 9h9l-7 6 3 9-9-5-9 5 3-9-7-6h9Z" fill="#ffc83d"/>
   <path d="M440 444 Q460 452 482 440 M432 482 Q460 492 488 478 M426 520 Q460 530 494 516" fill="none" stroke="#1f5e3d" stroke-width="2"/>
-  <g class="lichter"><circle class="lk" cx="444" cy="446" r="4" fill="#ffc83d"/><circle class="lk" cx="462" cy="449" r="4" fill="#ff5a4a" style="animation-delay:.3s"/><circle class="lk" cx="478" cy="443" r="4" fill="#7fc8f8" style="animation-delay:.6s"/>
-  <circle class="lk" cx="438" cy="485" r="4" fill="#7fc8f8" style="animation-delay:.2s"/><circle class="lk" cx="456" cy="489" r="4" fill="#ffc83d" style="animation-delay:.5s"/><circle class="lk" cx="474" cy="487" r="4" fill="#ff5a4a" style="animation-delay:.8s"/>
-  <circle class="lk" cx="432" cy="522" r="4" fill="#ff5a4a" style="animation-delay:.4s"/><circle class="lk" cx="452" cy="527" r="4" fill="#7fc8f8" style="animation-delay:.1s"/><circle class="lk" cx="472" cy="526" r="4" fill="#ffc83d" style="animation-delay:.7s"/><circle class="lk" cx="490" cy="519" r="4" fill="#7fc8f8" style="animation-delay:.9s"/></g>
+  <g><circle class="lk" cx="444" cy="446" r="4.5" fill="#ffc83d"/><circle class="lk" cx="462" cy="449" r="4.5" fill="#ff5a4a"/><circle class="lk" cx="478" cy="443" r="4.5" fill="#7fc8f8"/>
+  <circle class="lk" cx="438" cy="485" r="4.5" fill="#7fc8f8"/><circle class="lk" cx="456" cy="489" r="4.5" fill="#ffc83d"/><circle class="lk" cx="474" cy="487" r="4.5" fill="#ff5a4a"/>
+  <circle class="lk" cx="432" cy="522" r="4.5" fill="#ff5a4a"/><circle class="lk" cx="452" cy="527" r="4.5" fill="#7fc8f8"/><circle class="lk" cx="472" cy="526" r="4.5" fill="#ffc83d"/><circle class="lk" cx="490" cy="519" r="4.5" fill="#7fc8f8"/></g>
 </g>
 <g class="ding" data-ding="kerze" tabindex="0" role="button" aria-label="Kerze">
-  <rect class="treffer" x="186" y="460" width="66" height="96" rx="8"/>
+  <rect class="treffer" x="184" y="456" width="70" height="100" rx="8"/>
   <rect x="190" y="520" width="58" height="8" fill="#a77b52"/><rect x="196" y="528" width="6" height="28" fill="#a77b52"/><rect x="236" y="528" width="6" height="28" fill="#a77b52"/>
   <rect x="200" y="486" width="14" height="34" rx="2" fill="#fdfdfd" stroke="#d4463f" stroke-width="2"/>
   <path class="flamme" d="M207 466c6 7 6 13 0 17-6-4-6-10 0-17Z" fill="#ffb02e"/>
 </g>
 <!-- Küche: Kühlschrank, Herd, Wasserkocher -->
 <g class="ding" data-ding="kuehlschrank" tabindex="0" role="button" aria-label="Kühlschrank">
-  <rect class="treffer" x="514" y="390" width="88" height="166" rx="8"/>
+  <rect class="treffer" x="512" y="388" width="92" height="168" rx="8"/>
   <rect x="520" y="396" width="74" height="156" rx="8" fill="#f7fbff" stroke="#8d9bb5" stroke-width="4"/><path d="M520 448H594" stroke="#8d9bb5" stroke-width="3"/>
   <rect x="580" y="408" width="5" height="26" rx="2" fill="#8d9bb5"/><rect x="580" y="462" width="5" height="40" rx="2" fill="#8d9bb5"/>
   <g class="kuehl" stroke="#7fb5e0" stroke-width="3" stroke-linecap="round"><path d="M548 492v28M534 506h28M538 496l20 20M558 496l-20 20"/></g>
-  <g class="summen" fill="none" stroke="#7fb5e0" stroke-width="2.5" stroke-linecap="round"><path d="M600 410q6 6 0 12M606 404q10 12 0 24"/></g>
 </g>
 <g class="ding" data-ding="herd" tabindex="0" role="button" aria-label="Herd">
-  <rect class="treffer" x="608" y="430" width="100" height="126" rx="8"/>
+  <rect class="treffer" x="608" y="428" width="102" height="128" rx="8"/>
   <rect x="612" y="476" width="92" height="76" rx="6" fill="#e9eef5" stroke="#8d9bb5" stroke-width="4"/><rect x="624" y="500" width="68" height="34" rx="4" fill="#2a3552"/>
   <rect x="612" y="466" width="92" height="10" rx="3" fill="#1b2745"/>
   <ellipse class="platte" cx="636" cy="467" rx="16" ry="3.5" fill="#ff5a3c"/><ellipse class="platte" cx="682" cy="467" rx="16" ry="3.5" fill="#ff5a3c"/>
@@ -724,204 +921,161 @@ const SZENE_HAUS = `
 <rect class="raumdunkel" data-kreis="wasch" x="504" y="204" width="322" height="172" fill="#0a1330"/>
 <rect class="raumdunkel" data-kreis="wohn" x="174" y="384" width="322" height="172" fill="#0a1330"/>
 <rect class="raumdunkel" data-kreis="kueche" x="504" y="384" width="322" height="172" fill="#0a1330"/>
-<circle class="kerzen-schein" cx="207" cy="480" r="70" fill="url(#w1g)" pointer-events="none"/>
+<circle class="kerzen-schein" cx="207" cy="478" r="70" fill="url(#w1g)" pointer-events="none"/>
 <rect id="w1tabletLicht" x="324" y="302" width="56" height="24" fill="#7fc8f8" opacity="0" pointer-events="none"/>
-<!-- Sicherungskasten mit Hauptschalter, FI-Schutzschalter und vier Sicherungen -->
-<rect x="846" y="212" width="198" height="308" rx="16" fill="#cfd9e6" stroke="#4a5a80" stroke-width="4"/>
-<rect x="856" y="222" width="178" height="288" rx="10" fill="#eef3f9"/>
-${hauptSvg('w1haupt', 866, 'Haupt-', 'schalter', 'Hauptschalter')}
-${hauptSvg('w1fi', 958, 'FI-Schutz-', 'schalter', 'FI-Schutzschalter')}
-<text x="945" y="389" text-anchor="middle" font-size="15" font-weight="900" fill="#1b2745">Sicherungen</text>
-${Object.keys(KREISE).map((k, i) => sicherungSvg(k, i)).join('')}
-<text x="945" y="545" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">Sicherungskasten</text>
-<g id="w1wirk"></g>
-<g id="w1marken"></g>
+<!-- Lichterkette und Stern am Dach -->
+<g class="ding" data-ding="dach" tabindex="0" role="button" aria-label="Lichterkette am Dach">
+  <path class="treffer" d="M176 196 L500 18 L824 196 L824 222 L500 74 L176 222Z"/>
+  ${dachLichter()}
+  <path class="stern-licht" d="M500 14l7 15h16l-13 10 5 16-15-9-15 9 5-16-13-10h16Z" fill="#ffc83d" stroke="#e0a100" stroke-width="2"/>
+</g>
+<!-- Sicherungskasten: Hauptschalter, FI-Schutzschalter, vier Raum-Schalter (Sicherungen) -->
+<g id="w1kastenGanz">
+  <rect x="878" y="140" width="274" height="430" rx="18" fill="#cfd9e6" stroke="#4a5a80" stroke-width="4"/>
+  <rect x="888" y="150" width="254" height="410" rx="12" fill="#eef3f9"/>
+  <g fill="#8d9bb5"><circle cx="898" cy="160" r="4"/><circle cx="1132" cy="160" r="4"/><circle cx="898" cy="550" r="4"/><circle cx="1132" cy="550" r="4"/></g>
+  <g class="klick" id="w1kastenInfo" tabindex="0" role="button" aria-label="Sicherungskasten: Erklärung">
+    <rect class="treffer" x="946" y="152" width="140" height="58" rx="12"/>
+    <rect x="958" y="158" width="100" height="46" rx="10" fill="#fff" stroke="#c9d3e3" stroke-width="2"/>
+    <path d="M1013 163 999 184h10l-4 15 16-22h-10Z" fill="#ffc83d" stroke="#b97700" stroke-width="2" stroke-linejoin="round"/>
+    ${info(1072, 181)}
+  </g>
+  <g class="klick" id="w1haupt" tabindex="0" role="button" aria-pressed="true" aria-label="Hauptschalter">
+    <rect class="treffer" x="896" y="214" width="124" height="172" rx="12"/>
+    <rect x="900" y="218" width="116" height="132" rx="14" fill="#fff" stroke="#4a5a80" stroke-width="3"/>
+    <rect x="944" y="230" width="28" height="108" rx="14" fill="#c9dcee"/>
+    <g class="hebel"><rect x="910" y="230" width="96" height="54" rx="14" fill="#2f8a5a"/><text x="958" y="267" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">AN</text></g>
+    <text x="958" y="376" text-anchor="middle" font-size="18" font-weight="900" fill="#1b2745">Hauptschalter</text>
+  </g>
+  <g class="klick" id="w1fi" tabindex="0" role="button" aria-label="FI-Schutzschalter: Erklärung">
+    <rect class="treffer" x="1026" y="214" width="112" height="172" rx="12"/>
+    <rect x="1030" y="218" width="104" height="132" rx="14" fill="#fff" stroke="#4a5a80" stroke-width="3"/>
+    <text x="1072" y="264" text-anchor="middle" font-size="30" font-weight="900" fill="#1b2745">FI</text>
+    <rect x="1056" y="276" width="32" height="18" rx="5" fill="#8d9bb5"/><text x="1072" y="290" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">T</text>
+    <rect x="1052" y="302" width="40" height="34" rx="9" fill="#2f8a5a"/><text x="1072" y="324" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">AN</text>
+    ${info(1122, 230)}
+    <text x="1082" y="376" text-anchor="middle" font-size="18" font-weight="900" fill="#1b2745">FI-Schalter</text>
+  </g>
+  <g class="klick" id="w1sicherungInfo" tabindex="0" role="button" aria-label="Sicherungen: Erklärung">
+    <rect class="treffer" x="893" y="382" width="242" height="49" rx="10"/>
+    <text x="996" y="415" text-anchor="middle" font-size="19" font-weight="900" fill="#1b2745">Sicherungen</text>
+    ${info(1096, 408)}
+  </g>
+  ${Object.keys(RAEUME).map((k, i) => raumSchalterSvg(k, i)).join('')}
+</g>
+<text x="1015" y="604" text-anchor="middle" font-size="22" font-weight="900" fill="#1b2745">Sicherungskasten</text>
 </svg>`;
+
 function weltOhneStrom(main) {
   const st = W1;
-  const { buehne, svg, status, steuer, links, rechts } = geruest(main, { cls: 'w1', svg: SZENE_HAUS, ar: 1100 / 640 });
-  const hebel = (el, an, weg, mitText) => {
+  const { kap, bild, svg, pille, aktionen } = kapitelGeruest(main, { cls: 'w1', svg: SZENE_HAUS });
+  function hebel(el, an, weg, schriftAn = 'AN', schriftAus = 'AUS') {
     el.style.transform = an ? '' : `translateY(${weg}px)`;
     el.querySelector('rect').setAttribute('fill', an ? '#2f8a5a' : '#d4463f');
-    if (mitText) el.querySelector('text').textContent = an ? 'AN' : 'AUS';
-  };
-  function kasten() {
-    hebel($('#w1haupt .hebel', svg), st.haupt, 44, true);
-    hebel($('#w1fi .hebel', svg), st.fi, 44, true);
-    for (const el of svg.querySelectorAll('.sicherung')) {
-      const an = st.sich[el.dataset.kreis], hb = el.querySelector('.hebel');
-      hb.style.transform = an ? '' : 'translateY(30px)';
-      hb.setAttribute('fill', an ? '#2f8a5a' : '#d4463f');
+    el.querySelector('text').textContent = an ? schriftAn : schriftAus;
+  }
+  function zeichnen() {
+    kap.classList.toggle('netz-an', st.haupt);
+    const haupt = $('#w1haupt', svg);
+    hebel($('.hebel', haupt), st.haupt, 54);
+    haupt.setAttribute('aria-pressed', String(st.haupt));
+    haupt.setAttribute('aria-label', `Hauptschalter: ${st.haupt ? 'an' : 'aus'}`);
+    for (const el of svg.querySelectorAll('.raumschalter')) {
+      const k = el.dataset.kreis, an = st.sich[k];
+      hebel($('.hebel', el), an, 36);
+      el.setAttribute('aria-pressed', String(an));
+      el.setAttribute('aria-label', `Schalter ${RAEUME[k].name}: ${an ? 'an' : 'aus'}`);
     }
-    buehne.classList.toggle('ohne-netz', !st.netz);
-    $('#w1zuleitung', svg).setAttribute('stroke', st.netz ? '#2a2f3f' : '#6b7690');
-  }
-  const akkuText = () => {
-    const a = Math.round(st.akku);
-    return `${a} % · ${hatStrom('kinder') ? (a < 100 ? 'wird geladen' : 'voll geladen') : (a > 0 ? 'läuft mit dem Akku' : 'leer – das Tablet ist aus')}`;
-  };
-  function akkuZeichnen() {
-    const a = Math.round(st.akku);
-    const bar = $('#w1akku', svg);
-    bar.setAttribute('width', (26 * a / 100).toFixed(1));
-    bar.setAttribute('fill', a > 50 ? '#2f8a5a' : a > 20 ? '#f59e0b' : '#d4463f');
-    $('.tablet-bild', svg).setAttribute('fill', a > 0 ? '#7fc8f8' : '#141b2e');
-    $('#w1tabletLicht', svg).setAttribute('opacity', a > 0 && !hatStrom('kinder') ? '.85' : '0');
-    const t = $('#blaseAkku', buehne); if (t) t.textContent = akkuText();
-  }
-  function geraete() {
     for (const el of svg.querySelectorAll('.ding')) {
-      const id = el.dataset.ding, d = DINGE[id];
-      const an = d.kreis ? hatStrom(d.kreis) : (id === 'kerze' ? st.kerze : true);
-      el.classList.toggle('aus', !an);
-      el.classList.toggle('gewaehlt', st.wahl === id && !st.markieren);
+      const d = DINGE[el.dataset.ding];
+      el.classList.toggle('aus', !!d.kreis && !d.akku && !hatStrom(d.kreis));
+      if (d.akku) el.classList.toggle('akkubetrieb', !hatStrom(d.kreis));
     }
     for (const r of svg.querySelectorAll('.raumdunkel')) r.classList.toggle('an', !hatStrom(r.dataset.kreis));
     $('#w1schein', svg).style.opacity = hatStrom('wohn') ? '1' : '0';
-    $('.kerzen-schein', svg).style.opacity = st.kerze ? (hatStrom('wohn') ? '.35' : '1') : '0';
-    akkuZeichnen();
+    $('.kerzen-schein', svg).style.opacity = hatStrom('wohn') ? '.35' : '1';
+    $('#w1tabletLicht', svg).setAttribute('opacity', hatStrom('kinder') ? '0' : '.85');
+    leitungenZeichnen();
+    leitKnopf.classList.toggle('an', st.leitungen);
+    leitKnopf.setAttribute('aria-pressed', String(st.leitungen));
+    leitKnopf.querySelector('span:last-child').textContent = st.leitungen ? 'Leitungen ausblenden' : 'Leitungen zeigen';
   }
   function leitungenZeichnen() {
     const lg = $('#w1leitungen', svg);
     lg.replaceChildren();
     if (!st.leitungen) return;
     for (const [k, d] of Object.entries(LEITUNGEN)) {
-      const an = hatStrom(k), farbe = KREISE[k].farbe;
-      lg.append(s('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 11, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: 0.8 }));
-      lg.append(s('path', { d, fill: 'none', stroke: an ? farbe : '#8d9bb5', 'stroke-width': 6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'stroke-dasharray': an ? null : '9 7' }));
+      const an = hatStrom(k), farbe = RAEUME[k].farbe;
+      lg.append(s('path', { d, fill: 'none', stroke: '#fff', 'stroke-width': 12, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: 0.85 }));
+      lg.append(s('path', { d, fill: 'none', stroke: an ? farbe : '#8d9bb5', 'stroke-width': 7, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'stroke-dasharray': an ? null : '10 8' }));
       if (an) lg.append(s('path', { class: 'fluss', d, fill: 'none', stroke: '#fff3c4', 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
-      for (const [x, y] of ENDEN[k]) lg.append(s('circle', { cx: x, cy: y, r: 6.5, fill: '#fff', stroke: an ? farbe : '#8d9bb5', 'stroke-width': 3 }));
+      for (const [x, y] of ENDEN[k]) lg.append(s('circle', { cx: x, cy: y, r: 7, fill: '#fff', stroke: an ? farbe : '#8d9bb5', 'stroke-width': 3.5 }));
     }
   }
-  function marken() {
-    const gm = $('#w1marken', svg);
-    gm.replaceChildren();
-    for (const [id, d] of Object.entries(DINGE)) {
-      const [x, y] = d.marke, strom = !!d.kreis, getippt = st.markiert.has(id);
-      if (st.aufloesen) {
-        gm.append(s('g', { 'pointer-events': 'none', transform: `translate(${x - 18} ${y - 18}) scale(.75)` },
-          s('circle', { cx: 24, cy: 24, r: 22, fill: strom ? '#ffc83d' : '#def2e6', stroke: getippt ? '#1b2745' : (strom ? '#f59e0b' : '#2f8a5a'), 'stroke-width': getippt ? 6 : 4 }),
-          strom ? s('path', { d: 'M27 8 14 27h10l-3 14 14-19H25Z', fill: '#1b2745' }) : s('path', { d: 'M14 25l7 7 13-15', fill: 'none', stroke: '#2f8a5a', 'stroke-width': 5, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })));
-      } else if (getippt) {
-        gm.append(s('g', { 'pointer-events': 'none' }, s('circle', { cx: x, cy: y, r: 17, fill: '#ffc83d', stroke: '#fff', 'stroke-width': 4 }),
-          s('text', { x, y: y + 7, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 900, fill: '#1b2745' }, '?')));
-      }
+  /* Hinweis unten: Was ist gerade passiert? Höchstens zwei Sätze. */
+  function lage() {
+    if (st.hinweis === 'start') return START1;
+    if (st.hinweis === 'leitungen' && st.leitungen) return { ico: 'kabel', zeigen: 'Viele Leitungen verstecken sich in den Wänden. Sie bringen elektrische Energie zu den Geräten.' };
+    if (!st.haupt) {
+      if (st.hinweis === 'raum') return { ico: 'warnung', zeigen: 'Der Hauptschalter ist noch aus. Erst mit dem Hauptschalter kommt wieder Strom ins Haus.' };
+      return { ico: 'warnung', zeigen: 'Der Strom im Haus ist aus. Warum leuchtet die Kerze noch?',
+        sprechen: 'Der Hauptschalter ist aus. Jetzt hat das Haus keinen Strom, die Geräte gehen aus. Das Tablet läuft mit seinem Akku weiter. Warum leuchtet die Kerze noch?' };
     }
-  }
-  function wirkungen() {
-    const gw = $('#w1wirk', svg);
-    gw.replaceChildren();
-    if (!st.wirkungen) return;
-    for (const d of Object.values(DINGE)) {
-      if (!d.wirkung) continue;
-      const [x, y] = d.wp, an = hatStrom(d.kreis), breite = d.wirkung.length * 36 - 4;
-      d.wirkung.forEach((w, i) => {
-        const cx = x - breite / 2 + 16 + i * 36;
-        const symbol = s('g', { transform: `translate(${cx - 12} ${y - 12}) scale(.5)` });
-        symbol.innerHTML = ICON[WIRKUNG[w].ico];
-        gw.append(s('g', { 'pointer-events': 'none', opacity: an ? 1 : 0.5 },
-          s('circle', { cx, cy: y, r: 17, fill: '#fff', stroke: an ? '#f59e0b' : '#8d9bb5', 'stroke-width': 3 }), symbol));
-      });
+    const aus = Object.keys(RAEUME).filter((k) => !st.sich[k]);
+    if (aus.length === 4) return { ico: 'sicherung', zeigen: 'Alle vier Räume haben keinen Strom. Die Kerze und das Tablet leuchten trotzdem.' };
+    if (aus.length) {
+      const n = aufzaehlen(aus.map((k) => RAEUME[k].wer));
+      return { ico: 'sicherung', zeigen: `${n[0].toUpperCase()}${n.slice(1)} ${aus.length === 1 ? 'hat' : 'haben'} keinen Strom. Die anderen Räume haben weiter Strom.` };
     }
+    if (!st.geschaltet) return START1;
+    return { ico: 'blitz', zeigen: 'Alles hat wieder Strom. Was passiert, wenn nur die Küche keinen Strom hat?' };
   }
-  function blase() {
-    const id = st.wahl;
-    if (!id || st.markieren) { blaseSchliessen(buehne); return; }
-    const d = DINGE[id], kinder = [h('h3', {}, icoEl(d.ico), d.name)];
-    if (d.kreis) {
-      const kr = KREISE[d.kreis];
-      kinder.push(h('span', { class: 'badge gelb' }, icoEl('blitz'), 'braucht Strom'));
-      kinder.push(h('p', { class: 'klein' }, h('span', { class: 'punkt', style: `background:${kr.farbe}` }), ` Stromkreis ${kr.nr} (${kr.name}): `, h('b', {}, hatStrom(d.kreis) ? 'hat gerade Strom' : 'hat gerade keinen Strom')));
-      kinder.push(h('div', { class: 'wirkungen' }, d.wirkung.map((w) => h('span', { class: 'wirkung' }, h('span', { html: ico(WIRKUNG[w].ico) }), WIRKUNG[w].name))));
-    } else kinder.push(h('span', { class: 'badge gruen' }, icoEl('haken'), 'braucht keinen Strom'));
-    kinder.push(text(d.text));
-    if (id === 'tablet') kinder.push(h('p', { class: 'hinweis' }, 'Akku: ', h('b', { id: 'blaseAkku' }, akkuText())));
-    if (id === 'kerze') kinder.push(h('div', { class: 'reihe' }, aktion(st.kerze ? 'Kerze auspusten' : 'Kerze anzünden', () => { st.kerze = !st.kerze; alles(); }, { ico: 'kerze' })));
-    blaseZeigen(buehne, svg, [d.marke[0], d.marke[1] - 8], kinder);
+  const hinweis = (sprechen) => hinweisSetzen(pille, lage(), sprechen);
+  function schalten(fn, art) {
+    detailSchliessen(bild, false);
+    fn();
+    st.hinweis = art;
+    zeichnen();
+    hinweis(true);
   }
-  function statusZeichnen() {
-    const aus = Object.keys(KREISE).filter((k) => !st.sich[k]);
-    const tablet = st.akku > 0.5 ? 'Das Tablet läuft mit seinem Akku weiter, bis er leer ist.' : 'Der Akku des Tablets ist jetzt leer.';
-    const kerze = st.kerze ? 'Die Kerze brennt weiter, denn sie braucht keinen Strom.' : 'Die Kerze ist aus. Mit Strom hat das nichts zu tun.';
-    let i = 'blitz', titel, t;
-    if (!st.netz) { i = 'warnung'; titel = 'Stromausfall'; t = `Aus dem Stromnetz kommt kein Strom. Alle Geräte am Stromnetz sind aus, das Haus wird dunkel. ${kerze} ${tablet}`; }
-    else if (!st.haupt) { i = 'sicherung'; titel = 'Hauptschalter aus'; t = `Der Hauptschalter trennt das ganze Haus vom Stromnetz. Draußen ist Strom da, im Haus nicht. ${kerze} ${tablet}`; }
-    else if (!st.fi) {
-      i = 'sicherung';
-      titel = st.meldung === 'fehlerstrom' ? 'Der FI-Schutzschalter hat abgeschaltet' : 'FI-Schutzschalter aus';
-      t = st.meldung === 'fehlerstrom'
-        ? 'Irgendwo hat Strom einen falschen Weg genommen, zum Beispiel durch ein kaputtes Kabel. Der FI-Schutzschalter hat das bemerkt und blitzschnell abgeschaltet. Das schützt Menschen vor einem Stromschlag.'
-        : 'Der FI-Schutzschalter ist aus. Alle Stromkreise dahinter haben keinen Strom.';
-    } else if (aus.length) {
-      i = 'sicherung';
-      const namen = aus.map((k) => KREISE[k].name).join(', ');
-      titel = aus.length === 1 ? `Sicherung ${KREISE[aus[0]].nr} aus: ${namen}` : `Sicherungen aus: ${namen}`;
-      t = (st.meldung === 'ueberlast' && !st.sich.kueche ? 'In der Küche waren Herd, Wasserkocher und Kühlschrank gleichzeitig an. Durch die Leitung floss zu viel Strom. Die Sicherung hat abgeschaltet, bevor die Leitung zu heiß wird. ' : '')
-        + (aus.length === 1 ? 'Nur in diesem Raum ist jetzt kein Strom. Die anderen Räume haben weiter Strom.' : 'In diesen Räumen ist kein Strom. Die anderen Räume haben weiter Strom.');
-    } else { titel = 'Alles hat Strom'; t = 'Tippt ein Ding im Haus an: Braucht es Strom? Probiert dann einen Stromausfall aus oder schaltet einzelne Stromkreise im Sicherungskasten ab.'; }
-    const extra = [];
-    if (st.markieren) extra.push(h('p', { class: 'hinweis gelb' }, h('b', {}, 'Markieren: '), 'Tippt alles an, was nach eurer Meinung Strom braucht. Danach „Auflösen“ antippen.'));
-    if (st.aufloesen) extra.push(h('p', { class: 'hinweis' }, 'Gelber Blitz: braucht Strom. Grüner Haken: geht ohne Strom.' + (st.markiert.size ? ' Dicker Rand: von euch markiert.' : '')));
-    if (st.wirkungen) extra.push(h('div', { class: 'wirkungen' }, Object.values(WIRKUNG).map((w) => h('span', { class: 'wirkung' }, h('span', { html: ico(w.ico) }), w.name))));
-    statusSetzen(status, { ico: i, titel, text: t, mehr: extra });
+  /* Detailfenster */
+  function hopp(el) { el.classList.remove('hopp'); void el.getBBox(); el.classList.add('hopp'); }
+  function geraetZeigen(el) {
+    const id = el.dataset.ding, d = DINGE[id];
+    if (el.classList.contains('gewaehlt')) { detailSchliessen(bild); return; }
+    for (const x of svg.querySelectorAll('.gewaehlt')) x.classList.remove('gewaehlt');
+    el.classList.add('gewaehlt');
+    hopp(el);
+    const chips = [];
+    if (d.akku) chips.push(chip('batterie', 'hat einen Akku', 'gruen'), hatStrom(d.kreis) ? chip('blitz', 'lädt am Strom', 'gelb') : chip('batterie', 'läuft mit dem Akku', 'blau'));
+    else if (d.kreis) chips.push(chip('blitz', 'braucht Strom', 'gelb'), hatStrom(d.kreis) ? chip('ja', 'hat gerade Strom', 'gruen') : chip('nein', 'hat gerade keinen Strom', 'rot'));
+    else chips.push(chip('ja', 'braucht keinen Strom', 'gruen'));
+    detailZeigen(bild, { titel: d.name, bildEl: svgAusschnitt(el), chips, text: d.text, seite: seiteFuer(bild, el),
+      beimSchliessen: () => el.classList.remove('gewaehlt') });
   }
-  function steuerZeichnen() {
-    steuer.replaceChildren(
-      gruppe('Stromnetz', umschalter('Stromausfall', !st.netz, () => { st.netz = !st.netz; alles(); }, { ico: 'warnung', warn: true, wortAn: 'läuft', wortAus: 'nein' })),
-      gruppe('Sicherungskasten',
-        raster(2,
-          umschalter('Hauptschalter', st.haupt, () => { st.haupt = !st.haupt; st.meldung = null; alles(); }),
-          umschalter('FI-Schutzschalter', st.fi, () => { st.fi = !st.fi; st.meldung = null; alles(); })),
-        raster(2, Object.entries(KREISE).map(([k, kr]) => umschalter(`${kr.nr} ${kr.name}`, st.sich[k], () => { st.sich[k] = !st.sich[k]; st.meldung = null; alles(); }, { punkt: kr.farbe })))),
-      gruppe('Fehler ausprobieren',
-        raster(2,
-          aktion('Zu viel Strom in der Küche', () => { st.sich.kueche = false; st.meldung = 'ueberlast'; alles(); }, { ico: 'waerme' }),
-          aktion('Fehlerstrom', () => { st.fi = false; st.meldung = 'fehlerstrom'; alles(); }, { ico: 'kurzschluss' }))),
-      gruppe('Anzeigen',
-        raster(2,
-          umschalter('Leitungen', st.leitungen, () => { st.leitungen = !st.leitungen; alles(); }, { ico: 'kabel' }),
-          umschalter('Wirkungen', st.wirkungen, () => { st.wirkungen = !st.wirkungen; alles(); }, { ico: 'lupe' }))),
-      gruppe('Was braucht Strom?',
-        raster(2,
-          umschalter('Markieren', st.markieren, () => { st.markieren = !st.markieren; if (st.markieren) { st.aufloesen = false; st.wahl = null; } alles(); }, { ico: 'hand' }),
-          umschalter('Auflösen', st.aufloesen, () => { st.aufloesen = !st.aufloesen; if (st.aufloesen) st.markieren = false; alles(); }, { ico: 'blitz' }))),
-      zuruecksetzen(() => { W1 = neuW1(); zeige(); }));
+  function wissenZeigen(id, ausloeser) {
+    const w = WISSEN1[id], quelle = $(w.sel, svg);
+    for (const x of svg.querySelectorAll('.gewaehlt')) x.classList.remove('gewaehlt');
+    detailZeigen(bild, { titel: w.titel, bildEl: svgAusschnitt(quelle, 6), text: w.text, modell: w.modell, warn: w.warn, seite: seiteFuer(bild, ausloeser) });
   }
-  function alles() { kasten(); geraete(); leitungenZeichnen(); marken(); wirkungen(); statusZeichnen(); steuerZeichnen(); blase(); }
 
-  for (const el of svg.querySelectorAll('.ding')) tippbar(el, () => {
-    const id = el.dataset.ding;
-    if (st.markieren) { if (st.markiert.has(id)) st.markiert.delete(id); else st.markiert.add(id); marken(); statusZeichnen(); return; }
-    st.wahl = st.wahl === id ? null : id;
-    geraete(); blase();
-  });
-  tippbar($('#w1haupt', svg), () => { st.haupt = !st.haupt; st.meldung = null; alles(); });
-  tippbar($('#w1fi', svg), () => { st.fi = !st.fi; st.meldung = null; alles(); });
-  for (const el of svg.querySelectorAll('.sicherung')) tippbar(el, () => { const k = el.dataset.kreis; st.sich[k] = !st.sich[k]; st.meldung = null; alles(); });
-  svg.addEventListener('click', (e) => { if (!e.target.closest('.ding, .klick') && st.wahl) { st.wahl = null; geraete(); blaseSchliessen(buehne); } });
-  lauschen(window, 'resize', () => { if (st.wahl) blase(); });
-  let akkuAnzeige = Math.round(st.akku);
-  schleife((dt) => {                              // Akku im Zeitraffer: lädt am Strom, wird ohne Strom langsam leer
-    st.akku = hatStrom('kinder') ? Math.min(100, st.akku + dt * 8) : Math.max(0, st.akku - dt * 2.5);
-    const r = Math.round(st.akku);
-    if (r !== akkuAnzeige) { const warLeer = akkuAnzeige === 0; akkuAnzeige = r; akkuZeichnen(); if ((r === 0) !== warLeer) statusZeichnen(); }
-  });
+  const leitKnopf = h('button', { class: 'knopf', type: 'button', 'aria-pressed': 'false',
+    onclick: () => schalten(() => { st.leitungen = !st.leitungen; }, st.leitungen ? 'zustand' : 'leitungen') }, icoEl('kabel'), h('span', {}, 'Leitungen zeigen'));
+  const zurueck = h('button', { class: 'knopf klein-symbol', type: 'button', title: 'Alles wie am Anfang', onclick: () => { W1 = neuW1(); zeige(); } }, icoEl('nochmal'), h('span', {}, 'Zurücksetzen'));
+  aktionen.append(leitKnopf, zurueck);
 
-  links.append(
-    mehr('Was ist im Sicherungskasten?',
-      'Hauptschalter: Er trennt die ganze Elektroinstallation des Hauses vom Stromnetz.',
-      'Sicherungen: Jeder Stromkreis hat eine eigene Sicherung. Fließt zu viel Strom, zum Beispiel weil zu viele starke Geräte an einer Leitung hängen, schaltet sie ab. So wird die Leitung nicht zu heiß.',
-      'FI-Schutzschalter: Er merkt, wenn Strom einen falschen Weg nimmt, zum Beispiel durch ein kaputtes Gerät oder durch einen Menschen. Dann schaltet er blitzschnell ab.',
-      h('p', { class: 'hinweis warm' }, 'Am echten Sicherungskasten arbeiten nur Elektrofachleute. Wenn zu Hause etwas abgeschaltet hat: einem Erwachsenen Bescheid sagen.')),
-    mehr('Licht, Wärme, Bewegung, Kühlung und Ton',
-      h('div', { class: 'wirkungen' }, Object.values(WIRKUNG).map((w) => h('span', { class: 'wirkung' }, h('span', { html: ico(w.ico) }), w.name))),
-      'Strom bringt Energie zu den Geräten. Die Geräte wandeln sie um: Die Lampe in Licht, der Herd in Wärme, der Motor der Waschmaschine in Bewegung. Der Kühlschrank holt Wärme heraus und kühlt. Lautsprecher machen Töne.'),
-    mehr('Akku, Batterie und Kerze',
-      'Ein Akku speichert elektrische Energie und kann immer wieder geladen werden. Eine Batterie ist irgendwann leer und wird ersetzt.',
-      'Die Kerze hat mit Strom nichts zu tun: Ihr Wachs verbrennt in der Flamme und gibt Licht und Wärme ab.'),
-    modellKarte('Das Haus ist vereinfacht: Hier hat jeder Raum einen eigenen Stromkreis. Echte Häuser haben oft mehr Stromkreise, starke Geräte wie der Herd bekommen einen eigenen. Der Akku des Tablets lädt und entlädt sich viel schneller als in echt.'));
-  rechts.append(impulse(['Welche Dinge brauchen Strom, welche nicht?', 'Was passiert bei einem Stromausfall?', 'Warum funktionieren die Kerze und das geladene Tablet noch?', 'Wo verlaufen die Leitungen im Haus?', 'Wofür nutzen wir Strom: für Licht, Wärme, Bewegung, Kühlung oder Ton?']));
-  alles();
+  for (const el of svg.querySelectorAll('.ding')) tippbar(el, () => geraetZeigen(el));
+  tippbar($('#w1haupt', svg), () => schalten(() => { st.haupt = !st.haupt; st.geschaltet = true; }, 'zustand'));
+  for (const el of svg.querySelectorAll('.raumschalter')) tippbar(el, () => schalten(() => { const k = el.dataset.kreis; st.sich[k] = !st.sich[k]; st.geschaltet = true; }, 'raum'));
+  tippbar($('#w1kastenInfo', svg), (e) => wissenZeigen('kasten', e.currentTarget));
+  tippbar($('#w1fi', svg), (e) => wissenZeigen('fi', e.currentTarget));
+  tippbar($('#w1sicherungInfo', svg), (e) => wissenZeigen('sicherung', e.currentTarget));
+  svg.addEventListener('click', (e) => { if (!e.target.closest('.ding, .klick')) detailSchliessen(bild); });
+  lauschen(document, 'keydown', (e) => { if (e.key === 'Escape') detailSchliessen(bild); });
+
+  zeichnen();
+  hinweis(false);
+  sage(lage().sprechen || lage().zeigen);          // Einführung anbieten (klappt erst nach einer ersten Berührung)
 }
 
 
@@ -2030,58 +2184,122 @@ function weltKarte(main) {
 }
 
 
-/* ================================================================ Hauptmenü und Steuerung ================================================================ */
+/* ================================================================ Startseite und Steuerung (Handbuch 2.0, S. 2–3) ================================================================ */
 const KACHELBILD = {
-  'ohne-strom': '<rect width="200" height="120" fill="#24345f"/><rect y="100" width="200" height="20" fill="#fff"/><path d="M50 60 100 24l50 36Z" fill="#b5523b"/><rect x="58" y="58" width="84" height="44" fill="#e7d2b4"/><rect x="66" y="66" width="28" height="22" fill="#ffc83d"/><rect x="106" y="66" width="28" height="22" fill="#2a3e6e"/><rect x="162" y="56" width="20" height="30" rx="5" fill="#e3eef8"/><rect x="166" y="60" width="12" height="12" rx="4" fill="#2f8a5a"/>',
-  labor: '<rect width="200" height="120" fill="#f7fbff"/><path d="M50 40H150V92H50Z" fill="none" stroke="#c7743b" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="66" r="17" fill="#b8c2cf" stroke="#6b7690" stroke-width="3"/><path d="M50 59v14M43 66h14" stroke="#1b2745" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="66" r="26" fill="#ffd76a" opacity=".5"/><path d="M144 58h10a10 10 0 0 1 0 20h-10Z" fill="#ff5a4a"/><circle cx="100" cy="40" r="7" fill="#ffc83d"/><circle cx="76" cy="92" r="7" fill="#ffc83d"/><circle cx="124" cy="92" r="7" fill="#ffc83d"/>',
-  quellen: '<rect width="200" height="120" fill="#bfe1f7"/><circle cx="168" cy="26" r="14" fill="#ffc83d"/><path d="M0 92q50-30 100 0t100 0v28H0Z" fill="#7cc48f"/><rect x="58" y="34" width="5" height="52" fill="#fff"/><g transform="translate(60 34)"><path d="M0 0 4-30-4-30Z M0 0 28 14 24 20Z M0 0-27 16-24 21Z" fill="#fff" stroke="#c9dcee"/></g><rect x="120" y="78" width="46" height="16" fill="#1b2745" transform="skewX(-20)"/><path d="M118 80h40M122 86h40" stroke="#7fc8f8" stroke-width="2"/>',
-  reise: '<rect width="200" height="120" fill="#e3eef8"/><path d="M20 100 40 30l20 70M28 70h24M33 50h14" fill="none" stroke="#4a5a80" stroke-width="4"/><path d="M40 32Q100 58 160 40" fill="none" stroke="#1b2745" stroke-width="2.5"/><rect x="140" y="62" width="44" height="40" fill="#e7d2b4"/><path d="M134 64 162 42l28 22Z" fill="#b5523b"/><circle cx="162" cy="84" r="10" fill="#ffc83d"/><circle cx="90" cy="47" r="5" fill="#ffc83d"/><circle cx="120" cy="49" r="5" fill="#ffc83d"/>',
-  zukunft: '<rect width="200" height="120" fill="#24345f"/><circle cx="170" cy="22" r="11" fill="#fff3c4"/><rect x="20" y="52" width="30" height="50" fill="#3d6fb6"/><rect x="56" y="38" width="26" height="64" fill="#4a5a80"/><rect x="88" y="60" width="34" height="42" fill="#2f8a5a"/><rect x="132" y="66" width="34" height="36" rx="6" fill="#2f8a5a" stroke="#ffc83d" stroke-width="3"/><path d="M152 72l-6 10h5l-2 9 7-11h-5Z" fill="#ffc83d"/><g fill="#ffc83d"><rect x="26" y="60" width="6" height="6"/><rect x="38" y="72" width="6" height="6"/><rect x="62" y="46" width="6" height="6"/><rect x="70" y="62" width="6" height="6"/><rect x="96" y="70" width="6" height="6"/></g><rect y="102" width="200" height="18" fill="#eef4fc"/>',
-  karte: '<rect width="200" height="120" fill="#fde4e1"/><rect x="50" y="10" width="100" height="100" rx="8" fill="#fff" stroke="#d4463f" stroke-width="3"/><path d="M100 30 124 70H76Z M100 48 130 92H70Z" fill="#2f8a5a"/><circle cx="100" cy="28" r="16" fill="#ffd76a" opacity=".6"/><path d="M100 18l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7Z" fill="#ffc83d"/><rect x="94" y="92" width="12" height="10" fill="#7a5a3a"/>',
+  'ohne-strom': `<rect width="200" height="120" fill="#1f2f5c"/>
+    <g fill="#fff"><circle cx="150" cy="14" r="1.3"/><circle cx="182" cy="32" r="1.1"/><circle cx="118" cy="10" r="1.1"/><circle cx="92" cy="22" r="1"/><circle cx="20" cy="54" r="1"/></g>
+    <path d="M70 14a10 10 0 1 0 10 14 8 8 0 0 1-10-14Z" fill="#fff3c4"/>
+    <path d="M22 100V64M22 76l-8-8M22 72l7-9M22 86l9-6M180 100V70M180 80l7-6M180 88l-6-5" fill="none" stroke="#9fb3d6" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="124" y="30" width="11" height="20" fill="#8f3f2e"/><g fill="#c3cbdb" opacity=".75"><circle cx="134" cy="22" r="5"/><circle cx="142" cy="14" r="6.5"/></g>
+    <path d="M52 60 102 30l50 30Z" fill="#b5523b"/><path d="M55 58 102 31l47 27" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="62" y="58" width="80" height="44" fill="#d9c4a5"/>
+    <rect x="70" y="66" width="26" height="24" fill="#2a3e6e"/><path d="M83 66v24M70 78h26" stroke="#8f6a4a" stroke-width="1.5"/>
+    <rect x="108" y="66" width="26" height="24" fill="#ffd76a"/><path d="M121 66v6" stroke="#4a5a80" stroke-width="1.5"/><path d="M115 76h12l-2.5-5h-7Z" fill="#4a5a80"/><circle cx="121" cy="79" r="3" fill="#fff8de"/>
+    <path d="M0 100q50-8 100 0t100 0v20H0Z" fill="#fff"/>`,
+  quellen: `<rect width="200" height="120" fill="#bfe3fa"/>
+    <circle cx="160" cy="24" r="11" fill="#ffd23d"/><g stroke="#f5b400" stroke-width="2.4" stroke-linecap="round"><path d="M160 6v4M160 38v4M142 24h4M174 24h4M147 11l3 3M170 34l3 3M147 37l3-3M170 14l3-3"/></g>
+    <path d="M78 74 116 34l38 40Z" fill="#8196b8"/><path d="M106 44l10-10 10 10-5-2-5 4-5-4Z" fill="#fff"/>
+    <path d="M0 80q50-14 100 0t100 0v40H0Z" fill="#7cc48f"/>
+    <path d="M58 98 60.5 44h3L66 98Z" fill="#fff" stroke="#c9dcee"/>
+    <g transform="translate(62 44)"><path d="M0 0-2.5-30 3-29Z M0 0 27 11 24 16Z M0 0-25 16-27 11Z" fill="#fff" stroke="#b9cbe0"/><circle r="3.2" fill="#d4463f"/></g>
+    <path d="M126 70h44v26h-44Z" fill="#b8c2cf"/><path d="M131 74h34v24h-34Z" fill="#5aa9e6"/><path d="M137 74v24M145 74v24M153 74v24M161 74v24" stroke="#cfefff" stroke-width="2"/>
+    <path d="M116 98h60l12 22h-84Z" fill="#5aa9e6"/>
+    <path d="M18 112h50l-7-22H25Z" fill="#1f3f7a" stroke="#7fc8f8" stroke-width="1.5"/><path d="M32 90l-3 22M43 90v22M54 90l3 22M22 101h43" stroke="#7fc8f8" stroke-width="1.3"/>`,
+  reise: `<rect width="200" height="120" fill="#d9ecfb"/>
+    <path d="M0 88q100-12 200 0v32H0Z" fill="#9dd3a8"/>
+    <path d="M50 102 62 26 74 102M54 80h16M57 60h10M44 34h36M48 46h28M54 80l12-20M70 80 58 60" fill="none" stroke="#4a5a80" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M0 42q22 4 44-6M80 34q30 10 64 22M76 46q32 8 66 18" fill="none" stroke="#1b2745" stroke-width="1.6"/>
+    <rect x="102" y="70" width="34" height="28" rx="3" fill="#8d9bb5"/><g fill="#c7743b"><rect x="107" y="63" width="5" height="8"/><rect x="116.5" y="63" width="5" height="8"/><rect x="126" y="63" width="5" height="8"/></g>
+    <rect x="110" y="76" width="18" height="16" rx="2" fill="#ffc83d"/><path d="M120 77l-5 8h4l-2 6 6-9h-4Z" fill="#1b2745"/>
+    <rect x="148" y="62" width="44" height="36" fill="#e7d2b4"/><path d="M142 64 170 42l28 22Z" fill="#b5523b"/><path d="M144 62 170 43l26 19" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <rect x="160" y="70" width="20" height="18" fill="#ffd76a"/><path d="M170 70v4" stroke="#4a5a80" stroke-width="1.4"/><circle cx="170" cy="78" r="3.2" fill="#fff8de"/>`,
+  zukunft: `<rect width="200" height="120" fill="#2b3f73"/><g fill="#fff"><circle cx="20" cy="50" r="1"/><circle cx="96" cy="12" r="1.2"/><circle cx="110" cy="30" r="1"/></g>
+    <rect x="128" y="28" width="22" height="74" fill="#3d5590"/><rect x="154" y="40" width="18" height="62" fill="#46609c"/><rect x="176" y="22" width="24" height="80" fill="#3d5590"/>
+    <g fill="#ffd76a"><rect x="132" y="34" width="5" height="5"/><rect x="141" y="44" width="5" height="5"/><rect x="132" y="54" width="5" height="5"/><rect x="158" y="48" width="4" height="4"/><rect x="164" y="60" width="4" height="4"/><rect x="181" y="30" width="5" height="5"/><rect x="189" y="42" width="5" height="5"/><rect x="181" y="56" width="5" height="5"/></g>
+    <path d="M50 92 52 36h3L57 92Z" fill="#fff"/><g transform="translate(54 36)"><path d="M0 0-2.5-26 3-25Z M0 0 24 10 21 14Z M0 0-22 14-24 10Z" fill="#fff"/><circle r="3" fill="#d4463f"/></g>
+    <rect x="70" y="62" width="46" height="36" fill="#e7d2b4"/><path d="M65 64 93 42l28 22Z" fill="#1f3f7a" stroke="#7fc8f8" stroke-width="1.5"/><path d="M79 53 107 53M72 59 114 59" stroke="#7fc8f8" stroke-width="1"/>
+    <rect x="80" y="72" width="12" height="11" fill="#ffd76a"/><rect x="96" y="72" width="12" height="11" fill="#ffd76a"/>
+    <rect x="136" y="64" width="30" height="36" fill="#e8dcc8"/><rect x="141" y="70" width="20" height="16" rx="2" fill="#2f8a5a"/><path d="M146 83c0-8 6-11 11-11 0 6-4 11-11 11Z" fill="#7cd38f"/>
+    <rect y="104" width="200" height="16" fill="#eef4fc"/>
+    <rect x="24" y="86" width="84" height="20" rx="6" fill="#ffc83d"/><rect x="24" y="96" width="84" height="5" fill="#3d6fb6"/>
+    <g fill="#cfefff"><rect x="30" y="89" width="12" height="7" rx="1.5"/><rect x="46" y="89" width="12" height="7" rx="1.5"/><rect x="62" y="89" width="12" height="7" rx="1.5"/><rect x="78" y="89" width="12" height="7" rx="1.5"/><rect x="94" y="89" width="10" height="7" rx="1.5"/></g>
+    <circle cx="38" cy="107" r="3.5" fill="#1b2745"/><circle cx="94" cy="107" r="3.5" fill="#1b2745"/><path d="M66 86V78M58 78h16" stroke="#1b2745" stroke-width="1.6"/>
+    <rect x="172" y="80" width="15" height="26" rx="3" fill="#2f8a5a"/><path d="M180 84l-5 8h4l-2 7 6-9h-4Z" fill="#ffc83d"/>`,
+  labor: `<rect width="200" height="120" fill="#e3eef8"/><rect y="98" width="200" height="22" fill="#d7c2a2"/>
+    <path d="M58 52V30H156V60" fill="none" stroke="#d4463f" stroke-width="4" stroke-linejoin="round"/><path d="M58 98H160V84" fill="none" stroke="#d4463f" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="42" y="50" width="32" height="50" rx="5" fill="#1b2745"/><rect x="42" y="50" width="32" height="22" rx="5" fill="#ffc83d"/><rect x="52" y="44" width="12" height="7" rx="1.5" fill="#8d9bb5"/><path d="M58 55v11M52.5 60.5h11" stroke="#1b2745" stroke-width="3" stroke-linecap="round"/>
+    <rect x="92" y="23" width="32" height="14" rx="7" fill="#e8c99a"/><g fill="#7a4a25"><rect x="99" y="23" width="3" height="14"/><rect x="106" y="23" width="3" height="14"/></g><rect x="113" y="23" width="3" height="14" fill="#d4463f"/>
+    <circle cx="156" cy="68" r="26" fill="#ffd76a" opacity=".45"/>
+    <g stroke="#f5b400" stroke-width="2.4" stroke-linecap="round"><path d="M140 48l4 5M172 48l-4 5M134 66h6M172 66h6"/></g>
+    <path d="M148 76V64a8 8 0 0 1 16 0v12Z" fill="#ff3b30"/><rect x="145.5" y="75" width="21" height="5" rx="1" fill="#b8241c"/><path d="M152 80v5M160 80v4" stroke="#8d9bb5" stroke-width="2.4"/>`,
+  karte: `<rect width="200" height="120" fill="#e9d3b3"/><path d="M0 30h200M0 70h200M0 108h200" stroke="#d8bf9a" stroke-width="2"/>
+    <path d="M140 16 186 22 180 104 140 98Z" fill="#2f8a5a" opacity=".85"/>
+    <rect x="66" y="12" width="74" height="96" rx="3" fill="#fff" stroke="#d4463f" stroke-width="3"/>
+    <path d="M103 30 124 62h-8l15 24H75l15-24h-8Z" fill="#2f8a5a"/><rect x="99" y="86" width="8" height="10" fill="#7a5a3a"/>
+    <path d="M103 18l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7Z" fill="#ffc83d" stroke="#e0a100" stroke-width="1"/>
+    <g fill="#ff3b30"><circle cx="96" cy="52" r="3"/><circle cx="111" cy="58" r="3"/><circle cx="90" cy="76" r="3"/><circle cx="106" cy="72" r="3"/><circle cx="120" cy="80" r="3"/></g>
+    <circle cx="36" cy="88" r="17" fill="#c7743b"/><circle cx="36" cy="88" r="8" fill="#e9d3b3"/><path d="M50 96 64 104" stroke="#c7743b" stroke-width="6"/>
+    <g transform="translate(166 58) rotate(-30)"><circle cx="-6" cy="22" r="6" fill="none" stroke="#d4463f" stroke-width="3.5"/><circle cx="8" cy="22" r="6" fill="none" stroke="#d4463f" stroke-width="3.5"/><path d="M-3 17 6-14M5 17-4-14" stroke="#8d9bb5" stroke-width="3.5" stroke-linecap="round"/></g>`,
 };
-/* Vorgeschlagene Reihenfolge; jede Welt ist frei wählbar */
+const DEKO_LINKS = `<svg class="deko links" viewBox="0 0 220 180" aria-hidden="true">
+  <path d="M46 14 80 70H62l28 50H52l34 58H6l34-58H2l28-50H12Z" fill="#2c6e4c"/><path d="M46 14 60 38 46 33 32 38Z M30 76l16-10 16 10M20 128l22-12 22 12" fill="#fff"/>
+  <path d="M120 74C110 52 98 42 88 30M106 54 90 50M150 74C160 52 172 42 182 30M164 54l16-4" stroke="#7a4f27" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <ellipse cx="100" cy="94" rx="14" ry="7" fill="#b8834e" transform="rotate(-25 100 94)"/><ellipse cx="170" cy="94" rx="14" ry="7" fill="#b8834e" transform="rotate(25 170 94)"/>
+  <path d="M100 180c0-30 14-46 35-46s35 16 35 46Z" fill="#b8834e"/>
+  <ellipse cx="135" cy="112" rx="34" ry="38" fill="#c8915a"/><ellipse cx="135" cy="134" rx="21" ry="15" fill="#ecd0ad"/>
+  <circle cx="135" cy="124" r="9" fill="#e23b32"/><circle cx="131" cy="121" r="2.5" fill="#fff" opacity=".7"/>
+  <circle cx="122" cy="102" r="4.5" fill="#1b2745"/><circle cx="148" cy="102" r="4.5" fill="#1b2745"/><path d="M128 142q7 5 14 0" stroke="#7a4f27" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M106 84C110 54 150 48 170 66l10 22Z" fill="#d4463f"/><rect x="100" y="78" width="78" height="13" rx="6.5" fill="#fff"/><circle cx="182" cy="70" r="8" fill="#fff"/>
+  <path d="M104 150h62v13h-62Z" fill="#d4463f"/><path d="M150 158v20h11v-20Z" fill="#b8352f"/></svg>`;
+const DEKO_RECHTS = `<svg class="deko rechts" viewBox="0 0 220 180" aria-hidden="true">
+  <path d="M174 14 208 70H190l28 50H180l34 58H134l34-58H130l28-50H140Z" fill="#2c6e4c"/><path d="M174 14 188 38 174 33 160 38Z M158 76l16-10 16 10M148 128l22-12 22 12" fill="#fff"/>
+  <path d="M58 140 30 118M122 140l28-22" stroke="#7a4f27" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="90" cy="158" r="36" fill="#fff" stroke="#d5e2f0" stroke-width="3"/><circle cx="90" cy="100" r="27" fill="#fff" stroke="#d5e2f0" stroke-width="3"/>
+  <rect x="66" y="66" width="48" height="9" rx="3" fill="#1b2745"/><rect x="74" y="38" width="32" height="30" rx="3" fill="#1b2745"/><rect x="74" y="58" width="32" height="6" fill="#d4463f"/>
+  <circle cx="81" cy="96" r="3.2" fill="#1b2745"/><circle cx="99" cy="96" r="3.2" fill="#1b2745"/><path d="M90 102l22 5-22 4Z" fill="#f59e0b"/>
+  <g fill="#1b2745"><circle cx="80" cy="114" r="1.8"/><circle cx="86" cy="117" r="1.8"/><circle cx="94" cy="117" r="1.8"/><circle cx="100" cy="114" r="1.8"/><circle cx="90" cy="148" r="3"/><circle cx="90" cy="162" r="3"/></g>
+  <path d="M64 124h52v11H64Z M98 132v26h11v-26Z" fill="#d4463f"/></svg>`;
+const sternNr = (n) => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2.5l6.5 13.6 15 1.9-11 10.4 2.8 14.8L24 35.9 10.7 43.2l2.8-14.8-11-10.4 15-1.9Z" fill="#ffc83d" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><text x="24" y="32" text-anchor="middle" font-size="19" font-weight="900" fill="#1b2745">${n}</text></svg>`;
+/* Vorgeschlagene Reihenfolge; jede Welt ist frei wählbar. neu = schon im Layout des Handbuchs 2.0 */
 const WELTEN = [
-  { id: 'ohne-strom', name: 'Eine Welt ohne Strom', ico: 'lampe', worum: 'Haus, Sicherungskasten und Stromausfall', mount: weltOhneStrom },
-  { id: 'quellen', name: 'Woher kommt der Strom?', ico: 'rotor', worum: 'Sieben Energiequellen und wie aus ihnen Strom wird', mount: weltQuellen },
-  { id: 'reise', name: 'Die Reise des Stroms', ico: 'leitung', worum: 'Vom Kraftwerk bis zur Steckdose', mount: weltReise },
-  { id: 'zukunft', name: 'Die Stadt der Zukunft', ico: 'speicher', worum: 'Sonne, Wind, Speicher und Energiesparen', mount: weltZukunft },
-  { id: 'labor', name: 'Das Stromkreis-Labor', ico: 'led', worum: 'Schalter, LED, Widerstand und was den Strom leitet', mount: weltLabor },
-  { id: 'karte', name: 'Die Weihnachtskarte', ico: 'karte', worum: 'Leuchtkarte basteln und Fehler finden', mount: weltKarte },
+  { id: 'ohne-strom', name: 'Eine Welt ohne Strom', ico: 'lampe', mount: weltOhneStrom, neu: true, nacht: true },
+  { id: 'quellen', name: 'Woher kommt der Strom?', ico: 'rotor', mount: weltQuellen },
+  { id: 'reise', name: 'Die Reise des Stroms', ico: 'leitung', mount: weltReise },
+  { id: 'zukunft', name: 'Die Stadt der Zukunft', ico: 'speicher', mount: weltZukunft },
+  { id: 'labor', name: 'Das Stromkreis-Labor', ico: 'led', mount: weltLabor },
+  { id: 'karte', name: 'Die Weihnachtskarte', ico: 'karte', mount: weltKarte },
 ];
+/* Lichterkette: Jede besuchte Lernwelt lässt ihre Lampe leuchten */
 function girlande() {
-  const farben = ['#ffc83d', '#ff5a4a', '#7fc8f8', '#7cd38f', '#ffc83d', '#ff8fb1'];
-  let g = '<path d="M0 18 Q83 52 166 18 T333 18 T500 18 T666 18 T833 18 T1000 18" fill="none" stroke="#0f1830" stroke-width="3"/>';
+  const farben = ['#ffc83d', '#ff5a4a', '#5aa9ff', '#5fd27a', '#ffc83d', '#ff7ab8'];
+  let g = '<path d="M0 22 Q83 58 166 22 T333 22 T500 22 T666 22 T833 22 T1000 22" fill="none" stroke="#e8eefb" stroke-width="3" opacity=".8"/>';
   WELTEN.forEach((w, i) => {
     const x = 83 + i * 167, an = zustand.besucht.has(w.id);
-    g += `<g transform="translate(${x} 36)">${an ? `<circle r="26" fill="${farben[i]}" opacity=".35"/>` : ''}<rect x="-5" y="-14" width="10" height="9" rx="2" fill="#4a5a80"/><path d="M0 -6c10 0 13 9 13 16a13 13 0 0 1-26 0c0-7 3-16 13-16Z" fill="${an ? farben[i] : '#5a6890'}" stroke="${an ? '#fff' : '#3d4b70'}" stroke-width="2"/></g>`;
+    g += `<g transform="translate(${x} 40)">${an ? `<circle cy="22" r="40" fill="${farben[i]}" opacity=".3"/><circle cy="22" r="27" fill="${farben[i]}" opacity=".35"/>` : ''}
+      <rect x="-8" y="-6" width="16" height="13" rx="3" fill="#4a5a80"/>
+      <path d="M0 6c14 0 19 12 19 22a19 19 0 0 1-38 0c0-10 5-22 19-22Z" fill="${an ? farben[i] : '#5a6890'}" stroke="${an ? '#fff' : '#3d4b70'}" stroke-width="3"/>
+      ${an ? '<ellipse cx="-7" cy="20" rx="4" ry="7" fill="#fff" opacity=".55"/>' : ''}
+      <text y="36" text-anchor="middle" font-size="17" font-weight="900" fill="${an ? '#1b2745' : '#c9d3e6'}">${i + 1}</text></g>`;
   });
   const n = WELTEN.filter((w) => zustand.besucht.has(w.id)).length;
-  return `<svg class="girlande" viewBox="0 0 1000 72" role="img" aria-label="Lichterkette: ${n} von 6 Lernwelten besucht">${g}</svg>`;
+  return `<svg class="girlande" viewBox="0 0 1000 96" role="img" aria-label="Lichterkette: ${n} von 6 Lernwelten besucht">${g}</svg>`;
 }
 function alleZuruecksetzen() {
   W1 = neuW1(); W2 = neuW2(); W3 = neuW3(); W4 = neuW4(); W5 = neuW5(); W6 = neuW6();
   zustand.besucht.clear(); speicher.schreib('besucht', []);
   zeige();
 }
-function menue(main) {
-  main.append(h('div', { class: 'menue' },
-    h('section', { class: 'menue-kopf' },
-      h('h2', {}, 'Die kleine Weihnachts-Stromwerkstatt'),
-      h('p', {}, 'Sechs Lernwelten rund um Strom und Energie für Klasse 1 bis 4. Die Reihenfolge ist ein Vorschlag, jede Welt könnt ihr frei wählen.'),
-      h('div', { html: girlande() }),
-      h('p', { class: 'klein' }, 'Die Lichterkette zeigt nur, welche Welten ihr schon besucht habt.')),
-    h('nav', { class: 'kacheln', 'aria-label': 'Lernwelten' }, WELTEN.map((w, i) => h('a', { class: 'kachel', href: '#' + w.id },
-      h('span', { html: `<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${KACHELBILD[w.id]}</svg>` }),
-      h('span', { class: 'name' }, h('span', { class: 'nr' }, String(i + 1)), w.name, zustand.besucht.has(w.id) ? h('span', { class: 'besucht' }, '✓ besucht') : null),
-      h('span', { class: 'worum' }, w.worum)))),
-    h('div', { class: 'fuss' },
-      h('span', {}, 'Tipp: Der Lautsprecher-Knopf liest Texte vor. „Animation anhalten“ und Vollbild findet ihr oben rechts.'),
-      aktion('Lichterkette zurücksetzen (neue Gruppe)', alleZuruecksetzen, { ico: 'nochmal' }),
-      h('img', { class: 'logo', alt: 'START IT SMART', src: $('#logo').getAttribute('src') }))));
-}
-function schnellNav(aktiv) {
-  $('#schnell').replaceChildren(...WELTEN.map((w, i) => h('a', { class: 'knopf' + (w.id === aktiv ? ' an' : ''), href: '#' + w.id, title: w.name, 'aria-label': `${i + 1}: ${w.name}`, 'aria-current': w.id === aktiv ? 'page' : null },
-    icoEl(w.ico), h('b', {}, String(i + 1)))));
+function startseite(main) {
+  main.append(h('div', { class: 'start' },
+    h('section', { class: 'start-kopf' },
+      h('div', { html: DEKO_LINKS }),
+      h('div', { class: 'start-mitte' }, h('h2', {}, 'Bring Weihnachten zum Leuchten!'), h('div', { html: girlande() })),
+      h('div', { html: DEKO_RECHTS })),
+    h('nav', { class: 'kachel-feld', 'aria-label': 'Lernwelten' }, WELTEN.map((w, i) => h('a', { class: 'kachel', href: '#' + w.id, 'aria-label': `${i + 1}: ${w.name}` },
+      h('span', { class: 'kachel-bild', html: `<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${KACHELBILD[w.id]}</svg>` },
+        h('span', { class: 'kachel-stern', html: sternNr(i + 1) })),
+      h('span', { class: 'kachel-fuss' }, h('b', {}, w.name), h('span', { class: 'kachel-play', html: ico('play') })))))));
+  sprechtext('Bring Weihnachten zum Leuchten! Tippt auf ein Bild und entdeckt eine Lernwelt.');
 }
 /* Animation anhalten: CSS-Animationen, SMIL und Web-Animationen gemeinsam */
 function pauseAnwenden() {
@@ -2099,12 +2317,20 @@ function pauseAnwenden() {
   b.setAttribute('aria-pressed', String(pausiert));
   b.classList.toggle('an', pausiert);
   b.querySelector('.ico').innerHTML = ico(pausiert ? 'play' : 'pause');
-  $('#pauseText').textContent = pausiert ? 'Animation fortsetzen' : 'Animation anhalten';
-  b.setAttribute('aria-label', $('#pauseText').textContent);
-  b.title = $('#pauseText').textContent;
+  $('#pauseText').textContent = pausiert ? 'Abspielen' : 'Pause';
+  b.title = pausiert ? 'Bewegung fortsetzen' : 'Bewegung anhalten';
+  b.setAttribute('aria-label', b.title);
 }
-/* Bühne an die Bildschirmhöhe anpassen: Bild und Erklärung darunter sollen ohne Scrollen sichtbar sein.
-   Der Wert der Welt (--rand) ist das Minimum; das Bild bleibt mindestens halb so hoch wie der Bildschirm (mind. 320 px). */
+function tonAnzeigen() {
+  const b = $('#tonKnopf');
+  b.setAttribute('aria-pressed', String(SPRACHE.an));
+  b.classList.toggle('an', SPRACHE.an);
+  $('#tonIco').innerHTML = ico(SPRACHE.an ? 'kippAn' : 'kippAus');
+  $('#tonText').textContent = SPRACHE.an ? 'Ton an' : 'Ton aus';
+  b.title = SPRACHE.an ? 'Automatisch vorlesen: an' : 'Automatisch vorlesen: aus';
+  b.setAttribute('aria-label', b.title);
+}
+/* Alte Kapitel (noch nicht umgebaut): Bühne an die Bildschirmhöhe anpassen */
 function buehneAnpassen() {
   const welt = $('#inhalt .welt'), svg = welt && welt.querySelector('.bild > svg');
   if (!svg) return;
@@ -2119,24 +2345,43 @@ window.addEventListener('resize', () => { clearTimeout(groesseTimer); groesseTim
 function zeige() {
   for (const f of aufraeumen) { try { f(); } catch { /* egal */ } }
   aufraeumen = [];
-  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch { /* egal */ }
-  if (sprechKnopf) { sprechKnopf.classList.remove('spricht'); sprechKnopf = null; }
+  sprechenStoppen();
+  for (const d of document.querySelectorAll('.dialog-hinter')) d.remove();
   const id = location.hash.slice(1);
   const w = WELTEN.find((x) => x.id === id);
-  const main = $('#inhalt');
+  const main = $('#inhalt'), app = $('#app');
   main.replaceChildren();
-  $('#kopfTitel').textContent = w ? w.name : 'Weihnachts-Stromwerkstatt';
+  app.classList.toggle('startseite', !w);
+  app.classList.toggle('voll', !w || !!w.neu);
+  document.body.classList.toggle('nacht', !!(w && w.nacht));
   $('#heim').hidden = !w;
-  schnellNav(w && w.id);
+  $('#neueGruppe').hidden = !!w;
+  $('#pause').hidden = !w;
+  $('#kopfNr').textContent = w ? String(WELTEN.indexOf(w) + 1) : '';
+  $('#kopfName').textContent = w ? w.name : 'Weihnachts-Stromwerkstatt';
+  $('#kopfIco').innerHTML = ico(w ? w.ico : 'blitz');
+  $('#kopfIco').style.order = w ? '' : '-1';
+  sprechtext('');
   if (w) {
     w.mount(main);
     if (!zustand.besucht.has(w.id)) { zustand.besucht.add(w.id); speicher.schreib('besucht', [...zustand.besucht]); }
-  } else menue(main);
+  } else startseite(main);
   buehneAnpassen();
   pauseAnwenden();
 }
 for (const el of document.querySelectorAll('[data-ico]')) el.innerHTML = ico(el.dataset.ico);
 $('#pause').addEventListener('click', () => { pausiert = !pausiert; pauseAnwenden(); });
+$('#vorlesenKnopf').addEventListener('click', (e) => {
+  const t = SPRACHE.text || ($('#inhalt .status p') || {}).textContent || '';
+  sprich(t, e.currentTarget);
+});
+$('#tonKnopf').addEventListener('click', () => {
+  SPRACHE.an = !SPRACHE.an;
+  speicher.schreib('ton', SPRACHE.an);
+  tonAnzeigen();
+  if (SPRACHE.an) sage(SPRACHE.text); else sprechenStoppen();
+});
+$('#neueGruppe').addEventListener('click', () => bestaetigen({ titel: 'Neue Gruppe starten?', text: 'Die Lichterkette geht aus und alle Lernwelten starten wieder von vorn.', ja: 'Ja, neu starten' }, alleZuruecksetzen));
 $('#vollbild').addEventListener('click', () => {
   try {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
@@ -2144,6 +2389,6 @@ $('#vollbild').addEventListener('click', () => {
   } catch { /* Vollbild nicht verfügbar */ }
 });
 window.addEventListener('hashchange', () => { zeige(); window.scrollTo(0, 0); });
-try { if ('speechSynthesis' in window) speechSynthesis.getVoices(); } catch { /* egal */ }
+tonAnzeigen();
 zeige();
 </script>
