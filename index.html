@@ -130,6 +130,17 @@ body.nacht { background: #16224a; }
 .chip.blau { background: var(--eis); color: var(--nacht); }
 .detail .modellhinweis { font-size: .9em; background: #ece6fb; color: #4a3285; border-radius: 14px; padding: .45em .75em; }
 .detail .warnhinweis { font-size: .95em; background: var(--beere-hell); color: #7d211c; border-radius: 14px; padding: .45em .75em; font-weight: 700; }
+.detail .infohinweis { font-size: .95em; background: var(--eis); color: var(--nacht); border-radius: 14px; padding: .45em .75em; }
+.detail.breit { width: min(37em, 58%); }
+.detail-inhalt { display: flex; flex-direction: column; gap: 8px; min-height: 5.2em; }
+.detail-fuss { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.detail-fuss .anhoeren { align-self: auto; }
+.detail .weiter { margin-left: auto; min-height: 3em; border-radius: 999px; background: var(--licht); box-shadow: 0 5px 0 var(--licht-2); flex-direction: row; }
+.schrittpunkte { display: flex; gap: 7px; }
+.schrittpunkte i { width: 13px; height: 13px; border-radius: 50%; background: var(--eis-2); }
+.schrittpunkte i.an { background: var(--licht-2); }
+.chip.braun { background: #f3e6d6; color: #7a4f27; }
+#weiterKap .ico svg { width: 1.7em; height: 1.7em; }
 
 /* Rückfrage (z. B. neue Gruppe) und Hinweis bei fehlender Sprachausgabe */
 .dialog-hinter { position: fixed; inset: 0; z-index: 20; background: rgba(10, 19, 48, .55); display: grid; place-items: center; padding: 20px; }
@@ -269,22 +280,39 @@ details.mehr > summary:focus-visible { outline: 4px solid var(--licht-2); outlin
 .w1 .fluss { stroke-dasharray: 5 15; animation: fliessen 1.3s linear infinite; }
 .w1 .zuleitung-fluss { display: none; }
 .w1.netz-an .zuleitung-fluss { display: inline; }
-.w1 .hopp { animation: hopp .45s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
+.w1 .hopp, .w3 .hopp { animation: hopp .45s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
 @keyframes hopp { 0%, 100% { transform: none; } 45% { transform: translateY(-7px); } }
 
-/* Welt „Woher kommt der Strom?“: Landschaft und animierte Umwandlung */
-.w3 .quelle.gewaehlt { filter: drop-shadow(0 0 10px #ffc83d) drop-shadow(0 0 4px #ffc83d); }
+/* Kapitel 2 „Woher kommt der Strom?“ (Handbuch 2.0, S. 6–8): Landschaft, Schilder, Übersicht, animierte Funktionskette */
+.w3 .quelle.gewaehlt .anlage { filter: drop-shadow(0 0 9px #ffc83d) drop-shadow(0 0 3px #ffc83d); }
+.w3 .quelle.gewaehlt .schild-grund { stroke: var(--licht-2); stroke-width: 4; }
+.w3 .quelle:hover .schild-grund { stroke: var(--licht-2); stroke-width: 3; }
 .w3 .rotor, .w4 .rotor { transform-box: view-box; animation: drehen 3s linear infinite; }
-.w3 .fliessen { stroke-dasharray: 14 18; animation: fliessen 1.2s linear infinite; }
-.w3 .rauch { animation: schweben 3s ease-out infinite; transform-box: fill-box; }
+.w3 .fliessen { stroke-dasharray: 14 18; animation: fliessen 1.4s linear infinite; }
+.w3 .rauch { animation: schweben 3.4s ease-out infinite; transform-box: fill-box; }
+.w3 .rauch.spaet { animation-delay: 1.7s; }
+.w3 .flamme { animation: flackern 1.1s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+.w3 .ueb { display: none; }
+.w3.uebersicht .ueb { display: inline; }
+.w3.uebersicht .schild-grund.gruen { stroke: #2f8a5a; stroke-width: 4; }
+.w3.uebersicht .schild-grund.braun { stroke: #9a6a3a; stroke-width: 4; }
 .umwandlung { width: 100%; max-width: 960px; height: auto; display: block; margin-inline: auto; }
-.umwandlung .hof { animation: hof calc(var(--n) * 1.2s) linear infinite; animation-delay: calc(var(--i) * 1.2s); opacity: 0; }
+.detail-bild .umwandlung { height: auto; }
+.umwandlung .hof { animation: hofwelle 2.6s ease-in-out infinite; animation-delay: calc(var(--i) * .45s); opacity: .25; }
 .umwandlung .dreht { animation: drehen 2.4s linear infinite; transform-box: fill-box; transform-origin: center; }
-.umwandlung .pulsiert { animation: puls 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.umwandlung .flackert { animation: flackern .8s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 90%; }
+.umwandlung .pulsiert { animation: puls 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.umwandlung .flackert { animation: flackern 1s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 90%; }
 .umwandlung .steigt { animation: wabern 2s ease-in-out infinite; transform-box: fill-box; }
 .umwandlung .verbinder { stroke-dasharray: 6 14; animation: fliessen 1s linear infinite; }
-@keyframes hof { 0% { opacity: 1; } 18% { opacity: 1; } 24% { opacity: 0; } 100% { opacity: 0; } }
+.umwandlung .begriff { cursor: pointer; }
+.umwandlung .begriff:hover .ring, .umwandlung .begriff.offen .ring { stroke: var(--licht-2); stroke-width: 7; }
+.umwandlung .begriff:focus-visible { outline: none; }
+.umwandlung .begriff:focus-visible .ring { stroke: var(--licht-2); stroke-width: 8; }
+.begriff-box { display: flex; align-items: center; gap: 10px; background: var(--licht-hell); border-radius: 14px; padding: .45em .5em .45em .8em; margin-top: 6px; font-weight: 650; }
+.begriff-box p { flex: 1; font-size: 1.02em; }
+.begriff-box .vorlesen { flex: none; }
+.begriff-box .ico svg { width: 2.3em; height: 2.3em; display: block; }
+@keyframes hofwelle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
 @keyframes wabern { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes fliessen { to { stroke-dashoffset: -64; } }
 .quellen-wahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); gap: 8px; }
@@ -375,6 +403,7 @@ body.pausiert #inhalt *, body.pausiert #inhalt *::before, body.pausiert #inhalt 
     <button class="knopf" id="tonKnopf" type="button" aria-pressed="true" title="Automatisch vorlesen: an"><span class="ico" id="tonIco"></span><span class="wort schmal-weg" id="tonText">Ton an</span></button>
     <button class="knopf" id="pause" type="button" aria-pressed="false" title="Bewegung anhalten"><span class="ico" data-ico="pause"></span><span class="wort schmal-weg" id="pauseText">Pause</span></button>
     <button class="knopf" id="vollbild" type="button" aria-label="Vollbild" title="Vollbild"><span class="ico" data-ico="vollbild"></span></button>
+    <a class="knopf" href="#" id="weiterKap" hidden><span class="ico" data-ico="pfeil"></span></a>
     <span class="logo-box"><img class="logo" id="logo" alt="START IT SMART" src="data:image/png;base64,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"></span>
   </header>
   <main id="inhalt"></main>
@@ -479,6 +508,7 @@ const ICON = {
   atom: '<circle cx="24" cy="24" r="4.5" fill="#d4463f"/><g fill="none" stroke="#4a5a80" stroke-width="2.5"><ellipse cx="24" cy="24" rx="18" ry="7"/><ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="18" ry="7" transform="rotate(120 24 24)"/></g>',
   blatt: '<path d="M10 38C10 18 22 8 40 8c0 18-10 30-30 30Z" fill="#7cd38f" stroke="#2f8a5a" stroke-width="3"/><path d="M10 38 30 18" stroke="#2f8a5a" stroke-width="3" stroke-linecap="round"/>',
   sanduhr: '<path d="M12 6h24M12 42h24M14 6c0 12 20 12 20 18S14 30 14 42M34 6c0 12-20 12-20 18s20 6 20 18" fill="none" stroke="#7a4f27" stroke-width="3" stroke-linecap="round"/><path d="M18 40c2-6 10-6 12 0Z" fill="#b07a45"/>',
+  rohstoff: '<path d="M4 41c3-12 9-19 16-21 3-6 10-8 15-4 6 4 9 13 9 25Z" fill="#b07a45" stroke="#7a4f27" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 36l4-5 5 3-2 5Z M24 27l5-4 5 4-3 5h-5Z M31 37l4-4 4 4-3 4Z" fill="#3b2a1a"/>',
   trafo: '<rect x="8" y="16" width="32" height="26" rx="3" fill="#8d9bb5"/><path d="M8 16 24 6l16 10" fill="#4a5a80"/><path d="M22 22l-4 8h4l-2 7 7-10h-4Z" fill="#ffc83d"/>',
   karte: '<rect x="8" y="6" width="32" height="36" rx="3" fill="#fff" stroke="#d4463f" stroke-width="3"/><path d="M24 12 32 26H16Z M24 18l10 16H14Z" fill="#2f8a5a"/><circle cx="24" cy="11" r="4" fill="#ffc83d"/>',
   anleitung: '<rect x="10" y="6" width="28" height="36" rx="3" fill="#fff" stroke="#4a5a80" stroke-width="3"/><path d="M16 16h16M16 23h16M16 30h10" stroke="#4a5a80" stroke-width="3" stroke-linecap="round"/>',
@@ -547,7 +577,7 @@ function sprich(text, knopf) {
   sprechenStoppen();
   if (warSelbst) return;                   // zweites Antippen beendet das Vorlesen
   try {
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(text.replace(/CO₂/g, 'CO2'));
     u.lang = 'de-DE'; u.rate = 0.92; u.pitch = 1.05;
     const st = deutscheStimme(); if (st) u.voice = st;
     if (knopf) { sprechKnopf = knopf; knopf.classList.add('spricht'); }
@@ -666,27 +696,56 @@ function seiteFuer(bild, el) {
   const r = el.getBoundingClientRect(), b = bild.getBoundingClientRect();
   return r.left + r.width / 2 < b.left + b.width / 2 ? 'rechts' : 'links';
 }
-function detailZeigen(bild, { titel, bildEl, chips, text: t, modell, warn, seite = 'rechts', beimSchliessen }) {
+/* schritte: mehrere Zustände im selben Fenster (z. B. Erklärung → Vorteil → Grenze), eine einzige Aktion „Weiter“ */
+function detailZeigen(bild, { titel, bildEl, chips, text: t, modell, info, warn, seite = 'rechts', beimSchliessen, breit, schritte }) {
   detailSchliessen(bild, false);
+  const liste = schritte || [{ chips, text: t, modell, info, warn }];
+  let nr = 0;
   const anhoeren = h('button', { class: 'knopf anhoeren', type: 'button' }, icoEl('lautsprecher'), h('span', {}, 'Anhören'));
-  const saetze = [].concat(t || []);
-  const d = h('div', { class: 'detail ' + seite, role: 'dialog', 'aria-label': titel },
+  const inhalt = h('div', { class: 'detail-inhalt', 'aria-live': 'polite' });
+  const mehrere = liste.length > 1;
+  const punkte = mehrere ? h('span', { class: 'schrittpunkte', 'aria-hidden': 'true' }, liste.map(() => h('i', {}))) : null;
+  const weiter = mehrere ? h('button', { class: 'knopf weiter', type: 'button' }, h('span', {}, 'Weiter'), icoEl('pfeil')) : null;
+  const d = h('div', { class: 'detail ' + seite + (breit ? ' breit' : ''), role: 'dialog', 'aria-label': titel },
     h('button', { class: 'zu', type: 'button', 'aria-label': 'Schließen', title: 'Schließen', onclick: () => detailSchliessen(bild) }, '×'),
     h('h2', {}, titel),
     bildEl ? h('div', { class: 'detail-bild' }, bildEl) : null,
-    chips && chips.length ? h('div', { class: 'chips' }, chips) : null,
-    saetze.map((x) => h('p', {}, x)),
-    modell ? h('p', { class: 'modellhinweis' }, h('b', {}, 'Modell: '), modell) : null,
-    warn ? h('p', { class: 'warnhinweis' }, warn) : null,
-    anhoeren);
+    inhalt,
+    h('div', { class: 'detail-fuss' }, anhoeren, punkte, weiter));
   d._zu = beimSchliessen;
-  const gesprochen = [titel + '.', ...saetze, modell ? 'Modell: ' + modell : '', warn || ''].filter(Boolean).join(' ');
-  anhoeren.addEventListener('click', () => sprich(gesprochen, anhoeren));
+  const gesprochen = () => {
+    const x = liste[nr];
+    if (x.sprechen) return x.sprechen;
+    return [nr === 0 ? titel + '.' : '', ...[].concat(x.text || []), x.modell ? 'Modell: ' + x.modell : '', x.info || '', x.warn || ''].filter(Boolean).join(' ');
+  };
+  function schrittZeigen() {
+    const x = liste[nr];
+    inhalt.replaceChildren(...[
+      x.chips && x.chips.length ? h('div', { class: 'chips' }, x.chips) : null,
+      [].concat(x.text || []).map((p) => h('p', {}, p)),
+      x.modell ? h('p', { class: 'modellhinweis' }, h('b', {}, 'Modell: '), x.modell) : null,
+      x.info ? h('p', { class: 'infohinweis' }, x.info) : null,
+      x.warn ? h('p', { class: 'warnhinweis' }, x.warn) : null].flat().filter(Boolean));
+    if (!mehrere) return;
+    [...punkte.children].forEach((p, i) => p.classList.toggle('an', i <= nr));
+    const letzter = nr === liste.length - 1;
+    weiter.firstChild.textContent = letzter ? 'Fertig' : 'Weiter';
+    weiter.lastChild.innerHTML = ico(letzter ? 'haken' : 'pfeil');
+  }
+  schrittZeigen();
+  anhoeren.addEventListener('click', () => sprich(gesprochen(), anhoeren));
+  if (weiter) weiter.addEventListener('click', () => {
+    if (nr === liste.length - 1) { detailSchliessen(bild); return; }
+    nr++;
+    schrittZeigen();
+    sprechenStoppen();
+    if (SPRACHE.an) sprich(gesprochen(), anhoeren);
+  });
   const vorher = document.activeElement;
   detailFokus = vorher && vorher.closest && vorher.closest('svg') && vorher.matches(':focus-visible') ? vorher : null;
   bild.append(d);
   if (detailFokus) d.querySelector('.zu').focus({ preventScroll: true });
-  if (SPRACHE.an) sprich(gesprochen, anhoeren);
+  if (SPRACHE.an) sprich(gesprochen(), anhoeren);
   return d;
 }
 function detailSchliessen(bild, fokusZurueck = true) {
@@ -1079,193 +1138,373 @@ function weltOhneStrom(main) {
 }
 
 
-/* ================================================================ Welt 2: Woher kommt der Strom? ================================================================ */
+/* ================================================================ Kapitel 2: Woher kommt der Strom? (Handbuch 2.0, S. 6–8) ================================================================
+   Bedienung nur im Bild: sieben Anlagen in der Landschaft antippen. Detail mit großer animierter Funktionskette,
+   kurzer Erklärung, Anhören, Schließen; Vorteil und Grenze im selben Fenster über „Weiter“.
+   Begriffe Turbine und Generator in der Kette antippbar, Energie am Weihnachtsmarkt. Aktion „Übersicht“: Blatt bzw. Rohstoff. */
+const LAMPE_AN = ['lampe', 'Lampe leuchtet', 'pulsiert'];
 const QUELLEN = {
-  sonne: { name: 'Solaranlage', kurz: 'Sonne', ico: 'solarzelle', erneuerbar: true,
-    kette: [['sonne', 'Sonnenlicht', 'pulsiert'], ['solarzelle', 'Solarzelle', ''], ['blitz', 'Strom', 'pulsiert']],
-    text: 'Sonnenlicht fällt auf die Solarzellen. Sie wandeln das Licht direkt in elektrische Energie um, ganz ohne Turbine und Generator.',
-    plus: ['Kein CO₂ beim Erzeugen', 'Die Sonne scheint jeden Tag wieder', 'Passt auf Dächer und Wände'],
-    minus: ['Nachts gibt es keinen Strom', 'Bei Wolken und im Winter weniger'] },
-  wind: { name: 'Windkraftanlage', kurz: 'Wind', ico: 'rotor', erneuerbar: true,
-    kette: [['wind', 'Wind', 'steigt'], ['rotor', 'Rotor dreht sich', 'dreht'], ['generator', 'Generator', 'dreht'], ['blitz', 'Strom', 'pulsiert']],
-    text: 'Der Wind dreht den Rotor. Die Drehung treibt einen Generator an. Der Generator wandelt die Bewegung in elektrische Energie um.',
-    plus: ['Kein CO₂ beim Erzeugen', 'Liefert auch im Winter und nachts, wenn Wind weht'],
-    minus: ['Bei Windstille steht das Windrad', 'Braucht Platz und ist weit zu sehen'] },
-  wasser: { name: 'Wasserkraftwerk', kurz: 'Wasser', ico: 'wasser', erneuerbar: true,
-    kette: [['wasser', 'Wasser fließt bergab', 'steigt'], ['turbine', 'Turbine dreht sich', 'dreht'], ['generator', 'Generator', 'dreht'], ['blitz', 'Strom', 'pulsiert']],
-    text: 'Wasser strömt aus dem Stausee nach unten und dreht eine Turbine. Die Turbine treibt einen Generator an.',
-    plus: ['Liefert Tag und Nacht', 'Kein CO₂ beim Erzeugen'],
-    minus: ['Braucht Flüsse oder Stauseen mit Gefälle', 'Staudämme verändern die Natur für Fische und andere Tiere'] },
-  biomasse: { name: 'Biogasanlage', kurz: 'Biomasse', ico: 'biogas', erneuerbar: true,
-    kette: [['pflanzen', 'Pflanzenreste und Gülle', ''], ['biogas', 'Biogas entsteht', 'steigt'], ['motor', 'Motor dreht sich', 'dreht'], ['generator', 'Generator', 'dreht'], ['blitz', 'Strom', 'pulsiert']],
-    text: 'Bakterien machen aus Pflanzenresten und Gülle Biogas. Das Gas verbrennt in einem Motor. Der Motor dreht einen Generator.',
-    plus: ['Liefert Strom, wenn man ihn braucht: Das Gas lässt sich aufheben', 'Nutzt Reste aus der Landwirtschaft'],
-    minus: ['Beim Verbrennen entsteht CO₂, so viel wie die Pflanzen vorher aufgenommen haben', 'Für Energiepflanzen braucht man viele Felder'] },
-  kohle: { name: 'Kohlekraftwerk', kurz: 'Kohle', ico: 'kohle', erneuerbar: false,
-    kette: [['kohle', 'Kohle verbrennt', 'flackert'], ['dampf', 'Wasser wird zu Dampf', 'steigt'], ['turbine', 'Dampf dreht die Turbine', 'dreht'], ['generator', 'Generator', 'dreht'], ['blitz', 'Strom', 'pulsiert']],
-    text: 'Kohle verbrennt und macht Wasser so heiß, dass es zu Dampf wird. Der Dampf dreht eine Turbine, die einen Generator antreibt.',
-    plus: ['Liefert zuverlässig Tag und Nacht'],
-    minus: ['Sehr viel CO₂: Das verstärkt den Klimawandel', 'Kohle wird aufgebraucht', 'Für den Abbau werden Landschaften abgebaggert'] },
-  gas: { name: 'Gaskraftwerk', kurz: 'Erdgas', ico: 'gasflamme', erneuerbar: false,
-    kette: [['gasflamme', 'Erdgas verbrennt', 'flackert'], ['turbine', 'Heiße Gase drehen die Turbine', 'dreht'], ['generator', 'Generator', 'dreht'], ['blitz', 'Strom', 'pulsiert']],
-    text: 'Erdgas verbrennt in einer Gasturbine. Die heißen Gase drehen die Turbine und damit den Generator.',
-    plus: ['Kann schnell an- und abgeschaltet werden', 'Weniger CO₂ als Kohle'],
-    minus: ['Es entsteht trotzdem CO₂', 'Erdgas wird aufgebraucht und kommt oft von weit her'] },
-  kern: { name: 'Kernkraftwerk', kurz: 'Kernenergie', ico: 'atom', erneuerbar: false,
-    kette: [['atom', 'Uran wird sehr heiß', 'pulsiert'], ['dampf', 'Wasser wird zu Dampf', 'steigt'], ['turbine', 'Dampf dreht die Turbine', 'dreht'], ['generator', 'Generator', 'dreht'], ['blitz', 'Strom', 'pulsiert']],
-    text: 'Im Reaktor werden Uran-Atome gespalten. Dabei wird es sehr heiß. Die Wärme macht Wasser zu Dampf, der Turbine und Generator antreibt.',
-    plus: ['Kaum CO₂ beim Erzeugen', 'Liefert Tag und Nacht'],
-    minus: ['Radioaktiver Abfall bleibt sehr lange gefährlich', 'Unfälle können schlimme Folgen haben', 'Uran wird aufgebraucht'],
-    extra: 'Deutschland betreibt seit April 2023 keine eigenen kommerziellen Kernkraftwerke zur Stromerzeugung mehr; andere Länder nutzen Kernenergie weiterhin.' },
+  wind: { kurz: 'Wind', name: 'Windkraftanlage', ico: 'wind', ern: 'erneuerbar', erneuerbar: true, schild: [215, 38],
+    kette: [['wind', 'Wind', 'steigt'], ['rotor', 'Flügel drehen sich', 'dreht'], ['generator', 'Generator', 'dreht'], LAMPE_AN],
+    text: 'Der Wind dreht die Flügel. Ein Generator macht aus der Bewegung elektrische Energie.',
+    vorteil: 'Ein Windrad braucht keinen Brennstoff.',
+    grenze: 'Bei Windstille gibt es keinen Strom. Bei sehr starkem Wind können Anlagen abschalten.' },
+  wasser: { kurz: 'Wasser', name: 'Wasserkraftwerk', ico: 'wasser', ern: 'erneuerbar', erneuerbar: true, schild: [475, 106],
+    kette: [['wasser', 'Fließendes Wasser', 'steigt'], ['turbine', 'Turbine', 'dreht'], ['generator', 'Generator', 'dreht'], LAMPE_AN],
+    text: 'Fließendes Wasser dreht ein Schaufelrad, die Turbine. Sie treibt einen Generator an.',
+    vorteil: 'Wasserkraft ist oft gut planbar.',
+    grenze: 'Die Anlagen verändern Flüsse und Lebensräume.' },
+  biomasse: { kurz: 'Biomasse', name: 'Biogasanlage', ico: 'blatt', ern: 'erneuerbar, wenn nachhaltig genutzt', erneuerbar: true, schild: [792, 104],
+    kette: [['pflanzen', 'Pflanzenreste', ''], ['biogas', 'Biogas', 'steigt'], ['motor', 'Motor', 'dreht'], ['generator', 'Generator', 'dreht'], LAMPE_AN],
+    text: 'Aus Pflanzenresten kann Biogas entstehen. Das Gas treibt einen Motor mit Generator an.',
+    vorteil: 'Biogas ist ein Brennstoff, den man speichern kann.',
+    grenze: 'Beim Verbrennen entstehen Abgase. Der Anbau von Pflanzen braucht Platz.' },
+  sonne: { kurz: 'Sonne', name: 'Solaranlage', ico: 'sonne', ern: 'erneuerbar', erneuerbar: true, schild: [212, 330],
+    kette: [['sonne', 'Sonnenlicht', 'pulsiert'], ['solarzelle', 'Solarzelle', ''], LAMPE_AN],
+    text: 'Sonnenlicht trifft auf Solarzellen. Sie machen daraus elektrische Energie.',
+    vorteil: 'Beim Betrieb braucht eine Solaranlage keinen Brennstoff.',
+    grenze: 'Nachts gibt es keinen Sonnenstrom.' },
+  kohle: { kurz: 'Kohle', name: 'Kohlekraftwerk', ico: 'kohle', ern: 'nicht erneuerbar', erneuerbar: false, schild: [655, 298],
+    kette: [['kohle', 'Kohle brennt', 'flackert'], ['dampf', 'Wasserdampf', 'steigt'], ['turbine', 'Turbine', 'dreht'], ['generator', 'Generator', 'dreht'], LAMPE_AN],
+    text: 'Kohle wird verbrannt. Die Wärme macht Wasserdampf, der eine Turbine und einen Generator antreibt.',
+    vorteil: 'Ein Kohlekraftwerk ist gut planbar.',
+    grenze: 'Es entstehen viel CO₂ und Luftschadstoffe.' },
+  kern: { kurz: 'Kernenergie', name: 'Kernkraftwerk', ico: 'atom', ern: 'nicht erneuerbar', erneuerbar: false, schild: [880, 298],
+    kette: [['atom', 'Atomkerne spalten', 'pulsiert'], ['dampf', 'Wasserdampf', 'steigt'], ['turbine', 'Turbine', 'dreht'], ['generator', 'Generator', 'dreht'], LAMPE_AN],
+    text: 'Beim Spalten von Atomkernen entsteht Wärme. Dampf treibt eine Turbine mit Generator an.',
+    vorteil: 'Im Betrieb entsteht wenig CO₂.',
+    grenze: 'Es entstehen radioaktive Abfälle. Die Anlagen brauchen besondere Sicherheit.',
+    info: 'Deutschland betreibt seit 2023 keine kommerziellen Kernkraftwerke mehr. Andere Länder nutzen sie.' },
+  gas: { kurz: 'Erdgas', name: 'Gaskraftwerk', ico: 'gasflamme', ern: 'nicht erneuerbar', erneuerbar: false, schild: [1098, 300],
+    kette: [['gasflamme', 'Erdgas brennt', 'flackert'], ['turbine', 'Turbine', 'dreht'], ['generator', 'Generator', 'dreht'], LAMPE_AN],
+    text: 'Erdgas wird verbrannt. Heiße Gase treiben eine Turbine mit Generator an.',
+    vorteil: 'Ein Gaskraftwerk ist flexibel einsetzbar.',
+    grenze: 'Es entsteht CO₂. Erdgas ist ein Rohstoff, der zu Ende gehen kann.' },
 };
-const SCHILD3 = { wind: [165, 108], sonne: [160, 452], wasser: [478, 360], biomasse: [378, 446], kohle: [655, 232], gas: [806, 474], kern: [930, 300] };
-const windrad = (x, y, hoehe, s = 1) => `<path d="M${x - 4 * s} ${y + hoehe} L${x - 2 * s} ${y} H${x + 2 * s} L${x + 4 * s} ${y + hoehe}Z" fill="#fff" stroke="#c9dcee"/>
-  <g class="rotor" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y} L${x + 3 * s} ${y - 46 * s} L${x - 3 * s} ${y - 46 * s}Z M${x} ${y} L${x + 41 * s} ${y + 21 * s} L${x + 38 * s} ${y + 26 * s}Z M${x} ${y} L${x - 38 * s} ${y + 26 * s} L${x - 41 * s} ${y + 21 * s}Z" fill="#fff" stroke="#9fb6cc" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${5 * s}" fill="#dfe6ef" stroke="#9fb6cc"/></g>`;
-const SZENE_QUELLEN = `
-<svg viewBox="0 0 1000 600" role="img" aria-label="Landschaft mit sieben Kraftwerken. Tippt ein Kraftwerk an.">
-<defs><linearGradient id="w3h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3f5"/><stop offset="1" stop-color="#eaf6ff"/></linearGradient></defs>
-<rect width="1000" height="600" fill="url(#w3h)"/>
-<circle cx="930" cy="74" r="38" fill="#ffc83d"/><circle cx="930" cy="74" r="54" fill="#ffc83d" opacity=".2"/>
-<path d="M300 300 L400 150 L462 222 L540 118 L662 300Z" fill="#9aa7c0"/>
-<path d="M400 150 L426 190 L408 184 L392 198 L378 184Z M540 118 L570 160 L550 154 L534 168 L520 152Z" fill="#fff"/>
-<path d="M0 330 Q120 226 300 300 T620 300 T1000 290 V600 H0Z" fill="#a9dbb0"/>
-<path d="M0 420 Q250 382 500 420 T1000 408 V600 H0Z" fill="#86c995"/>
-<g fill="#fff" opacity=".85"><ellipse cx="90" cy="586" rx="80" ry="14"/><ellipse cx="560" cy="590" rx="120" ry="12"/><ellipse cx="900" cy="584" rx="90" ry="14"/><ellipse cx="250" cy="300" rx="40" ry="8"/></g>
-<g class="ding quelle" data-q="wasser" tabindex="0" role="button" aria-label="Wasserkraftwerk">
-  <rect class="treffer" x="400" y="200" width="160" height="180" rx="14"/>
-  <path d="M420 232 Q470 210 532 228 L522 262 L428 262Z" fill="#5fb0e8"/>
-  <path d="M424 262 H528 L514 332 H438Z" fill="#d3d9e2" stroke="#8d9bb5" stroke-width="3"/>
-  <path d="M432 280 H520 M436 300 H517 M440 318 H515" stroke="#b5c0cf" stroke-width="2"/>
-  <rect x="448" y="320" width="56" height="26" rx="4" fill="#eef3f9" stroke="#8d9bb5" stroke-width="2"/>
-  <path d="M476 346 C470 390 540 400 520 450 S560 560 600 610" fill="none" stroke="#5fb0e8" stroke-width="16" stroke-linecap="round"/>
-  <path class="fliessen" d="M476 346 C470 390 540 400 520 450 S560 560 600 610" fill="none" stroke="#d6efff" stroke-width="5" stroke-linecap="round"/>
+/* Begriffe (S. 8) – in der Funktionskette antippbar */
+const BEGRIFFE = {
+  generator: { titel: 'Generator', frage: 'Was ist ein Generator?', text: 'Ein Generator ist eine Maschine, die Bewegung in elektrische Energie umwandelt.' },
+  turbine: { titel: 'Turbine', frage: 'Was ist eine Turbine?', text: 'Eine Turbine ist ein Rad mit Schaufeln. Wasser, Dampf oder Gas können es drehen.' },
+};
+const ENERGIE2 = { titel: 'Was ist Energie?', text: 'Mit Energie können wir Dinge bewegen, warm machen oder zum Leuchten bringen.',
+  info: 'Energie wird umgewandelt. Sie entsteht nicht aus dem Nichts.' };
+const ERNEUERBAR2 = 'Sonne, Wind und fließendes Wasser liefern uns immer wieder Energie. Kohle, Erdgas und Uran sind Vorräte, die irgendwann aufgebraucht sein können.';
+const START2 = { ico: 'hand', zeigen: 'Tippe auf ein Kraftwerk!',
+  sprechen: 'Mit Energie können wir Dinge bewegen, warm machen oder zum Leuchten bringen. Kraftwerke wandeln Energie in elektrische Energie um. Tippe auf ein Kraftwerk!' };
+const IMPULS2 = { ico: 'sprechen', zeigen: 'Welche Anlagen brauchen keinen Brennstoff? Was machen wir, wenn die Sonne nicht scheint und kein Wind weht?' };
+
+/* ---- Zeichnungen der Landschaft (viewBox 1200 × 600; Himmel und Schnee reichen über den Rand hinaus) */
+const zufall2 = (i) => { const x = Math.sin(i * 12.9898) * 43758.5453; return x - Math.floor(x); };
+const sterne2 = () => Array.from({ length: 70 }, (_, i) => `<circle cx="${(-500 + zufall2(i) * 2200).toFixed(0)}" cy="${(-260 + zufall2(i + 99) * 400).toFixed(0)}" r="${(1 + zufall2(i + 7) * 1.8).toFixed(1)}" fill="#fff" opacity="${(0.45 + zufall2(i + 3) * 0.5).toFixed(2)}"/>`).join('');
+function baum2(x, y, s = 1, lichter = false) {
+  let g = `<path d="M${x} ${y - 70 * s} L${x + 22 * s} ${y - 36 * s} H${x + 12 * s} L${x + 30 * s} ${y - 8 * s} H${x - 30 * s} L${x - 12 * s} ${y - 36 * s} H${x - 22 * s}Z" fill="#2b6b58"/>
+  <path d="M${x} ${y - 70 * s} L${x + 9 * s} ${y - 56 * s} L${x} ${y - 59 * s} L${x - 9 * s} ${y - 56 * s}Z M${x + 12 * s} ${y - 36 * s} L${x + 20 * s} ${y - 24 * s} L${x + 6 * s} ${y - 31 * s}Z M${x - 12 * s} ${y - 36 * s} L${x - 20 * s} ${y - 24 * s} L${x - 6 * s} ${y - 31 * s}Z" fill="#fff"/>
+  <rect x="${x - 4 * s}" y="${y - 9 * s}" width="${8 * s}" height="${10 * s}" fill="#7a4f27"/>`;
+  if (lichter) {
+    const farben = ['#ffc83d', '#ff5a4a', '#5aa9ff', '#ffe58a'];
+    [[-8, -50], [7, -44], [-14, -27], [12, -22], [0, -32], [-20, -14], [19, -12], [3, -16]].forEach(([dx, dy], i) => { g += `<circle cx="${x + dx * s}" cy="${y + dy * s}" r="${2.6 * s}" fill="${farben[i % 4]}"/>`; });
+    g += `<path d="M${x} ${y - 80 * s} l${3 * s} ${7 * s} ${7 * s} ${1 * s} -${5 * s} ${5 * s} ${1 * s} ${7 * s} -${6 * s} -${3 * s} -${6 * s} ${3 * s} ${1 * s} -${7 * s} -${5 * s} -${5 * s} ${7 * s} -${1 * s}Z" fill="#ffc83d"/>`;
+  }
+  return g;
+}
+function windrad2(x, y, hoehe, s = 1) {
+  const fluegel = `<path d="M${x} ${y} L${x + 5 * s} ${y - 10 * s} L${x + 3 * s} ${y - 58 * s} Q${x} ${y - 64 * s} ${x - 3 * s} ${y - 58 * s} L${x - 5 * s} ${y - 10 * s}Z" fill="#fff" stroke="#9fb6cc" stroke-width="1.5"/><path d="M${x + 3.6 * s} ${y - 44 * s} L${x + 3 * s} ${y - 58 * s} Q${x} ${y - 64 * s} ${x - 3 * s} ${y - 58 * s} L${x - 3.6 * s} ${y - 44 * s}Z" fill="#d4463f"/>`;
+  return `<path d="M${x - 6 * s} ${y + hoehe} L${x - 2.5 * s} ${y} H${x + 2.5 * s} L${x + 6 * s} ${y + hoehe}Z" fill="#fff" stroke="#c9dcee" stroke-width="1.5"/>
+  <rect x="${x - 7 * s}" y="${y - 5 * s}" width="${16 * s}" height="${10 * s}" rx="${4 * s}" fill="#eef3f9" stroke="#9fb6cc"/>
+  <g class="rotor" style="transform-origin:${x}px ${y}px">${fluegel}<g transform="rotate(120 ${x} ${y})">${fluegel}</g><g transform="rotate(240 ${x} ${y})">${fluegel}</g><circle cx="${x}" cy="${y}" r="${6 * s}" fill="#dfe6ef" stroke="#9fb6cc" stroke-width="1.5"/></g>`;
+}
+const kuehlturm2 = (cx, unten, breit, hoch) => `<path d="M${cx - breit / 2} ${unten} Q${cx - breit * 0.28} ${unten - hoch * 0.5} ${cx - breit * 0.34} ${unten - hoch} H${cx + breit * 0.34} Q${cx + breit * 0.28} ${unten - hoch * 0.5} ${cx + breit / 2} ${unten}Z" fill="#dfe5ee" stroke="#8d9bb5" stroke-width="2.5"/><path d="M${cx - breit * 0.34} ${unten - hoch + 3} H${cx + breit * 0.34}" stroke="#fff" stroke-width="5"/>`;
+const dampf2 = (x, y, s = 1, farbe = '#fff', spaet = false) => `<g class="rauch${spaet ? ' spaet' : ''}" fill="${farbe}"><circle cx="${x}" cy="${y}" r="${15 * s}"/><circle cx="${x + 16 * s}" cy="${y - 10 * s}" r="${18 * s}"/><circle cx="${x - 12 * s}" cy="${y - 14 * s}" r="${13 * s}"/></g>`;
+const tipphand2 = (x, y) => `<g class="tipphand" transform="translate(${x - 19} ${y - 19}) scale(.8)" style="color:#1b2745" pointer-events="none"><path d="M9 6 4 1M17 3l-1-6M25 7l4-5" stroke="#ffc83d" stroke-width="3.5" stroke-linecap="round"/>${ICON.hand}</g>`;
+function haus2(x, y, b, hoch, farbe = '#e9c9a3') {
+  const fenster = [];
+  for (let i = 0; i < Math.floor(b / 22); i++) fenster.push(`<rect x="${x + 7 + i * 22}" y="${y - hoch + 14}" width="11" height="12" rx="2" fill="#ffd66b"/>`);
+  return `<rect x="${x}" y="${y - hoch}" width="${b}" height="${hoch}" fill="${farbe}" stroke="#8a6a4a" stroke-width="1.5"/>${fenster.join('')}
+  <path d="M${x - 6} ${y - hoch + 2} L${x + b / 2} ${y - hoch - b * 0.38} L${x + b + 6} ${y - hoch + 2}Z" fill="#b5523b"/><path d="M${x - 8} ${y - hoch + 1} L${x + b / 2} ${y - hoch - b * 0.38 - 4} L${x + b + 8} ${y - hoch + 1} L${x + b} ${y - hoch - 4} L${x + b / 2} ${y - hoch - b * 0.38 + 4} L${x} ${y - hoch - 4}Z" fill="#fff"/>`;
+}
+const SZENE_QUELLEN = () => `
+<svg viewBox="0 0 1200 600" role="img" aria-label="Winterlandschaft mit sieben Kraftwerken. Tippe auf ein Kraftwerk.">
+<defs>
+  <linearGradient id="w3himmel" gradientUnits="userSpaceOnUse" x1="0" y1="-300" x2="0" y2="300"><stop offset="0" stop-color="#132056"/><stop offset=".6" stop-color="#2f56a0"/><stop offset="1" stop-color="#8db8e6"/></linearGradient>
+  <radialGradient id="w3glanz"><stop offset="0" stop-color="#ffe58a" stop-opacity=".85"/><stop offset="1" stop-color="#ffe58a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="-900" y="-500" width="3000" height="1600" fill="url(#w3himmel)"/>
+${sterne2()}
+<circle cx="985" cy="58" r="92" fill="url(#w3glanz)"/>
+<g stroke="#ffc83d" stroke-width="7" stroke-linecap="round">${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<path d="M${(985 + Math.cos(a) * 44).toFixed(1)} ${(58 + Math.sin(a) * 44).toFixed(1)} L${(985 + Math.cos(a) * 62).toFixed(1)} ${(58 + Math.sin(a) * 62).toFixed(1)}"/>`; }).join('')}</g>
+<circle cx="985" cy="58" r="34" fill="#ffd23d" stroke="#f5a623" stroke-width="3"/>
+<!-- Berge -->
+<path d="M740 240 L880 120 L960 190 L1060 110 L1500 260Z" fill="#7d93c2"/>
+<path d="M150 240 L330 70 L400 128 L470 48 L560 148 L640 92 L780 240Z" fill="#8ea3cc"/>
+<path d="M330 70 L364 104 L347 99 L334 112 L318 98 L298 102Z M470 48 L507 86 L489 80 L474 95 L458 82 L436 86Z M640 92 L672 122 L655 118 L642 130 L628 118 L610 121Z M1060 110 L1092 138 L1075 135 L1061 146 L1046 134 L1030 137Z" fill="#fff"/>
+<!-- Wald in der Ferne -->
+<g fill="#24505a">${Array.from({ length: 90 }, (_, i) => { const x = -400 + i * 24, hh = 26 + zufall2(i + 40) * 22, y = 236 + zufall2(i + 11) * 10; return `<path d="M${x} ${y} L${x + 10} ${y - hh} L${x + 20} ${y}Z"/>`; }).join('')}</g>
+<!-- Schneehügel -->
+<path d="M-900 262 Q100 214 420 254 T1000 236 T2100 250 V1100 H-900Z" fill="#dde9f7"/>
+<path d="M840 222 Q1000 168 2100 190 V320 H840Z" fill="#dde9f7"/>
+<!-- Dorf -->
+<g>${baum2(905, 218, .7)}${haus2(925, 214, 52, 34)}${haus2(990, 206, 60, 40, '#f1d7b0')}${haus2(1062, 214, 50, 32)}
+  <rect x="1124" y="132" width="26" height="80" fill="#efe3cf" stroke="#8a6a4a" stroke-width="1.5"/><path d="M1118 134 L1137 96 L1156 134Z" fill="#5d6886"/><rect x="1132" y="150" width="10" height="16" rx="4" fill="#ffd66b"/>
+  <path d="M1137 70 l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z" fill="#ffc83d"/>${haus2(1158, 214, 56, 36, '#f1d7b0')}${baum2(1225, 222, .8)}</g>
+<path d="M-900 330 Q140 282 430 318 T1000 300 T2100 318 V1100 H-900Z" fill="#e9f1fb"/>
+<!-- Fluss vom Staudamm bis nach vorn -->
+<path d="M476 266 C480 318 424 344 434 396 C444 446 506 470 522 522 C536 566 600 600 650 680" fill="none" stroke="#fff" stroke-width="70" stroke-linecap="round"/>
+<path d="M476 266 C480 318 424 344 434 396 C444 446 506 470 522 522 C536 566 600 600 650 680" fill="none" stroke="#5fb0e8" stroke-width="44" stroke-linecap="round"/>
+<path class="fliessen" d="M476 266 C480 318 424 344 434 396 C444 446 506 470 522 522 C536 566 600 600 650 680" fill="none" stroke="#e6f5ff" stroke-width="4" stroke-linecap="round"/>
+<path class="fliessen" d="M466 280 C468 322 436 346 446 394 C456 438 512 466 532 516" fill="none" stroke="#bfe3fa" stroke-width="3" stroke-linecap="round"/>
+<path d="M-900 470 Q160 440 400 470 Q520 486 560 560 L700 640 L2100 640 V1100 H-900Z" fill="#f5f9ff"/>
+<path d="M600 520 Q900 480 1300 498 L2100 500 V1100 H560Z" fill="#f5f9ff"/>
+<!-- Bäume -->
+${baum2(28, 318, 1.25, true)}${baum2(380, 298, .9)}${baum2(612, 252, .8)}${baum2(605, 268, .6)}${baum2(1185, 268, .9)}${baum2(1180, 560, 1.35, true)}${baum2(430, 560, .8)}${baum2(980, 520, .7)}${baum2(760, 596, .95)}${baum2(800, 580, .7)}${baum2(1070, 590, .85)}${baum2(900, 566, .6)}
+
+<!-- ===== Anlagen ===== -->
+<g class="ding quelle" data-q="wind" tabindex="0" role="button" aria-label="Wind: Windkraftanlage">
+  <rect class="treffer" x="36" y="12" width="320" height="300" rx="18"/>
+  <g class="anlage">
+    <path d="M40 140 q30 -18 60 0 M46 158 q24 -14 48 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <path d="M318 170 q24 -14 48 0 M326 188 q18 -10 36 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    ${windrad2(105, 128, 176, 1)}${windrad2(198, 150, 152, .9)}${windrad2(288, 162, 140, .82)}
+  </g>
+  ${tipphand2(330, 282)}
 </g>
-<g class="ding quelle" data-q="wind" tabindex="0" role="button" aria-label="Windkraftanlage">
-  <rect class="treffer" x="30" y="120" width="270" height="210" rx="14"/>
-  ${windrad(80, 196, 112)}${windrad(165, 166, 120)}${windrad(250, 200, 104)}
+<g class="ding quelle" data-q="wasser" tabindex="0" role="button" aria-label="Wasser: Wasserkraftwerk">
+  <rect class="treffer" x="350" y="82" width="250" height="208" rx="18"/>
+  <g class="anlage">
+    <path d="M384 152 Q476 132 568 152Z" fill="#5fa9e0"/>
+    <path d="M362 162 L404 148 L420 272 L356 272Z M546 148 L590 162 L596 272 L530 272Z" fill="#9aa6b8" stroke="#7a879c" stroke-width="2"/>
+    <path d="M360 166 L404 152 L408 164 L362 176Z M548 152 L588 166 L588 176 L546 164Z" fill="#fff"/>
+    <rect x="402" y="150" width="148" height="24" rx="4" fill="#c9d3e0" stroke="#8d9bb5" stroke-width="2"/>
+    <rect x="398" y="144" width="156" height="10" rx="5" fill="#fff"/>
+    <rect x="410" y="174" width="132" height="90" fill="#4fa3e3"/>
+    <path d="M454 174 V264 M498 174 V264" stroke="#c9d3e0" stroke-width="6"/>
+    <path class="fliessen" d="M422 176 V262 M440 176 V262 M466 176 V262 M484 176 V262 M510 176 V262 M528 176 V262" stroke="#dff3ff" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#fff"><ellipse cx="430" cy="268" rx="26" ry="9"/><ellipse cx="476" cy="272" rx="30" ry="10"/><ellipse cx="522" cy="268" rx="26" ry="9"/></g>
+  </g>
+  ${tipphand2(566, 250)}
 </g>
-<g class="ding quelle" data-q="sonne" tabindex="0" role="button" aria-label="Solaranlage">
-  <rect class="treffer" x="24" y="464" width="276" height="120" rx="14"/>
-  ${[0, 1].map((r) => [0, 1, 2, 3].map((c) => `<path d="M${46 + c * 62 + r * 10} ${478 + r * 52} h54 l-10 36 h-54Z" fill="#1f3f7a" stroke="#7fc8f8" stroke-width="2"/><path d="M${64 + c * 62 + r * 10} ${478 + r * 52} l-10 36 M${82 + c * 62 + r * 10} ${478 + r * 52} l-10 36 M${41 + c * 62 + r * 10} ${496 + r * 52} h54" stroke="#7fc8f8" stroke-width="1.2"/>`).join('')).join('')}
+<g class="ding quelle" data-q="biomasse" tabindex="0" role="button" aria-label="Biomasse: Biogasanlage">
+  <rect class="treffer" x="628" y="82" width="250" height="186" rx="18"/>
+  <g class="anlage">
+    ${dampf2(700, 120, .8, '#f4f7fb')}${dampf2(712, 112, .7, '#f4f7fb', true)}
+    <rect x="692" y="132" width="14" height="56" fill="#8a5a3a"/><rect x="689" y="128" width="20" height="8" rx="2" fill="#6b4329"/>
+    <path d="M800 252 V226 A36 36 0 0 1 872 226 V252Z" fill="#3fa06a" stroke="#2f8a5a" stroke-width="2.5"/>
+    <path d="M806 214 A36 36 0 0 1 866 214 Q836 204 806 214Z" fill="#fff"/>
+    <rect x="676" y="184" width="118" height="68" fill="#f1dcae" stroke="#a98a5a" stroke-width="2"/>
+    <path d="M668 188 L735 160 L802 188Z" fill="#3fa06a" stroke="#2f8a5a" stroke-width="2"/>
+    <path d="M664 190 L735 156 L806 190 L798 192 L735 164 L672 192Z" fill="#fff"/>
+    <circle cx="735" cy="218" r="20" fill="#2f8a5a"/><g transform="translate(721 204) scale(.58)"><path d="M10 38C10 18 22 8 40 8c0 18-10 30-30 30Z" fill="#fff"/><path d="M10 38 30 18" stroke="#2f8a5a" stroke-width="3.5" stroke-linecap="round"/></g>
+    <rect x="768" y="200" width="18" height="16" rx="2" fill="#ffd66b"/>
+    <g stroke="#7a4f27" stroke-width="2">${[[648, 246], [668, 246], [688, 246], [658, 229], [678, 229], [668, 212]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#d39a5c"/><circle cx="${x}" cy="${y}" r="4.5" fill="none"/>`).join('')}</g>
+  </g>
+  ${tipphand2(850, 246)}
 </g>
-<g class="ding quelle" data-q="biomasse" tabindex="0" role="button" aria-label="Biogasanlage">
-  <rect class="treffer" x="306" y="458" width="150" height="120" rx="14"/>
-  <path d="M316 548 a34 34 0 0 1 68 0Z" fill="#2f8a5a"/><path d="M386 548 a28 28 0 0 1 56 0Z" fill="#3fa06a"/>
-  <rect x="316" y="546" width="128" height="10" fill="#8d9bb5"/>
-  <path d="M320 572 h120" stroke="#e8c26a" stroke-width="7" stroke-dasharray="6 5"/>
-  <circle cx="352" cy="500" r="8" fill="#5aa0ff" class="rauch"/>
+<g class="ding quelle" data-q="sonne" tabindex="0" role="button" aria-label="Sonne: Solaranlage">
+  <rect class="treffer" x="44" y="304" width="350" height="162" rx="18"/>
+  <g class="anlage">
+    ${[0, 1, 2].map((i) => { const x = 62 + i * 104; return `<path d="M${x + 20} 422 V452 M${x + 92} 422 V452" stroke="#5d6886" stroke-width="5" stroke-linecap="round"/>
+    <path d="M${x + 18} 360 H${x + 114} L${x + 100} 424 H${x}Z" fill="#1f3f7a" stroke="#c9dcee" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M${x + 50} 360 L${x + 34} 424 M${x + 82} 360 L${x + 67} 424 M${x + 9} 392 H${x + 107}" stroke="#7fc8f8" stroke-width="1.6"/>
+    <path d="M${x + 26} 366 L${x + 46} 366 L${x + 34} 384Z" fill="#fff" opacity=".45"/>`; }).join('')}
+    <path d="M184 368 l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z M290 380 l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4Z" fill="#fff3c4"/>
+  </g>
+  ${tipphand2(372, 440)}
 </g>
-<g class="ding quelle" data-q="kohle" tabindex="0" role="button" aria-label="Kohlekraftwerk">
-  <rect class="treffer" x="590" y="246" width="164" height="210" rx="14"/>
-  <g class="rauch" fill="#7f8796" opacity=".8"><circle cx="704" cy="246" r="14"/><circle cx="716" cy="230" r="12"/></g>
-  <path d="M612 440 Q624 384 606 330 H678 Q662 384 674 440Z" fill="#d3d9e2" stroke="#8d9bb5" stroke-width="2"/>
-  <g class="rauch" fill="#fff"><circle cx="630" cy="318" r="16"/><circle cx="652" cy="306" r="18"/></g>
-  <rect x="698" y="262" width="16" height="178" fill="#b5523b"/><path d="M698 280h16M698 300h16" stroke="#fff" stroke-width="5"/>
-  <rect x="684" y="392" width="62" height="48" fill="#8d9bb5"/>
-  <path d="M594 450 Q626 418 660 450Z" fill="#2a2f3f"/>
+<g class="ding quelle" data-q="kohle" tabindex="0" role="button" aria-label="Kohle: Kohlekraftwerk">
+  <rect class="treffer" x="538" y="276" width="244" height="188" rx="18"/>
+  <g class="anlage">
+    ${dampf2(572, 290, .8, '#aab2c0')}${dampf2(680, 330, 1)}${dampf2(745, 352, .8, '#fff', true)}
+    <rect x="561" y="300" width="22" height="126" fill="#fff" stroke="#8d9bb5" stroke-width="1.5"/>
+    <path d="M561 300 h22 v16 h-22Z M561 334 h22 v16 h-22Z M561 368 h22 v16 h-22Z" fill="#d4463f"/>
+    ${kuehlturm2(680, 456, 84, 112)}${kuehlturm2(744, 456, 62, 90)}
+    <rect x="548" y="404" width="110" height="52" fill="#d8c8ae" stroke="#9a8466" stroke-width="2"/>
+    <path d="M542 406 L603 384 L664 406Z" fill="#8d9bb5"/><path d="M540 406 L603 381 L666 406 L658 407 L603 388 L548 407Z" fill="#fff"/>
+    <path d="M570 456 V432 A33 22 0 0 1 636 432 V456Z" fill="#3a3f4f"/>
+    <path d="M578 456 Q590 432 604 440 Q616 430 628 456Z" fill="#1d2130"/><circle cx="596" cy="444" r="4" fill="#4a5060"/><circle cx="612" cy="446" r="3.5" fill="#4a5060"/>
+  </g>
+  ${tipphand2(770, 440)}
 </g>
-<g class="ding quelle" data-q="gas" tabindex="0" role="button" aria-label="Gaskraftwerk">
-  <rect class="treffer" x="758" y="310" width="96" height="140" rx="14"/>
-  <circle cx="790" cy="370" r="24" fill="#fff" stroke="#8d9bb5" stroke-width="3"/><path d="M790 394v14" stroke="#8d9bb5" stroke-width="5"/>
-  <rect x="770" y="392" width="76" height="52" fill="#e3eef8" stroke="#8d9bb5" stroke-width="2"/>
-  <rect x="824" y="330" width="12" height="62" fill="#8d9bb5"/>
-  <g class="rauch" fill="#c9cfd9"><circle cx="830" cy="320" r="9"/></g>
-  <path d="M800 412c5 6 5 10 0 13-5-3-5-7 0-13Z" fill="#5aa0ff"/>
+<g class="ding quelle" data-q="kern" tabindex="0" role="button" aria-label="Kernenergie: Kernkraftwerk">
+  <rect class="treffer" x="790" y="276" width="188" height="190" rx="18"/>
+  <g class="anlage">
+    ${dampf2(868, 318, 1.25)}${dampf2(888, 306, 1, '#fff', true)}
+    ${kuehlturm2(872, 462, 136, 140)}
+    <rect x="822" y="446" width="100" height="12" fill="#5d6886"/><path d="M828 452 h88" stroke="#dfe5ee" stroke-width="5" stroke-dasharray="8 6"/>
+    <g fill="none" stroke="#3d6fb6" stroke-width="3.5"><ellipse cx="872" cy="394" rx="27" ry="10"/><ellipse cx="872" cy="394" rx="27" ry="10" transform="rotate(60 872 394)"/><ellipse cx="872" cy="394" rx="27" ry="10" transform="rotate(-60 872 394)"/></g>
+    <circle cx="872" cy="394" r="6" fill="#d4463f"/>
+  </g>
+  ${tipphand2(958, 444)}
 </g>
-<g class="ding quelle" data-q="kern" tabindex="0" role="button" aria-label="Kernkraftwerk">
-  <rect class="treffer" x="866" y="316" width="130" height="140" rx="14"/>
-  <path d="M940 440 Q950 392 936 350 H986 Q974 392 984 440Z" fill="#d3d9e2" stroke="#8d9bb5" stroke-width="2"/>
-  <g class="rauch" fill="#fff"><circle cx="952" cy="338" r="16"/><circle cx="972" cy="326" r="18"/></g>
-  <path d="M876 444 V398 A36 36 0 0 1 948 398 V444Z" fill="#eef3f9" stroke="#8d9bb5" stroke-width="3"/>
-  <path d="M870 446 H996" stroke="#8d9bb5" stroke-width="3" stroke-dasharray="3 5"/>
+<g class="ding quelle" data-q="gas" tabindex="0" role="button" aria-label="Erdgas: Gaskraftwerk">
+  <rect class="treffer" x="984" y="278" width="208" height="188" rx="18"/>
+  <g class="anlage">
+    ${dampf2(1012, 312, .6, '#c9cfd9')}
+    <rect x="1004" y="318" width="16" height="84" fill="#8d9bb5" stroke="#6f7d98" stroke-width="1.5"/>
+    <rect x="1060" y="352" width="72" height="104" fill="#aab6c8" stroke="#6f7d98" stroke-width="2"/>
+    <rect x="996" y="396" width="96" height="60" fill="#c7cfdb" stroke="#6f7d98" stroke-width="2"/>
+    <rect x="1056" y="346" width="80" height="9" rx="4" fill="#fff"/><rect x="992" y="390" width="104" height="9" rx="4" fill="#fff"/>
+    <rect x="1010" y="412" width="22" height="14" rx="2" fill="#ffd66b"/><rect x="1010" y="432" width="22" height="14" rx="2" fill="#ffd66b"/>
+    <rect x="1080" y="372" width="34" height="12" rx="2" fill="#ffd66b"/>
+    <path d="M1132 404 H1162 V456" fill="none" stroke="#f0b429" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="1062" cy="428" r="17" fill="#1b2745"/>
+    <path class="flamme" d="M1062 440 c-9 0-12-8-7-15 2 4 4 4 5 1-1-6 2-10 6-13 0 6 6 8 6 16 0 7-4 11-10 11Z" fill="#5aa0ff"/>
+  </g>
+  ${tipphand2(1170, 446)}
+</g>
+
+<!-- Vorne: Weihnachtsmarkt (Energie), Laterne, Schneemann -->
+<g class="klick" id="w3markt" tabindex="0" role="button" aria-label="Weihnachtsmarkt: Was ist Energie?">
+  <rect class="treffer" x="-6" y="452" width="160" height="150" rx="16"/>
+  <rect x="4" y="512" width="130" height="90" fill="#b5523b"/>
+  <rect x="16" y="524" width="106" height="44" fill="#ffe6a8"/>
+  <path d="M-6 512 L14 470 H126 L146 512Z" fill="#d4463f"/>
+  <path d="M30 470 L24 512 M58 470 V512 M86 470 V512 M112 470 L118 512" stroke="#fff" stroke-width="9"/>
+  <path d="M-8 506 Q70 520 148 506 L150 516 Q70 530 -10 516Z" fill="#fff"/>
+  <path d="M10 528 Q70 546 130 528" fill="none" stroke="#3a3f4f" stroke-width="1.5"/>
+  ${[18, 40, 62, 84, 106, 124].map((x, i) => `<circle cx="${x}" cy="${532 + Math.sin(i) * 3}" r="4" fill="${['#ffc83d', '#ff5a4a', '#5aa9ff'][i % 3]}"/>`).join('')}
+  <rect x="26" y="548" width="20" height="18" fill="#d4463f"/><path d="M36 548 V566 M26 556 H46" stroke="#ffc83d" stroke-width="3"/>
+  <rect x="56" y="552" width="18" height="14" fill="#2f8a5a"/><path d="M65 552 V566" stroke="#ffc83d" stroke-width="3"/>
+  <rect x="4" y="566" width="130" height="10" fill="#8a4a33"/>
+  <path d="M70 446 l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2Z" fill="#ffc83d" stroke="#f5a623" stroke-width="2"/>
+  <g transform="translate(116 452) scale(.75)">${ICON.info}</g>
+</g>
+<g>
+  <path d="M176 600 V520" stroke="#3a3f4f" stroke-width="5"/>
+  <circle cx="176" cy="530" r="30" fill="#ffd66b" opacity=".25"/>
+  <path d="M164 516 H188 L192 546 H160Z" fill="#ffe58a" stroke="#3a3f4f" stroke-width="3"/><path d="M160 516 L176 502 L192 516Z" fill="#3a3f4f"/>
+</g>
+<g>
+  <circle cx="272" cy="568" r="34" fill="#fff" stroke="#c9dcee" stroke-width="2"/>
+  <circle cx="272" cy="516" r="24" fill="#fff" stroke="#c9dcee" stroke-width="2"/>
+  <path d="M250 500 h44 l-6-22 h-32Z" fill="#d4463f"/><circle cx="272" cy="474" r="6" fill="#fff"/>
+  <circle cx="264" cy="512" r="3" fill="#1b2745"/><circle cx="280" cy="512" r="3" fill="#1b2745"/>
+  <path d="M272 518 l16 4-16 3Z" fill="#f08a24"/>
+  <path d="M252 536 q20 10 40 0 l2 9 q-22 10-44 0Z" fill="#d4463f"/><path d="M282 540 v20 h9 v-18" fill="#d4463f"/>
+  <path d="M240 552 l-24-16 M304 552 l24-18" stroke="#7a4f27" stroke-width="4" stroke-linecap="round"/>
 </g>
 <g id="w3schilder"></g>
 </svg>`;
+
+/* Animierte Funktionskette; Turbine und Generator als Begriffe antippbar */
 function zeilen(t, max) {
   const out = [];
   for (const w of t.split(' ')) { if (out.length && (out[out.length - 1] + ' ' + w).length <= max) out[out.length - 1] += ' ' + w; else out.push(w); }
   return out;
 }
-/* Animierte Umwandlungskette: Woher kommt die Energie, wie wird sie umgewandelt? */
-function umwandlungSvg(q) {
-  const n = q.kette.length, w = 1000 / n, y = 62;
+function umwandlungSvg(kette, { pfeile = true, titel = 'So entsteht elektrische Energie' } = {}) {
+  const n = kette.length, breite = pfeile ? 1000 : n * 240, w = breite / n, y = 74;
   let out = '';
-  q.kette.forEach(([i, label, anim], k) => {
+  kette.forEach(([i, label, anim], k) => {
     const x = w * (k + 0.5);
-    if (k) {
-      const x0 = w * (k - 0.5) + 54, x1 = x - 60;
-      out += `<path d="M${x0} ${y} H${x1}" stroke="#e3eef8" stroke-width="9" stroke-linecap="round"/><path class="verbinder" d="M${x0} ${y} H${x1}" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/><path d="M${x1 - 6} ${y - 13} l14 13 -14 13" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (k && pfeile) {
+      const x0 = w * (k - 0.5) + 68, x1 = x - 74;
+      out += `<path d="M${x0} ${y} H${x1}" stroke="#e3eef8" stroke-width="10" stroke-linecap="round"/><path class="verbinder" d="M${x0} ${y} H${x1}" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/><path d="M${x1 - 7} ${y - 14} l15 14 -15 14" fill="none" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
     }
-    out += `<circle class="hof" cx="${x}" cy="${y}" r="57" fill="#fff3c4" stroke="#ffc83d" stroke-width="5" style="--i:${k};--n:${n}"/><circle cx="${x}" cy="${y}" r="46" fill="#e3eef8"/>`;
-    out += `<g transform="translate(${x - 34} ${y - 34}) scale(1.42)"><g class="${anim}"><rect width="48" height="48" fill="none"/>${ICON[i]}</g></g>`;
-    zeilen(label, 15).forEach((z, j) => { out += `<text x="${x}" y="${142 + j * 21}" text-anchor="middle" font-size="18" font-weight="800" fill="#1b2745">${z}</text>`; });
+    const b = BEGRIFFE[i];
+    const kreis = `<circle class="hof" cx="${x}" cy="${y}" r="66" fill="#fff3c4" style="--i:${k}"/><circle class="ring" cx="${x}" cy="${y}" r="57" fill="#e3eef8" stroke="#ffc83d" stroke-width="5"/>
+      <g transform="translate(${x - 37} ${y - 37}) scale(1.54)"><g class="${anim}"><rect width="48" height="48" fill="none"/>${ICON[i]}</g></g>`;
+    out += b ? `<g class="begriff" data-begriff="${i}" tabindex="0" role="button" aria-label="${b.frage}">${kreis}<circle cx="${x + 46}" cy="${y - 46}" r="17" fill="#3d6fb6" stroke="#fff" stroke-width="3"/><text x="${x + 46}" y="${y - 38}" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">?</text></g>` : kreis;
+    zeilen(label, 12).forEach((z, j) => { out += `<text x="${x}" y="${172 + j * 28}" text-anchor="middle" font-size="26" font-weight="800" fill="#1b2745">${z}</text>`; });
   });
-  return `<svg class="umwandlung" viewBox="0 0 1000 172" role="img" aria-label="So entsteht Strom: ${q.kette.map((k) => k[1]).join(', dann ')}">${out}</svg>`;
+  return `<svg class="umwandlung" viewBox="0 -4 ${breite} 236" role="img" aria-label="${titel}: ${kette.map((k) => k[1]).join(', dann ')}">${out}</svg>`;
 }
-const neuW3 = () => ({ wahl: null });
+/* Detailbild: Kette plus aufklappbare Begriffserklärung */
+function ketteMitBegriffen(kette, opts) {
+  const box = h('div', { class: 'ketten-bild', html: umwandlungSvg(kette, opts) });
+  let offen = null;
+  for (const g of box.querySelectorAll('.begriff')) {
+    tippbar(g, (e) => {
+      e.stopPropagation();
+      const id = g.dataset.begriff, b = BEGRIFFE[id];
+      const alt = box.querySelector('.begriff-box');
+      if (alt) alt.remove();
+      for (const x of box.querySelectorAll('.begriff')) x.classList.remove('offen');
+      if (offen === id) { offen = null; return; }
+      offen = id;
+      g.classList.add('offen');
+      const satz = b.text;
+      box.append(h('div', { class: 'begriff-box' }, icoEl(id), h('p', {}, h('b', {}, b.titel + ': '), satz), vorleseKnopf(satz)));
+      if (SPRACHE.an) sprich(satz);
+    });
+  }
+  return box;
+}
+
+const neuW3 = () => ({ uebersicht: false, besucht: [] });
 let W3 = neuW3();
 function weltQuellen(main) {
   const st = W3;
-  const { buehne, svg, status, steuer, links, rechts, welt } = geruest(main, { cls: 'w3', svg: SZENE_QUELLEN, ar: 1000 / 600 });
-  welt.style.setProperty('--rand', '400px');
+  const { kap, bild, svg, pille, aktionen } = kapitelGeruest(main, { cls: 'w3', svg: SZENE_QUELLEN() });
+  /* Schilder mit Symbol (Breite nach dem gemessenen Text) */
   for (const [id, q] of Object.entries(QUELLEN)) {
-    const [x, y] = SCHILD3[id], t = q.name, b = t.length * 10 + 26;
-    $('#w3schilder', svg).append(s('g', { 'pointer-events': 'none' },
-      s('rect', { x: x - b / 2, y: y - 19, width: b, height: 30, rx: 15, fill: '#fff', opacity: 0.93 }),
-      s('text', { x, y: y + 2, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: '#1b2745' }, t)));
+    const [x, y] = q.schild;
+    const g = s('g', { class: 'schild' });
+    const grund = s('rect', { class: 'schild-grund ' + (q.erneuerbar ? 'gruen' : 'braun'), y: y - 22, height: 44, rx: 22, fill: '#fff', stroke: '#c9dcee', 'stroke-width': 2 });
+    const t = s('text', { y: y + 8, 'font-size': 23, 'font-weight': 800, fill: '#1b2745' }, q.kurz);
+    const symbol = s('g'); symbol.innerHTML = ICON[q.ico];
+    const ueb = s('g', { class: 'ueb' }, s('circle', { r: 21, fill: q.erneuerbar ? '#def2e6' : '#f3e6d6', stroke: q.erneuerbar ? '#2f8a5a' : '#9a6a3a', 'stroke-width': 3 }), (() => { const x = s('g', { transform: 'translate(-15 -15) scale(.62)' }); x.innerHTML = ICON[q.erneuerbar ? 'blatt' : 'rohstoff']; return x; })());
+    g.append(grund, symbol, t, ueb);
+    $(`.quelle[data-q="${id}"]`, svg).append(g);
+    const tb = t.getBBox().width || q.kurz.length * 13, b = tb + 66, links = x - b / 2;
+    grund.setAttribute('x', links); grund.setAttribute('width', b);
+    symbol.setAttribute('transform', `translate(${links + 8} ${y - 17}) scale(.71)`);
+    t.setAttribute('x', links + 48);
+    ueb.setAttribute('transform', `translate(${links + b - 4} ${y - 24})`);
   }
-  const badge = (q) => h('span', { class: 'badge ' + (q.erneuerbar ? 'gruen' : 'braun') }, icoEl(q.erneuerbar ? 'blatt' : 'sanduhr'), q.erneuerbar ? 'erneuerbar' : 'nicht erneuerbar');
-  function waehle(id) { st.wahl = id; alles(); }
-  function statusZeichnen() {
-    const q = st.wahl && QUELLEN[st.wahl];
-    if (!q) { statusSetzen(status, { ico: 'hand', titel: 'Woher kommt unser Strom?', text: 'Tippt ein Kraftwerk in der Landschaft an oder wählt rechts eine Energiequelle. Dann seht ihr, woher die Energie kommt und wie daraus Strom wird.' }); return; }
-    statusSetzen(status, { ico: q.ico, titel: q.name, badge: badge(q), mehr: [h('div', { html: umwandlungSvg(q) }), text(q.text)] });
+  /* Hinweis unten */
+  function lage() {
+    if (st.uebersicht) return { ico: 'blatt', zeigen: ERNEUERBAR2 };
+    if (st.besucht.length >= 4) return IMPULS2;
+    return START2;
   }
-  function untenZeichnen() {
-    const q = st.wahl && QUELLEN[st.wahl];
-    const erklaerung = mehr('Was heißt erneuerbar?',
-      'Erneuerbar heißt: Die Energiequelle geht nicht zu Ende. Die Sonne scheint jeden Tag, der Wind weht immer wieder, Wasser fließt im Kreislauf und Pflanzen wachsen nach.',
-      'Nicht erneuerbar heißt: Kohle, Erdgas und Uran liegen in der Erde. Sie sind vor sehr langer Zeit entstanden. Was wir davon verbrauchen, ist weg.');
-    const generator = mehr('Was macht ein Generator?',
-      'In einem Generator drehen sich Magnete an Drahtspulen vorbei. Dabei entsteht elektrischer Strom, ähnlich wie beim Fahrraddynamo.',
-      'Wind, Wasser, Dampf oder ein Motor drehen den Generator. Nur die Solarzelle macht Strom ganz ohne Drehung: Sie wandelt Licht direkt um.');
-    const wetter = mehr('Wetter, Biomasse und Rohstoffe',
-      'Sonne und Wind hängen vom Wetter und von der Tageszeit ab. Darum braucht man Speicher, Stromnetze und verschiedene Energiequellen zusammen.',
-      'Biomasse ist nur dann nachhaltig, wenn nicht mehr genutzt wird als nachwächst und dafür keine Wälder oder Wiesen verloren gehen. Am besten sind Reste wie Gülle, Grünschnitt und Pflanzenabfälle.',
-      'Kohle, Erdgas und Uran sind begrenzt. Was einmal verbraucht ist, kommt nicht wieder.');
-    links.replaceChildren();
-    if (q) {
-      const karte = h('section', { class: 'karte' }, h('h3', {}, icoEl(q.ico), 'Vorteile und Nachteile: ', q.kurz),
-        h('div', { class: 'zwei' },
-          h('div', { class: 'plusminus plus' }, h('b', {}, icoEl('ja'), 'Vorteile'), h('ul', { class: 'liste' }, q.plus.map((x) => h('li', {}, x)))),
-          h('div', { class: 'plusminus minus' }, h('b', {}, icoEl('nein'), 'Nachteile'), h('ul', { class: 'liste' }, q.minus.map((x) => h('li', {}, x))))),
-        h('div', { class: 'reihe' }, vorleseKnopf(() => `Vorteile: ${q.plus.join('. ')}. Nachteile: ${q.minus.join('. ')}.`), h('span', { class: 'klein' }, 'Vorteile und Nachteile vorlesen')));
-      if (q.extra) karte.append(h('p', { class: 'hinweis gelb' }, q.extra));
-      links.append(karte);
-    } else {
-      const reihe = (gruen) => h('div', { class: 'plusminus ' + (gruen ? 'plus' : 'minus'), style: gruen ? '' : 'background:#f3e6d6' },
-        h('b', {}, icoEl(gruen ? 'blatt' : 'sanduhr'), gruen ? 'Erneuerbar' : 'Nicht erneuerbar'),
-        h('div', { class: 'quellen-wahl' }, Object.entries(QUELLEN).filter(([, q2]) => q2.erneuerbar === gruen).map(([id, q2]) => wahlKnopf(q2.kurz, false, () => waehle(id), { ico: q2.ico }))));
-      links.append(h('section', { class: 'karte' }, h('h3', {}, icoEl('lupe'), 'Sieben Energiequellen'), h('div', { class: 'zwei' }, reihe(true), reihe(false))));
-    }
-    links.append(erklaerung, generator, wetter, modellKarte('Die Landschaft ist ein Schaubild. Echte Kraftwerke sind viel größer und stehen nicht so dicht beieinander.'));
+  const hinweis = (sprechen) => hinweisSetzen(pille, lage(), sprechen);
+  function hopp(el) { el.classList.remove('hopp'); void el.getBBox(); el.classList.add('hopp'); }
+  function quelleZeigen(el) {
+    const id = el.dataset.q, q = QUELLEN[id];
+    if (el.classList.contains('gewaehlt')) { detailSchliessen(bild); return; }
+    for (const x of svg.querySelectorAll('.gewaehlt')) x.classList.remove('gewaehlt');
+    el.classList.add('gewaehlt');
+    if (!st.besucht.includes(id)) st.besucht.push(id);
+    const ernChip = q.erneuerbar ? chip('blatt', q.ern, 'gruen') : chip('rohstoff', q.ern, 'braun');
+    detailZeigen(bild, {
+      titel: `${q.kurz}: ${q.name}`, breit: true, seite: seiteFuer(bild, el),
+      bildEl: ketteMitBegriffen(q.kette),
+      schritte: [
+        { chips: [ernChip], text: q.text, sprechen: `${q.kurz}, ${q.ern}. ${q.text}` },
+        { chips: [chip('ja', 'Vorteil', 'gruen')], text: q.vorteil, sprechen: 'Vorteil: ' + q.vorteil },
+        { chips: [chip('warnung', 'Grenze', 'rot')], text: q.grenze, info: q.info, sprechen: ['Grenze: ' + q.grenze, q.info].filter(Boolean).join(' ') },
+      ],
+      beimSchliessen: () => { el.classList.remove('gewaehlt'); hinweis(false); },
+    });
   }
-  function steuerZeichnen() {
-    const knopf = (id) => wahlKnopf(QUELLEN[id].kurz, st.wahl === id, () => waehle(st.wahl === id ? null : id), { ico: QUELLEN[id].ico });
-    steuer.replaceChildren(
-      gruppe('Erneuerbar', raster(2, ['sonne', 'wind', 'wasser', 'biomasse'].map(knopf))),
-      gruppe('Nicht erneuerbar', raster(2, ['kohle', 'gas', 'kern'].map(knopf))),
-      gruppe('', wahlKnopf('Übersicht', !st.wahl, () => waehle(null), { ico: 'lupe' })),
-      zuruecksetzen(() => { W3 = neuW3(); zeige(); }));
+  function energieZeigen(el) {
+    for (const x of svg.querySelectorAll('.gewaehlt')) x.classList.remove('gewaehlt');
+    detailZeigen(bild, { titel: ENERGIE2.titel, seite: seiteFuer(bild, el),
+      bildEl: ketteMitBegriffen([['rotor', 'bewegen', 'dreht'], ['lampe', 'leuchten', 'pulsiert'], ['waerme', 'warm machen', 'steigt']], { pfeile: false, titel: 'Energie' }),
+      text: ENERGIE2.text, info: ENERGIE2.info });
   }
-  function alles() {
-    for (const x of svg.querySelectorAll('.quelle')) x.classList.toggle('gewaehlt', x.dataset.q === st.wahl);
-    statusZeichnen(); untenZeichnen(); steuerZeichnen();
+  function uebersichtZeichnen() {
+    kap.classList.toggle('uebersicht', st.uebersicht);
+    uebKnopf.classList.toggle('an', st.uebersicht);
+    uebKnopf.setAttribute('aria-pressed', String(st.uebersicht));
+    uebKnopf.querySelector('span:last-child').textContent = st.uebersicht ? 'Übersicht aus' : 'Übersicht';
   }
-  for (const g of svg.querySelectorAll('.quelle')) tippbar(g, () => waehle(g.dataset.q));
-  rechts.append(impulse(['Wie können wir Strom erzeugen, ohne Kohle oder Erdgas zu verbrennen?', 'Welche Kraftwerke drehen einen Generator, und welches nicht?', 'Was machen wir, wenn die Sonne nicht scheint und kein Wind weht?']));
-  alles();
+  const uebKnopf = h('button', { class: 'knopf', type: 'button', 'aria-pressed': 'false', title: 'Erneuerbar oder nicht erneuerbar?',
+    onclick: () => { detailSchliessen(bild, false); st.uebersicht = !st.uebersicht; uebersichtZeichnen(); hinweis(true); } }, icoEl('blatt'), h('span', {}, 'Übersicht'));
+  const zurueck = h('button', { class: 'knopf klein-symbol', type: 'button', title: 'Alles wie am Anfang', onclick: () => { W3 = neuW3(); zeige(); } }, icoEl('nochmal'), h('span', {}, 'Zurücksetzen'));
+  aktionen.append(uebKnopf, zurueck);
+
+  for (const el of svg.querySelectorAll('.quelle')) tippbar(el, () => { hopp(el); quelleZeigen(el); });
+  tippbar($('#w3markt', svg), (e) => energieZeigen(e.currentTarget));
+  svg.addEventListener('click', (e) => { if (!e.target.closest('.ding, .klick')) detailSchliessen(bild); });
+  lauschen(document, 'keydown', (e) => { if (e.key === 'Escape') detailSchliessen(bild); });
+
+  uebersichtZeichnen();
+  hinweis(false);
+  sage(SPRACHE.text);
 }
+/* altes Windrad, noch für Kapitel 3 */
+const windrad = (x, y, hoehe, s = 1) => `<path d="M${x - 4 * s} ${y + hoehe} L${x - 2 * s} ${y} H${x + 2 * s} L${x + 4 * s} ${y + hoehe}Z" fill="#fff" stroke="#c9dcee"/>
+  <g class="rotor" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y} L${x + 3 * s} ${y - 46 * s} L${x - 3 * s} ${y - 46 * s}Z M${x} ${y} L${x + 41 * s} ${y + 21 * s} L${x + 38 * s} ${y + 26 * s}Z M${x} ${y} L${x - 38 * s} ${y + 26 * s} L${x - 41 * s} ${y + 21 * s}Z" fill="#fff" stroke="#9fb6cc" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${5 * s}" fill="#dfe6ef" stroke="#9fb6cc"/></g>`;
 
 /* ================================================================ Welt 3: Die Reise des Stroms ================================================================ */
 const REISE = [[100, 196], [100, 412], [232, 412], [255, 352], [360, 128], [440, 166], [520, 128], [600, 166], [680, 128], [785, 352], [830, 330], [880, 262], [930, 330], [958, 376], [958, 456], [1062, 456], [1062, 392], [1128, 392], [1150, 318]];
@@ -2263,7 +2502,7 @@ const sternNr = (n) => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24
 /* Vorgeschlagene Reihenfolge; jede Welt ist frei wählbar. neu = schon im Layout des Handbuchs 2.0 */
 const WELTEN = [
   { id: 'ohne-strom', name: 'Eine Welt ohne Strom', ico: 'lampe', mount: weltOhneStrom, neu: true, nacht: true },
-  { id: 'quellen', name: 'Woher kommt der Strom?', ico: 'rotor', mount: weltQuellen },
+  { id: 'quellen', name: 'Woher kommt der Strom?', ico: 'rotor', mount: weltQuellen, neu: true, nacht: true },
   { id: 'reise', name: 'Die Reise des Stroms', ico: 'leitung', mount: weltReise },
   { id: 'zukunft', name: 'Die Stadt der Zukunft', ico: 'speicher', mount: weltZukunft },
   { id: 'labor', name: 'Das Stromkreis-Labor', ico: 'led', mount: weltLabor },
@@ -2357,6 +2596,9 @@ function zeige() {
   $('#heim').hidden = !w;
   $('#neueGruppe').hidden = !!w;
   $('#pause').hidden = !w;
+  const naechste = w && WELTEN[WELTEN.indexOf(w) + 1], weiterKap = $('#weiterKap');
+  weiterKap.hidden = !naechste;
+  if (naechste) { weiterKap.href = '#' + naechste.id; weiterKap.title = 'Weiter: ' + naechste.name; weiterKap.setAttribute('aria-label', 'Weiter zu Kapitel ' + (WELTEN.indexOf(w) + 2) + ': ' + naechste.name); }
   $('#kopfNr').textContent = w ? String(WELTEN.indexOf(w) + 1) : '';
   $('#kopfName').textContent = w ? w.name : 'Weihnachts-Stromwerkstatt';
   $('#kopfIco').innerHTML = ico(w ? w.ico : 'blitz');
