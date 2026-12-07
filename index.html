@@ -154,7 +154,7 @@ details.mehr > summary:focus-visible { outline: 4px solid var(--licht-2); outlin
 /* Text mit Vorlese-Knopf */
 .sprech { display: flex; gap: .6em; align-items: flex-start; }
 .sprech p { flex: 1; min-width: 0; }
-.vorlesen { flex: none; border: 0; background: var(--eis); color: var(--nacht-2); width: 2.5em; height: 2.5em; border-radius: 50%; cursor: pointer; display: grid; place-items: center; touch-action: manipulation; }
+.vorlesen { flex: none; border: 0; background: var(--eis); color: var(--nacht-2); font: inherit; width: max(48px, 2.1em); height: max(48px, 2.1em); border-radius: 50%; cursor: pointer; display: grid; place-items: center; touch-action: manipulation; }
 .vorlesen svg { width: 1.4em; height: 1.4em; }
 .vorlesen:focus-visible { outline: 3px solid var(--licht-2); }
 .vorlesen.spricht { background: var(--licht); color: var(--nacht); }
@@ -1858,14 +1858,14 @@ const ANLEITUNG = [
   { titel: 'LED einsetzen', kurz: 'LED', text: 'Steckt die LED von vorne durch das Loch. Biegt die Beinchen innen flach auseinander. Das lange Bein ist Plus: Markiert es mit einem Plus.' },
   { titel: 'Plus-Bahn kleben', kurz: 'Plus-Bahn', text: 'Klebt Kupferband vom langen Bein bis auf die Klappe. An Ecken das Band falten, nicht abreißen. Das Band muss das Bein gut berühren.' },
   { titel: 'Minus-Bahn kleben', kurz: 'Minus-Bahn', text: 'Klebt eine zweite Bahn vom kurzen Bein bis zum Platz der Knopfzelle. Wenn ihr einen Widerstand nehmt, kommt er in eine Lücke dieser Bahn. Die beiden Bahnen dürfen sich nie berühren!' },
-  { titel: 'Knopfzelle einlegen', kurz: 'Knopfzelle', text: 'Ein Erwachsener legt die Knopfzelle auf das Ende der Minus-Bahn, Plus nach oben, und klebt sie kindersicher fest. Die Klappe mit der Plus-Bahn liegt darüber.' },
+  { titel: 'Knopfzelle einlegen', kurz: 'Knopfzelle', text: 'Ein Erwachsener legt die Knopfzelle auf das Ende der Minus-Bahn, Plus nach oben, und sichert sie kindersicher, zum Beispiel mit einem Klebestreifen mit umgeknickter Lasche. An der Lasche kann ein Erwachsener sie später wieder herausnehmen. Die Klappe mit der Plus-Bahn liegt darüber.' },
   { titel: 'Drücken und testen', kurz: 'Testen', text: 'Drückt auf die Klappe: Solange ihr drückt, leuchtet die LED. Lasst ihr los, geht sie aus. Leuchtet nichts? Dann hilft der Fehlerdetektiv.' },
   { titel: 'Technik verdecken', kurz: 'Verdecken', text: 'Erst wenn alles funktioniert: Klebt ein Blatt Papier über die Technik. Markiert die Druckstelle mit einem Stern, damit alle wissen, wo sie drücken müssen.' },
 ];
 const REGELN = [
   ['steckdose', 'Nie an der Steckdose', 'Wir experimentieren nur mit kleinen Batterien. Strom aus der Steckdose ist lebensgefährlich.'],
   ['aufsicht', 'Knopfzellen nur mit Aufsicht', 'Knopfzellen nie in den Mund nehmen. Verschluckt sind sie sehr gefährlich.'],
-  ['schloss', 'Kindersicher befestigen', 'Die Knopfzelle wird fest eingeklebt. Herausnehmen dürfen nur Erwachsene.'],
+  ['schloss', 'Kindersicher befestigen', 'Ein Erwachsener sichert die Knopfzelle so, dass Kinder sie nicht herausbekommen, zum Beispiel mit einem Klebestreifen mit Lasche. So können Erwachsene sie später sicher herausnehmen.'],
   ['kurzschluss', 'Kurzschluss vermeiden', 'Plus-Bahn und Minus-Bahn dürfen sich nie berühren.'],
   ['schere', 'Schere und Nadel', 'Löcher stechen und schneiden nur mit Hilfe eines Erwachsenen.'],
   ['sammeln', 'Batterien einsammeln', 'Übrige und leere Knopfzellen sammeln die Erwachsenen ein. Sie gehören nicht in den Hausmüll.'],
