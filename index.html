@@ -344,6 +344,29 @@ details.mehr > summary:focus-visible { outline: 4px solid var(--licht-2); outlin
 .wasserstrahl { stroke-dasharray: 12 6; }
 @keyframes fliessen72 { to { stroke-dashoffset: -72; } }
 
+/* Kapitel 5 „Das Stromkreis-Labor“ (Handbuch 2.0, S. 14–15) */
+.lab6 #w6bahn { fill: #c9d1dc; transition: fill .25s; }
+.lab6.an6 #w6bahn { fill: #4cb050; }
+.lab6 #w6schalterWort { fill: #5b6478; }
+.lab6.an6 #w6schalterWort { fill: #fff; }
+.lab6 #w6knauf { transition: transform .25s; }
+.lab6.an6 #w6knauf { transform: translateX(80px); }
+.lab6 .knaufzeichen { stroke: #8d97a8; }
+.lab6.an6 .knaufzeichen { stroke: #2f8a3e; }
+.lab6 #w6schein, .lab6 #w6strahlen { transition: opacity .3s; }
+.lab6 #w6dome { transition: fill .3s; }
+.schalter6 { display: flex; gap: 6px; padding: 6px; border-radius: 999px; background: #4f9e43; box-shadow: 0 5px 0 #357a2b; }
+.schalter6 button { font: inherit; font-weight: 850; font-size: 1.05em; border: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .4em; min-height: 2.75em; min-width: 6.4em; border-radius: 999px; padding: .2em 1.1em; background: transparent; color: #fff; touch-action: manipulation; }
+.schalter6 button .ico svg { width: 1.5em; height: 1.5em; }
+.schalter6 button[aria-pressed="true"] { background: #fff; color: #2f6b25; box-shadow: 0 3px 0 rgba(0, 0, 0, .18); }
+.schalter6 button[aria-pressed="true"]:first-child { color: #4a5a80; }
+.schalter6 button:focus-visible { outline: 4px solid var(--licht-2); outline-offset: 2px; }
+.stufe6 { display: flex; gap: 8px; }
+.zeichen6 { font-size: 1.5em; font-weight: 900; line-height: 1; }
+.wahl6 { order: -1; flex-basis: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.wahl6 .knopf { flex-direction: column; gap: 2px; min-width: 0; padding: .35em .15em; font-size: .86em; }
+.wahl6 .knopf[aria-pressed="true"] { background: var(--licht); box-shadow: 0 5px 0 var(--licht-2); }
+.mini6 svg { display: block; width: 3.4em; height: 1.6em; }
 /* Kapitel 4 „Die Stadt der Zukunft“ (Handbuch 2.0, S. 12–13) */
 .kacheln5 { position: absolute; z-index: 5; top: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 14px; }
 .kachel5 { font: inherit; border: 0; cursor: pointer; width: 8.4em; min-height: 6.3em; border-radius: 24px; background: var(--weiss); color: var(--nacht); box-shadow: 0 6px 0 var(--eis-2), 0 12px 24px rgba(10, 19, 48, .22); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1em; padding: .45em .4em; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
@@ -364,6 +387,8 @@ details.mehr > summary:focus-visible { outline: 4px solid var(--licht-2); outlin
 .w5 .fenster5 { fill: #cfe6fb; transition: fill .8s; }
 .w5.nacht5 .fenster5 { fill: #ffd66b; }
 .w5 .panel5 { fill: #2d5aa8; transition: fill .8s; }
+.w5 .glanz5 { opacity: .85; transition: opacity .8s; }
+.w5.nacht5 .glanz5 { opacity: 0; }
 .w5.nacht5 .panel5 { fill: #142447; }
 .w5 .rotor { transform-box: view-box; animation: drehen 3s linear infinite; }
 .w5.windstill .rotor { animation-play-state: paused; }
@@ -380,8 +405,6 @@ details.mehr > summary:focus-visible { outline: 4px solid var(--licht-2); outlin
 .w5 .seg5.kommt { fill: #fff3c4; stroke: #ffc83d; stroke-width: 2; }
 
 /* Welt „Stromkreis-Labor“ */
-#w2hitze { transition: opacity .4s; }
-#w2hitze.heiss { animation: funkeln .45s ease-in-out infinite alternate; }
 .regler { display: grid; grid-template-columns: 3.1em minmax(0, 1fr) 3.1em; gap: 8px; align-items: center; }
 .regler .knopf { font-size: 1.2em; font-weight: 900; min-height: 2.3em; padding: 0; }
 .regler-wert { text-align: center; display: flex; flex-direction: column; gap: 4px; align-items: center; }
@@ -568,6 +591,7 @@ const ICON = {
   sparen: '<path d="M16 20a8 8 0 0 1 16 0c0 5-4 7-4 11h-8c0-4-4-6-4-11Z" fill="#def2e6" stroke="#2f8a5a" stroke-width="2.5"/><rect x="19" y="32" width="10" height="7" rx="2" fill="#8d9bb5"/><path d="M30 8l8-4M33 16h8" stroke="#2f8a5a" stroke-width="3" stroke-linecap="round"/>',
   schule: '<path d="M6 20 24 8l18 12v22H6Z" fill="#3d6fb6"/><rect x="20" y="28" width="8" height="14" fill="#ffc83d"/><rect x="10" y="24" width="7" height="7" fill="#fff3c4"/><rect x="31" y="24" width="7" height="7" fill="#fff3c4"/>',
   bahn: '<rect x="6" y="12" width="36" height="22" rx="6" fill="#d4463f"/><rect x="10" y="16" width="10" height="8" rx="2" fill="#cfefff"/><rect x="24" y="16" width="14" height="8" rx="2" fill="#cfefff"/><path d="M4 40h40" stroke="#4a5a80" stroke-width="3"/><circle cx="14" cy="36" r="3" fill="#1b2745"/><circle cx="34" cy="36" r="3" fill="#1b2745"/>',
+  power: '<path d="M24 6v16" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M14 12a15 15 0 1 0 20 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
   kippAn: '<rect x="4" y="13" width="40" height="22" rx="11" fill="#2f8a5a"/><circle cx="33" cy="24" r="8" fill="#fff"/>',
   kippAus: '<rect x="4" y="13" width="40" height="22" rx="11" fill="#8d9bb5"/><circle cx="15" cy="24" r="8" fill="#fff"/>',
   stern: '<path d="M24 3l6.2 13.3 14.6 1.7-10.8 10 2.9 14.4L24 35.2 11.1 42.4 14 28 3.2 18l14.6-1.7Z" fill="#ffc83d" stroke="#e0a100" stroke-width="2.5" stroke-linejoin="round"/>',
@@ -1737,9 +1761,9 @@ const BILD_VOLT = `<svg viewBox="0 0 640 220" role="img" aria-label="Bildkarten:
   ${karte4(4, 'batterie', 'AA-Batterie', '1,5 V')}${karte4(164, 'knopfzelle', 'Knopfzelle', '3 V')}${karte4(324, 'steckdose', 'Steckdose', '230 V', true)}${karte4(484, 'leitung', 'Hochspannung', '380.000 V', true)}</svg>`;
 const bildAus = (code) => { const d = h('div', { html: code }); return d.firstElementChild; };
 /* Gemeinsame Erklärung „Was ist Spannung?“ (Kapitel 3 beim Transformator, Kapitel 5 bei der Batterie) */
-function spannungZeigen(bild, seite = 'rechts') {
-  detailZeigen(bild, { titel: 'Was ist Spannung?', breit: true, seite,
-    schritte: [
+function spannungZeigen(bild, seite = 'rechts', { titel = 'Was ist Spannung?', vorne = [] } = {}) {
+  detailZeigen(bild, { titel, breit: true, seite,
+    schritte: [...vorne,
       { bildEl: bildAus(BILD_SPANNUNG), chips: [chip('blitz', 'Spannung – Volt', 'gelb')],
         text: 'Spannung ist so etwas wie der Antrieb für den Strom. Sie kann Strom durch einen geschlossenen Weg fließen lassen.',
         modell: 'Das Wasser ist nur ein Vergleich. Mehr Wasserhöhe bedeutet mehr Druck.' },
@@ -1897,14 +1921,17 @@ function rechne5(st) {
   return { erz, bedarf, diff, rein, raus, fehlt: diff < 0 ? -diff - raus : 0, direkt: Math.min(erz, bedarf) };
 }
 function lage5(st, r) {
-  if (r.fehlt > 0 && r.raus === 0) return { ico: 'warnung', zeigen: 'Speicher leer – Energie fehlt. Die Weihnachtsbeleuchtung bleibt aus.' };
-  if (r.fehlt > 0) return { ico: 'warnung', zeigen: 'Der Speicher reicht nicht ganz: Energie fehlt. Die Weihnachtsbeleuchtung bleibt aus.' };
-  if (r.rein > 0) return { ico: 'speicher', zeigen: 'Speicher lädt: Es entsteht mehr Energie, als die Stadt braucht.' };
-  if (r.diff > 0) return { ico: 'ja', zeigen: 'Alles versorgt. Der Speicher ist voll.' };
-  if (r.raus > 0) return { ico: 'ja', zeigen: 'Alles versorgt: Der Speicher gibt Energie an die Stadt.' };
-  return { ico: 'ja', zeigen: 'Alles versorgt.' };
+  const quellen = !st.nacht && st.wind ? 'Solardächer und Windräder machen Strom.' : !st.nacht ? 'Nur die Solardächer machen Strom.'
+    : st.wind ? 'Nachts machen nur die Windräder Strom.' : 'Ohne Sonne und Wind entsteht kein Strom.';
+  let ico = 'ja', satz = 'Alles versorgt.';
+  if (r.fehlt > 0 && r.raus === 0) { ico = 'warnung'; satz = 'Speicher leer – Energie fehlt: Die Weihnachtsbeleuchtung bleibt aus.'; }
+  else if (r.fehlt > 0) { ico = 'warnung'; satz = 'Der Speicher reicht nicht ganz: Die Weihnachtsbeleuchtung bleibt aus.'; }
+  else if (r.rein > 0) { ico = 'speicher'; satz = 'Speicher lädt: Es ist mehr Energie da, als die Stadt braucht.'; }
+  else if (r.diff > 0) satz = 'Alles versorgt, der Speicher ist voll.';
+  else if (r.raus > 0) satz = 'Alles versorgt, der Speicher hilft aus.';
+  return { ico, zeigen: quellen + ' ' + satz };
 }
-const EINFUEHRUNG5 = { ico: 'sprechen', zeigen: 'Unsere Stadt braucht Energie. Was passiert, wenn es dunkel wird?',
+const EINFUEHRUNG5 = { ico: 'sprechen', zeigen: 'Solardächer und Windräder machen Strom für unsere Stadt. Was passiert, wenn es dunkel wird?',
   sprechen: 'Unsere Stadt braucht Energie. Sonne und Wind helfen uns. Was passiert, wenn es dunkel wird?' };
 
 /* ---- Zeichnungen */
@@ -1970,7 +1997,7 @@ const SZENE_STADT = () => `
 </g>
 <!-- Haus hinten mit Solardach -->
 <g class="klick" data-obj="stadt">${haus5(372, 420, 150, 70, '#f1d7b0')}${fenster5(388, 372, 5, 2, 26, 24)}</g>
-<g class="ding" data-obj="sonne" tabindex="-1" role="button" aria-label="Solardach">${solardach5(370, 352, 446, 296, 2, 4)}</g>
+<g class="ding" data-obj="sonne" tabindex="-1" role="button" aria-label="Solardach">${solardach5(370, 352, 446, 296, 2, 4)}<path class="glanz5" d="M392 346l9 9M426 321l9 9" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>
 <!-- Stadt rechts -->
 <g class="ding" data-obj="stadt" id="w5stadt" tabindex="0" role="button" aria-label="Die Stadt: Häuser, Straßenbahn und Weihnachtsmarkt">
   <rect class="treffer" x="540" y="200" width="560" height="356" rx="18"/>
@@ -2018,11 +2045,15 @@ const SZENE_STADT = () => `
 <g class="klick" data-obj="stadt">${haus5(30, 548, 262, 118, '#f1d7b0')}${fenster5(52, 452, 5, 2, 38, 40, 18, 22)}
   <rect x="236" y="486" width="34" height="62" rx="4" fill="#8a4a33"/><circle cx="253" cy="472" r="11" fill="none" stroke="#2f8a5a" stroke-width="6"/>
   ${lichterkette5(bogen5(22, 434, 300, 434, 14, 10), 'deko-o')}</g>
-<g class="ding" data-obj="sonne" tabindex="-1" role="button" aria-label="Solardach">${solardach5(36, 424, 150, 336, 2, 5)}</g>
+<g class="ding" data-obj="sonne" tabindex="-1" role="button" aria-label="Solardach">${solardach5(36, 424, 150, 336, 2, 5)}<path class="glanz5" d="M62 414l10 10M96 388l10 10M130 361l10 10" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g>
 <!-- Lichtpunkte: Energieflüsse -->
 <g pointer-events="none">
   <g class="fluss5" id="w5zurStadt"><path d="M262 300 Q450 170 640 262" fill="none" stroke="#fff3a8" stroke-width="5" opacity=".6"/><path class="punkte5" d="M262 300 Q450 170 640 262" fill="none" stroke="#ffd23d" stroke-width="11" stroke-linecap="round"/></g>
   <g class="fluss5" id="w5zumSpeicher"><path d="M250 330 Q330 340 404 430" fill="none" stroke="#fff3a8" stroke-width="5" opacity=".6"/><path class="punkte5" d="M250 330 Q330 340 404 430" fill="none" stroke="#ffd23d" stroke-width="11" stroke-linecap="round"/></g>
+  <!-- Solardächer: eigenes Haus, Stadt, Überschuss in den Speicher -->
+  <g class="fluss5" id="w5solarHaus"><path d="M117 410 V478 M433 332 V410" fill="none" stroke="#fff3a8" stroke-width="5" opacity=".6"/><path class="punkte5" d="M117 410 V478 M433 332 V410" fill="none" stroke="#ffd23d" stroke-width="11" stroke-linecap="round"/></g>
+  <g class="fluss5" id="w5solarStadt"><path d="M462 318 Q520 282 578 300" fill="none" stroke="#fff3a8" stroke-width="5" opacity=".6"/><path class="punkte5" d="M462 318 Q520 282 578 300" fill="none" stroke="#ffd23d" stroke-width="11" stroke-linecap="round"/></g>
+  <g class="fluss5" id="w5solarSpeicher"><path d="M168 382 Q272 382 332 452" fill="none" stroke="#fff3a8" stroke-width="5" opacity=".6"/><path class="punkte5" d="M168 382 Q272 382 332 452" fill="none" stroke="#ffd23d" stroke-width="11" stroke-linecap="round"/></g>
   <g class="fluss5" id="w5vomSpeicher"><path d="M500 432 Q560 380 640 420" fill="none" stroke="#fff3a8" stroke-width="5" opacity=".6"/><path class="punkte5" d="M500 432 Q560 380 640 420" fill="none" stroke="#ffd23d" stroke-width="11" stroke-linecap="round"/></g>
 </g>
 <path d="M-900 556 Q300 540 640 552 T2100 548 V1100 H-900Z" fill="#f6f9ff"/>
@@ -2033,7 +2064,7 @@ function weltZukunft(main) {
   const { kap, bild, svg, pille, aktionen } = kapitelGeruest(main, { cls: 'w5', svg: SZENE_STADT() });
   /* drei große Kacheln im Himmel */
   const kachel = (onclick) => h('button', { class: 'kachel5', type: 'button', onclick }, h('span', { class: 'ico' }), h('span', { class: 'wort' }), h('small', {}));
-  const kNacht = kachel(() => umschalten(() => { st.nacht = !st.nacht; }, st.nacht ? 'Die Sonne scheint wieder. Solarzellen brauchen Licht.' : 'Es wird Nacht. Solarzellen brauchen Licht.'));
+  const kNacht = kachel(() => umschalten(() => { st.nacht = !st.nacht; }, st.nacht ? 'Die Sonne scheint wieder. Die Solardächer machen Strom.' : 'Es wird Nacht. Solarzellen brauchen Licht: Die Solardächer machen keinen Strom mehr.'));
   const kWind = kachel(() => umschalten(() => { st.wind = !st.wind; }, st.wind ? 'Windstille. Windräder brauchen Wind.' : 'Der Wind weht. Windräder brauchen Wind.'));
   const kSparen = kachel(() => umschalten(() => { st.sparen = !st.sparen; }, st.sparen ? 'Die ganze Weihnachtsbeleuchtung ist wieder an.' : 'Unnötige Weihnachtsbeleuchtung ist aus. Wenn wir weniger Strom brauchen, reicht die gespeicherte Energie länger.'));
   bild.append(h('div', { class: 'kacheln5' }, kNacht, kWind, kSparen));
@@ -2063,8 +2094,12 @@ function weltZukunft(main) {
     });
     $('#w5leer', svg).style.display = st.speicher === 0 ? '' : 'none';
     $('#w5speicher', svg).setAttribute('aria-label', `Speicher: ${st.speicher} von ${MODELL5.max} Energiepunkten`);
-    $('#w5zurStadt', svg).classList.toggle('an', r.direkt > 0);
-    $('#w5zumSpeicher', svg).classList.toggle('an', r.rein > 0);
+    const sonne = !st.nacht;
+    $('#w5zurStadt', svg).classList.toggle('an', st.wind);                    // Windräder → Stadt
+    $('#w5zumSpeicher', svg).classList.toggle('an', st.wind && r.rein > 0);
+    $('#w5solarHaus', svg).classList.toggle('an', sonne);                       // Solardächer → eigenes Haus
+    $('#w5solarStadt', svg).classList.toggle('an', sonne);
+    $('#w5solarSpeicher', svg).classList.toggle('an', sonne && r.rein > 0);
     $('#w5vomSpeicher', svg).classList.toggle('an', r.raus > 0);
     return r;
   }
@@ -2094,7 +2129,8 @@ function weltZukunft(main) {
     const obj = el.dataset.obj, r = rechne5(st);
     let d;
     if (obj === 'sonne') d = { titel: st.nacht ? 'Nacht: keine Sonne' : 'Sonne und Solarzellen', quelle: st.nacht || el.id ? $('#w5himmelskoerper', svg) : el,
-      text: ['Solarzellen brauchen Licht.', st.nacht ? 'Gerade ist Nacht. Die Solarzellen liefern keine Energie.' : 'Gerade ist Tag. Die Solarzellen liefern Energie.'],
+      text: ['Solarzellen brauchen Licht. Die Solardächer machen aus Sonnenlicht Strom.',
+        st.nacht ? 'Gerade ist Nacht. Die Solardächer liefern keine Energie, dann helfen Wind oder Speicher.' : 'Gerade ist Tag. Der Strom versorgt die Häuser, was übrig bleibt, lädt den Speicher.'],
       chips: [chip('sonne', `Tag: ${MODELL5.sonneTag} Punkte`, 'gelb'), chip('mond', 'Nacht: 0 Punkte', 'blau')] };
     else if (obj === 'wind') d = { titel: 'Windräder', text: ['Windräder brauchen Wind.', st.wind ? 'Gerade weht Wind. Die Windräder liefern Energie.' : 'Gerade ist Windstille. Die Windräder liefern keine Energie.'],
       chips: [chip('rotor', `Wind an: ${MODELL5.wind} Punkte`, 'blau'), chip('nein', 'Windstille: 0 Punkte', 'rot')] };
@@ -2125,31 +2161,39 @@ function weltZukunft(main) {
 }
 
 
-/* ================================================================ Welt 5: Das Stromkreis-Labor ================================================================ */
-/* Vereinfachtes Modell wie in der Weihnachtskarte: Knopfzelle 3 V, rote LED, ein Widerstand. Alle Zahlen sind Beispielwerte. */
-const WIDERSTAENDE = [
-  { ohm: 47, text: '47 Ω', wort: 'sehr klein', baender: ['#f2c230', '#8e5bd8', '#1b1b1b'] },
-  { ohm: 100, text: '100 Ω', wort: 'klein', baender: ['#7a4a25', '#1b1b1b', '#7a4a25'] },
-  { ohm: 220, text: '220 Ω', wort: 'mittel', baender: ['#d4463f', '#d4463f', '#7a4a25'] },
-  { ohm: 470, text: '470 Ω', wort: 'groß', baender: ['#f2c230', '#8e5bd8', '#7a4a25'] },
-  { ohm: 1000, text: '1.000 Ω', wort: 'sehr groß', baender: ['#7a4a25', '#1b1b1b', '#d4463f'] },
-  { ohm: 2200, text: '2.200 Ω', wort: 'riesig', baender: ['#d4463f', '#d4463f', '#d4463f'] },
-];
-const BATT = { voll: { u: 3.0, name: 'voll', farbe: '#2f8a5a', balken: 3 }, schwach: { u: 2.4, name: 'schwach', farbe: '#f59e0b', balken: 2 }, leer: { u: 1.6, name: 'leer', farbe: '#d4463f', balken: 0 } };
-const RI = 15, LED_U = 1.8;      // Innenwiderstand der Knopfzelle und Spannung, ab der die LED leuchtet (Modell)
-const STOFFE = {
-  kupfer: { name: 'Kupferband', leitet: true, bild: '<path d="M452 520H548" stroke="#a85f2a" stroke-width="18"/><path d="M452 520H548" stroke="#d08a4f" stroke-width="12"/><path d="M456 516H544" stroke="#f3c08e" stroke-width="2.5"/>' },
-  alu: { name: 'Alufolie', leitet: true, bild: '<path d="M452 512l14 4 12-5 14 6 12-4 14 5 12-4 14 4v18l-14-3-12 4-14-5-12 4-14-4-12 4-14-4Z" fill="#d7dde6" stroke="#9aa3b5" stroke-width="2"/>' },
-  klammer: { name: 'Büroklammer', leitet: true, bild: '<path d="M456 514h76a8 8 0 0 1 0 16h-66a5 5 0 0 1 0-10h58" fill="none" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round"/>' },
-  klebeband: { name: 'Klebeband', leitet: false, bild: '<path d="M452 510H548V530H452Z" fill="#eef3f9" stroke="#9fb6cc" stroke-width="2.5" stroke-linejoin="round"/><path d="M462 514H538" stroke="#fff" stroke-width="3" opacity=".9"/>' },
-  holz: { name: 'Holz', leitet: false, bild: '<rect x="450" y="512" width="100" height="18" rx="6" fill="#b07a45"/><path d="M460 518h30M500 524h36" stroke="#7a4f27" stroke-width="2" stroke-linecap="round"/>' },
-  plastik: { name: 'Plastik', leitet: false, bild: '<rect x="450" y="510" width="100" height="22" rx="3" fill="#7fc8f8" stroke="#3d6fb6" stroke-width="2"/><path d="M462 510v8M474 510v5M486 510v8M498 510v5M510 510v8M522 510v5M534 510v8" stroke="#3d6fb6" stroke-width="2"/>' },
-  gummi: { name: 'Gummi', leitet: false, bild: '<rect x="462" y="508" width="76" height="26" rx="6" fill="#ff8fb1"/><rect x="462" y="508" width="30" height="26" rx="6" fill="#3d6fb6"/>' },
-  luecke: { name: 'nichts (Luft)', leitet: false, bild: '<text x="500" y="528" text-anchor="middle" font-size="20" font-weight="800" fill="#9fb6cc">Luft</text>' },
+/* ================================================================ Kapitel 5: Das Stromkreis-Labor (Handbuch 2.0, S. 14–15) ================================================================
+   Ein großer Papierstromkreis in Reihe: Batterie, Kupferband, Schalter, LED, Widerstand und Prüfstelle. Den Schalter direkt umlegen;
+   LED, Widerstand und Prüfstelle öffnen je ein kleines Detail mit Auswahl; die Batterie öffnet die Erklärung zur Spannung.
+   Modell ohne Messwerte: Die LED leuchtet nur bei geschlossenem, leitendem Kreis und richtiger Polung. Größerer Widerstand = schwächer. */
+const STOFFE6 = {
+  kupfer: { name: 'Kupfer', leitet: true, bild: '<path d="M690 540H790" stroke="#b4642c" stroke-width="22"/><path d="M690 540H790" stroke="#e39a5c" stroke-width="14"/><path d="M693 535H787" stroke="#f6c08f" stroke-width="2.5"/>' },
+  alu: { name: 'Alufolie', leitet: true, bild: '<path d="M688 528l12 5 12-6 13 6 12-5 12 6 13-6 12 5 12-5v24l-12-4-12 5-13-6-12 5-12-5-13 5-12-5-12 4Z" fill="#e3e8ef" stroke="#8d97a8" stroke-width="2.5" stroke-linejoin="round"/><path d="M700 538l14 3M730 544l16-4M760 537l14 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' },
+  klammer: { name: 'Büroklammer', wer: 'Die Büroklammer', leitet: true, bild: '<path d="M694 531H778A9 9 0 0 1 778 549H704A5 5 0 0 1 704 539H772" fill="none" stroke="#7d8799" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' },
+  papier: { name: 'Papier', leitet: false, bild: '<path d="M688 526H784L792 534V554H688Z" fill="#fff" stroke="#a89f8f" stroke-width="2.5" stroke-linejoin="round"/><path d="M784 526V534H792" fill="none" stroke="#a89f8f" stroke-width="2"/><path d="M698 537H772M698 545H760" stroke="#9fc3e6" stroke-width="2.5"/>' },
+  kunststoff: { name: 'Kunststoff', leitet: false, bild: '<rect x="688" y="526" width="104" height="28" rx="5" fill="#5fb3f0" stroke="#2f6fb0" stroke-width="2.5"/><path d="M700 526v9M712 526v6M724 526v9M736 526v6M748 526v9M760 526v6M772 526v9" stroke="#2f6fb0" stroke-width="2.5"/>' },
 };
-const KREIS = [[150, 270], [150, 140], [330, 140], [430, 140], [560, 140], [700, 140], [850, 140], [850, 270], [878, 316], [878, 344], [850, 390], [850, 520], [560, 520], [440, 520], [150, 520], [150, 390], [150, 270]];
-const KURZ = [[150, 270], [150, 205], [60, 205], [60, 455], [150, 455], [150, 390], [150, 270]];
-const KABEL = { w1: 'M150 270V140H330', w2: 'M430 140H560', w3: 'M700 140H850V270', w4: 'M850 390V520H560', w5: 'M440 520H150V390' };
+const STUFEN6 = [{ wort: 'klein', hell: 1, led: 'hell' }, { wort: 'mittel', hell: 0.66, led: 'mittelhell' }, { wort: 'groß', hell: 0.34, led: 'schwach' }];
+const neuW2 = () => ({ schalter: false, ledUm: false, r: 1, stoff: 'kupfer', begonnen: false });
+let W2 = neuW2();
+/* Die LED leuchtet nur, wenn der Weg geschlossen ist, alles leitet und die LED richtig herum steckt. */
+function kreis6(st) {
+  const grund = !st.schalter ? 'schalter' : !STOFFE6[st.stoff].leitet ? 'stoff' : st.ledUm ? 'led' : null;
+  return { an: !grund, grund, hell: grund ? 0 : STUFEN6[st.r].hell };
+}
+function lage6(st) {
+  const k = kreis6(st), stoff = STOFFE6[st.stoff];
+  if (!st.begonnen) return { ico: 'sprechen', zeigen: 'Das ist unser Stromkreis aus Papier. Schaltet ihn an und tippt die Teile an!',
+    sprechen: 'Das ist unser Stromkreis aus Papier: Batterie, Kupferband, Schalter, LED und Widerstand. Schaltet ihn an und tippt die Teile an!' };
+  if (k.grund === 'schalter') return { ico: 'kippAus', zeigen: 'Der Schalter ist aus. Der Weg ist unterbrochen, die LED bleibt dunkel.',
+    sprechen: 'Der Schalter ist aus. Der Strom braucht einen geschlossenen Weg. Ist der Weg unterbrochen, bleibt die LED dunkel.' };
+  if (k.grund === 'stoff') return { ico: 'nein', zeigen: `${stoff.wer || stoff.name} leitet kaum Strom. Der Weg ist unterbrochen, die LED bleibt dunkel.` };
+  if (k.grund === 'led') return { ico: 'drehen', zeigen: 'Die LED steckt falsch herum. Plus und Minus müssen richtig angeschlossen sein.' };
+  const erster = st.stoff === 'kupfer' ? 'Der Stromkreis ist geschlossen.' : `${stoff.wer || stoff.name} leitet Strom, der Kreis ist geschlossen.`;
+  return { ico: 'heller', zeigen: `${erster} Die LED leuchtet ${STUFEN6[st.r].led}.` };
+}
+/* Lichtpunkte laufen auf dem Kupferband von Plus über Schalter, LED, Prüfstelle und Widerstand zu Minus */
+const WEG6 = [[340, 425], [340, 350], [860, 350], [860, 410], [902, 410], [918, 428], [918, 462], [894, 480], [860, 480], [860, 540], [340, 540], [340, 506]];
+const BAHNEN6 = ['M340 425V350H515', 'M685 350H860V410', 'M860 480V540H775', 'M705 540H610', 'M470 540H340V506'];
 function strecke(punkte) {
   const l = [0];
   for (let i = 1; i < punkte.length; i++) l.push(l[i - 1] + Math.hypot(punkte[i][0] - punkte[i - 1][0], punkte[i][1] - punkte[i - 1][1]));
@@ -2161,252 +2205,254 @@ function punktAuf(k, d) {
   const a = k.punkte[i - 1], b = k.punkte[i], t = (d - k.l[i - 1]) / ((k.l[i] - k.l[i - 1]) || 1);
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 }
-const neuW2 = () => ({ schalter: true, ledUm: false, r: 2, stoff: 'kupfer', batt: 'voll', kurz: false, zahlen: false, richtung: false });
-let W2 = neuW2();
-/* Die LED leuchtet nur bei geschlossenem, leitendem Kreis, richtiger Polung und genug Spannung. */
-function laborZustand() {
-  const st = W2, U = BATT[st.batt].u;
-  const checks = { kreis: st.schalter, leitet: STOFFE[st.stoff].leitet, richtig: !st.ledUm, spannung: U > LED_U };
-  if (st.kurz) return { kurz: true, fliesst: false, checks, U, I: U / RI };
-  const grund = ['kreis', 'leitet', 'richtig', 'spannung'].find((k) => !checks[k]);
-  if (grund) return { fliesst: false, checks, grund, U };
-  const R = WIDERSTAENDE[st.r].ohm, I = (U - LED_U) / (R + RI);
-  return { fliesst: true, checks, U, R, I, hell: Math.min(1, Math.sqrt(I / 0.02)) };
+const band6 = (d, kappe = 'butt') => `<path d="${d}" stroke="#b4642c" stroke-width="20" stroke-linecap="${kappe}"/><path d="${d}" stroke="#e39a5c" stroke-width="13" stroke-linecap="${kappe}"/>`;
+const stern6 = (cx, cy, R, r) => Array.from({ length: 10 }, (_, i) => { const w = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r : R; return `${(cx + q * Math.cos(w)).toFixed(1)},${(cy + q * Math.sin(w)).toFixed(1)}`; }).join(' ');
+function girlande6() {
+  const p = (t) => [(1 - t) ** 2 * -180 + 2 * (1 - t) * t * 120 + t * t * 430, (1 - t) ** 2 * 30 + 2 * (1 - t) * t * 150 + t * t * 40];
+  let g = '<path d="M-180 30 Q120 150 430 40" fill="none" stroke="#3b5a2e" stroke-width="5"/>';
+  for (let i = 1; i < 12; i++) { const [x, y] = p(i / 12); g += `<circle cx="${x.toFixed(1)}" cy="${(y + 9).toFixed(1)}" r="22" fill="url(#w6warm)"/><circle cx="${x.toFixed(1)}" cy="${(y + 9).toFixed(1)}" r="7.5" fill="#ffe7a0"/>`; }
+  return g;
 }
-const pfeilSpitze = (x, y, w) => `<path d="M-13 -11 L13 0 L-13 11Z" transform="translate(${x} ${y}) rotate(${w})" fill="#3d6fb6" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`;
-const SZENE_LABOR = `
-<svg viewBox="0 0 1000 640" role="img" aria-label="Stromkreis mit Knopfzelle, Schalter, Widerstand, LED und Prüfstelle">
+const tag6 = (id) => `<g class="tag6" id="${id}" pointer-events="none"><rect fill="#fff" stroke="#c9dcee" stroke-width="2.5"/><text font-size="21" font-weight="850" fill="#33415c"></text><g class="balken6"></g></g>`;
+const SZENE_LABOR = () => `
+<svg viewBox="0 0 1200 600" role="img" aria-label="Ein Stromkreis aus Papier auf dem Tisch: Batterie, Kupferband, Schalter, LED, Widerstand und Prüfstelle">
 <defs>
-  <radialGradient id="w2g"><stop offset="0" stop-color="#ffe9a8" stop-opacity="1"/><stop offset=".35" stop-color="#ff6a4a" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a4a" stop-opacity="0"/></radialGradient>
-  <radialGradient id="w2heiss"><stop offset="0" stop-color="#ff7a2e" stop-opacity=".9"/><stop offset=".6" stop-color="#d4463f" stop-opacity=".35"/><stop offset="1" stop-color="#d4463f" stop-opacity="0"/></radialGradient>
-  <pattern id="w2raster" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#dbe7f3" stroke-width="1.5"/></pattern>
+  <radialGradient id="w6glow"><stop offset="0" stop-color="#fff6c2" stop-opacity=".95"/><stop offset=".35" stop-color="#ffcf4a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf4a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="w6warm"><stop offset="0" stop-color="#ffd76a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="w6wand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e3620"/><stop offset="1" stop-color="#8d5a37"/></linearGradient>
 </defs>
-<rect width="1000" height="640" fill="#f7fbff"/><rect width="1000" height="640" fill="url(#w2raster)"/>
-<g pointer-events="none"><rect x="14" y="14" width="262" height="40" rx="14" fill="#ece6fb"/><text x="145" y="41" text-anchor="middle" font-size="18" font-weight="800" fill="#5b3fa0" letter-spacing="1">MODELL · 3-V-Knopfzelle</text></g>
-<circle id="w2hitze" cx="150" cy="330" r="130" fill="url(#w2heiss)" opacity="0" pointer-events="none"/>
-<g id="w2kurz" display="none" pointer-events="none">
-  <path d="M150 205 H60 V455 H150" fill="none" stroke="#d4463f" stroke-width="20" stroke-linejoin="round" opacity=".25"/>
-  <path d="M150 205 H60 V455 H150" fill="none" stroke="#8d9bb5" stroke-width="7" stroke-linejoin="round"/>
-  <text x="30" y="190" font-size="19" font-weight="900" fill="#d4463f">Kurzschluss!</text>
+<!-- Raum -->
+<rect x="-900" y="-600" width="3000" height="900" fill="url(#w6wand)"/>
+<path d="M-900 -600V300M-760 -600V300M-620 -600V300M-480 -600V300M-340 -600V300M-200 -600V300M-60 -600V300M80 -600V300M220 -600V300M360 -600V300M740 -600V300M880 -600V300M1020 -600V300M1160 -600V300M1300 -600V300M1440 -600V300M1580 -600V300M1720 -600V300M1860 -600V300" stroke="#4e2c19" stroke-width="3" opacity=".35"/>
+<g pointer-events="none">
+  <rect x="440" y="8" width="272" height="212" rx="8" fill="#6b4024"/>
+  <rect x="456" y="22" width="240" height="184" fill="#1d2f5e"/>
+  <path d="M456 172Q520 150 580 168T696 160V206H456Z" fill="#e9f1fb"/>
+  <path d="M498 172l-20 30h40ZM498 152l-16 24h32Z M650 168l-18 28h36ZM650 150l-14 22h28Z" fill="#2d5a4a"/>
+  <path d="M498 150l-6 9h12ZM650 148l-5 8h10Z" fill="#fff"/>
+  ${[[480, 48], [520, 90], [560, 40], [610, 76], [650, 36], [676, 100], [470, 120], [540, 130], [628, 128]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join('')}
+  <rect x="572" y="22" width="8" height="184" fill="#6b4024"/><rect x="456" y="110" width="240" height="8" fill="#6b4024"/>
+  <rect x="428" y="214" width="296" height="14" rx="4" fill="#8a5432"/>
+  ${girlande6()}
+  <circle cx="822" cy="108" r="92" fill="url(#w6warm)"/>
+  <polygon points="${stern6(822, 112, 54, 23)}" fill="#ffd54a" stroke="#e8a317" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="${stern6(822, 114, 26, 11)}" fill="#fff3c4"/>
+  <rect x="748" y="178" width="150" height="12" rx="3" fill="#8a5432"/>
+  <path d="M1188 0L1124 104H1154L1098 196H1132L1078 300H1300L1246 196H1280L1224 104H1254Z" fill="#2f7a4a"/>
+  ${[[1170, 90, '#d4342f'], [1215, 150, '#ffc83d'], [1150, 175, '#ffc83d'], [1250, 240, '#d4342f'], [1130, 260, '#d4342f'], [1195, 225, '#5aa9ff']].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="11" fill="${c}"/>`).join('')}
+  <!-- Kinder -->
+  <path d="M80 305C86 248 132 226 195 226S304 248 310 305Z" fill="#3f8f4e"/><path d="M150 232Q195 254 240 232" fill="none" stroke="#2f7a3e" stroke-width="6"/>
+  <circle cx="133" cy="170" r="13" fill="#f2bf98"/><circle cx="257" cy="170" r="13" fill="#f2bf98"/><circle cx="195" cy="166" r="62" fill="#f7cba6"/>
+  <path d="M134 160C126 100 176 82 212 94 250 88 276 120 258 162 248 130 222 120 196 126 170 118 148 134 134 160Z" fill="#6b3f22"/>
+  <ellipse cx="173" cy="170" rx="8" ry="11" fill="#2a1d17"/><ellipse cx="217" cy="170" rx="8" ry="11" fill="#2a1d17"/><circle cx="176" cy="165" r="3" fill="#fff"/><circle cx="220" cy="165" r="3" fill="#fff"/>
+  <circle cx="157" cy="194" r="10" fill="#ff9a8a" opacity=".5"/><circle cx="233" cy="194" r="10" fill="#ff9a8a" opacity=".5"/><path d="M177 196Q195 216 213 196Z" fill="#8a2b2b"/>
+  <path d="M936 182C928 122 960 98 1005 98S1082 122 1075 182C1078 238 1066 270 1052 302H958C944 270 932 238 936 182Z" fill="#8a4b2a"/>
+  <path d="M890 305C896 250 942 228 1005 228S1114 250 1120 305Z" fill="#c8373a"/><path d="M960 234Q1005 254 1050 234" fill="none" stroke="#a52a2d" stroke-width="6"/>
+  <circle cx="1005" cy="170" r="60" fill="#f7cba6"/>
+  <path d="M948 164C952 132 978 120 1005 122 1036 120 1058 136 1062 164 1040 146 1020 144 1005 150 988 144 966 148 948 164Z" fill="#8a4b2a"/>
+  <path d="M944 136C956 78 1024 56 1068 96 1088 114 1098 142 1106 172L1070 132C1036 118 976 120 944 136Z" fill="#d4342f"/>
+  <path d="M938 146C972 116 1036 112 1072 136L1068 158C1032 136 976 140 942 166Z" fill="#fff"/><circle cx="1108" cy="176" r="15" fill="#fff"/>
+  <ellipse cx="983" cy="176" rx="8" ry="11" fill="#2a1d17"/><ellipse cx="1027" cy="176" rx="8" ry="11" fill="#2a1d17"/><circle cx="986" cy="171" r="3" fill="#fff"/><circle cx="1030" cy="171" r="3" fill="#fff"/>
+  <circle cx="967" cy="198" r="10" fill="#ff9a8a" opacity=".5"/><circle cx="1043" cy="198" r="10" fill="#ff9a8a" opacity=".5"/><path d="M990 202Q1005 214 1020 202" fill="none" stroke="#8a2b2b" stroke-width="4" stroke-linecap="round"/>
 </g>
-<g id="w2kabel" fill="none" stroke-linecap="butt" stroke-linejoin="round" pointer-events="none">
-  ${Object.values(KABEL).map((d) => `<path d="${d}" stroke="#a85f2a" stroke-width="17"/><path d="${d}" stroke="#d08a4f" stroke-width="11"/>`).join('')}
+<!-- Tisch, Papier, Bastelsachen -->
+<rect x="-900" y="290" width="3000" height="800" fill="#c98b55"/><rect x="-900" y="290" width="3000" height="10" fill="#dba06a"/>
+<path d="M-900 396H2100M-900 506H2100M-900 616H2100" stroke="#b37744" stroke-width="3"/>
+<g pointer-events="none">
+  <ellipse cx="125" cy="302" rx="25" ry="13" fill="#f7cba6"/><ellipse cx="265" cy="302" rx="25" ry="13" fill="#f7cba6"/>
+  <ellipse cx="940" cy="302" rx="25" ry="13" fill="#f7cba6"/><ellipse cx="1072" cy="302" rx="25" ry="13" fill="#f7cba6"/>
+  <ellipse cx="100" cy="528" rx="74" ry="40" fill="#a85a24"/><ellipse cx="100" cy="514" rx="74" ry="40" fill="#e39a5c"/><ellipse cx="100" cy="514" rx="36" ry="19" fill="#c98b55"/>
+  <path d="M168 526Q200 540 236 532" fill="none" stroke="#e39a5c" stroke-width="13"/>
+  <g transform="translate(176 574) rotate(-18)"><path d="M14 -6L104 -20M14 6L104 20" stroke="#b8c2cf" stroke-width="9" stroke-linecap="round"/><circle cx="-8" cy="-14" r="15" fill="none" stroke="#d4342f" stroke-width="8"/><circle cx="-8" cy="14" r="15" fill="none" stroke="#d4342f" stroke-width="8"/></g>
+  <g transform="translate(1078 452) rotate(-12)"><rect x="-74" y="-52" width="148" height="104" rx="6" fill="#fff" stroke="#e2d8c6" stroke-width="2"/><polygon points="${stern6(0, 2, 36, 15)}" fill="none" stroke="#f0b429" stroke-width="4" stroke-linejoin="round"/></g>
+  <g transform="translate(1104 550) rotate(-6)"><rect x="-74" y="-52" width="148" height="104" rx="6" fill="#fff" stroke="#e2d8c6" stroke-width="2"/><polygon points="${stern6(0, 2, 34, 14)}" fill="#e0473f"/></g>
+  <path d="M300 302L900 302L958 592L242 592Z" fill="#fbf8f1" stroke="#e2d8c6" stroke-width="2"/>
+  ${[[306, 310, -35], [894, 310, 35], [250, 584, 35], [950, 584, -35]].map(([x, y, w]) => `<rect x="-36" y="-12" width="72" height="24" fill="#f3d36b" opacity=".85" transform="translate(${x} ${y}) rotate(${w})"/>`).join('')}
 </g>
-<g class="klick" id="w2band" tabindex="0" role="button" aria-label="Kupferband: Erklärung">
-  ${Object.values(KABEL).map((d) => `<path d="${d}" fill="none" stroke="transparent" stroke-width="36"/>`).join('')}
+<!-- Kupferband -->
+<g fill="none" stroke-linejoin="round" pointer-events="none">${BAHNEN6.map((d) => band6(d)).join('')}</g>
+<circle id="w6schein" cx="950" cy="445" r="128" fill="url(#w6glow)" opacity="0" pointer-events="none"/>
+<g id="w6punkte" pointer-events="none"></g>
+<!-- Batterie mit zwei getrennten Kontakten: Minus-Fläche unten, Plus-Lasche oben -->
+<g class="klick" id="w6batt" tabindex="0" role="button" aria-label="Batterie: Was ist Spannung?">
+  <rect class="treffer" x="262" y="378" width="160" height="152" rx="18"/>
+  ${band6('M340 506V476')}<rect x="292" y="440" width="96" height="74" rx="6" fill="#b4642c"/><rect x="296" y="444" width="88" height="66" rx="4" fill="#e39a5c"/>
+  <ellipse cx="340" cy="454" rx="60" ry="40" fill="#7d8799"/>
+  <ellipse cx="340" cy="440" rx="60" ry="40" fill="#dfe4ec" stroke="#9aa3b5" stroke-width="3"/><ellipse cx="340" cy="442" rx="45" ry="29" fill="#eef1f5"/>
+  <text x="340" y="468" text-anchor="middle" font-size="40" font-weight="900" fill="#1b2745">+</text>
+  ${band6('M340 394V424', 'round')}
+  <circle cx="270" cy="512" r="15" fill="#1b2745"/><text x="270" y="521" text-anchor="middle" font-size="28" font-weight="900" fill="#fff">−</text>
+  ${tag6('w6tagBatt')}
 </g>
-<g class="klick" id="w2batt" tabindex="0" role="button" aria-label="Knopfzelle: Erklärung">
-  <rect class="treffer" x="82" y="250" width="236" height="164" rx="16"/>
-  <circle cx="150" cy="330" r="62" fill="#b8c2cf" stroke="#6b7690" stroke-width="4"/><circle cx="150" cy="330" r="50" fill="#e3e8ef"/>
-  <path d="M150 300v40M130 320h40" stroke="#1b2745" stroke-width="8" stroke-linecap="round"/>
-  <text id="w2battVolt" x="150" y="372" text-anchor="middle" font-size="19" font-weight="900" fill="#4a5a80"></text>
-  <text x="182" y="266" font-size="30" font-weight="900" fill="#d4463f">+</text><text x="182" y="414" font-size="34" font-weight="900" fill="#1b2745">−</text>
-  <text x="226" y="316" font-size="20" font-weight="800" fill="#4a5a80">Knopfzelle</text>
-  <g id="w2battAnz"></g>
-  <text id="w2battText" x="268" y="364" font-size="18" font-weight="800" fill="#4a5a80"></text>
+<!-- Schalter -->
+<g class="klick" id="w6schalter" tabindex="0" role="button" aria-pressed="false" aria-label="Schalter">
+  <rect class="treffer" x="500" y="290" width="200" height="176" rx="20"/>
+  <rect x="515" y="308" width="170" height="90" rx="24" fill="#8d97a8"/>
+  <rect x="515" y="300" width="170" height="90" rx="24" fill="#e3e8ef" stroke="#8d9bb5" stroke-width="3"/>
+  <rect id="w6bahn" x="535" y="320" width="130" height="50" rx="25"/>
+  <text id="w6schalterWort" y="353" text-anchor="middle" font-size="20" font-weight="900"></text>
+  <g id="w6knauf"><circle cx="560" cy="345" r="21" fill="#fff" stroke="#8d9bb5" stroke-width="3"/><path d="M560 334v9M552 339a10 10 0 1 0 16 0" fill="none" stroke-width="3.5" stroke-linecap="round" class="knaufzeichen"/></g>
+  ${tag6('w6tagSchalter')}
 </g>
-<g class="klick" id="w2schalter" tabindex="0" role="button" aria-label="Schalter öffnen oder schließen">
-  <rect class="treffer" x="300" y="66" width="164" height="110" rx="16"/>
-  <rect x="316" y="150" width="132" height="16" rx="6" fill="#c9dcee"/>
-  <circle cx="330" cy="140" r="11" fill="#4a5a80"/><circle cx="430" cy="140" r="11" fill="#4a5a80"/>
-  <g id="w2hebel"><path d="M330 140H432" stroke="#9aa3b5" stroke-width="10" stroke-linecap="round"/><circle cx="418" cy="140" r="10" fill="#d4463f"/></g>
-  <circle cx="330" cy="140" r="6" fill="#fff"/>
-  <text id="w2schalterText" x="380" y="96" text-anchor="middle" font-size="20" font-weight="800" fill="#4a5a80">Schalter</text>
-</g>
-<g class="klick" id="w2widerstand" tabindex="0" role="button" aria-label="Widerstand: Erklärung">
-  <rect class="treffer" x="556" y="96" width="148" height="118" rx="16"/>
-  <path d="M560 140H580M680 140H700" stroke="#9aa3b5" stroke-width="5"/>
-  <rect x="578" y="118" width="104" height="44" rx="20" fill="#e8c99a"/>
-  <g id="w2baender"></g>
-  <text id="w2ohm" x="630" y="200" text-anchor="middle" font-size="20" font-weight="800" fill="#4a5a80">Widerstand</text>
-</g>
-<circle id="w2glow" cx="905" cy="330" r="110" fill="url(#w2g)" opacity="0" pointer-events="none"/>
-<g class="klick" id="w2led" tabindex="0" role="button" aria-label="LED: Erklärung und umdrehen">
-  <rect class="treffer" x="790" y="256" width="164" height="190" rx="16"/>
-  <g id="w2ledform">
-    <path d="M850 270V292L878 318" fill="none" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M850 390V366L878 344" fill="none" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="874" y="304" width="9" height="52" rx="2" fill="#a83228"/>
-    <path id="w2kuppel" d="M882 308H900A22 22 0 0 1 900 352H882Z" fill="#7a2a2a"/>
+<!-- LED mit zwei Beinen zwischen den beiden Bandenden -->
+<g class="klick" id="w6led" tabindex="0" role="button" aria-label="LED">
+  <rect class="treffer" x="842" y="374" width="166" height="144" rx="18"/>
+  <g id="w6strahlen" stroke="#ffc83d" stroke-width="6" stroke-linecap="round" opacity="0">
+    ${[-56, -28, 0, 28, 56].map((w) => { const a = (w * Math.PI) / 180; return `<path d="M${(948 + 44 * Math.cos(a)).toFixed(1)} ${(445 + 44 * Math.sin(a)).toFixed(1)}L${(948 + 62 * Math.cos(a)).toFixed(1)} ${(445 + 62 * Math.sin(a)).toFixed(1)}"/>`; }).join('')}
   </g>
-  <text id="w2bein" x="840" y="300" text-anchor="end" font-size="18" font-weight="800" fill="#4a5a80">langes Bein (+)</text>
-  <text x="912" y="436" text-anchor="middle" font-size="20" font-weight="800" fill="#4a5a80">LED</text>
+  <g id="w6ledform">
+    <path d="M858 410H880Q888 398 896 410L918 428" fill="none" stroke="#9aa3b5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M858 480H896L918 462" fill="none" stroke="#9aa3b5" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="914" y="417" width="13" height="56" rx="3" fill="#a52a22"/>
+    <path id="w6dome" d="M925 421H950A24 24 0 0 1 950 469H925Z" fill="#7a2a2a"/>
+    <path d="M932 430H950" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="w6plus"><circle r="14" fill="#d4463f"/><text y="8" text-anchor="middle" font-size="24" font-weight="900" fill="#fff">+</text></g>
+  <g id="w6minus"><circle r="14" fill="#1b2745"/><text y="8" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">−</text></g>
+  ${tag6('w6tagLed')}
 </g>
-<g class="klick" id="w2pruef" tabindex="0" role="button" aria-label="Prüfstelle: Stoff wählen">
-  <rect class="treffer" x="410" y="466" width="180" height="146" rx="18"/>
-  <rect x="420" y="476" width="160" height="90" rx="18" fill="#fff" stroke="#c9dcee" stroke-width="3" stroke-dasharray="8 6"/>
-  <g id="w2mat"></g>
-  <path d="M430 520h22M548 520h22" stroke="#1b2745" stroke-width="8" stroke-linecap="round"/>
-  <text id="w2matText" x="500" y="598" text-anchor="middle" font-size="19" font-weight="800" fill="#4a5a80">Prüfstelle</text>
+<!-- Widerstand -->
+<g class="klick" id="w6widerstand" tabindex="0" role="button" aria-label="Widerstand">
+  <rect class="treffer" x="400" y="474" width="282" height="104" rx="18"/>
+  <path d="M468 540H492M588 540H612" stroke="#9aa3b5" stroke-width="7" stroke-linecap="round"/>
+  <rect x="490" y="520" width="100" height="40" rx="20" fill="#e8c99a" stroke="#c49a63" stroke-width="2"/>
+  <rect x="510" y="520" width="9" height="40" fill="#7a4a25"/><rect x="527" y="520" width="9" height="40" fill="#1b1b1b"/><rect x="544" y="520" width="9" height="40" fill="#d4463f"/><rect x="562" y="520" width="7" height="40" fill="#c9a227"/>
+  ${tag6('w6tagWid')}
 </g>
-<g id="w2richtung" display="none" pointer-events="none">
-  ${pfeilSpitze(240, 140, 0)}${pfeilSpitze(780, 140, 0)}${pfeilSpitze(850, 205, 90)}${pfeilSpitze(700, 520, 180)}${pfeilSpitze(300, 520, 180)}${pfeilSpitze(150, 455, -90)}
-  <rect x="470" y="16" width="516" height="38" rx="14" fill="#e3eef8"/><text x="728" y="42" text-anchor="middle" font-size="18" font-weight="800" fill="#3d6fb6">Technische Stromrichtung: außen von Plus nach Minus</text>
+<!-- Prüfstelle: zwei Bandenden, dazwischen der Stoff -->
+<g class="klick" id="w6pruef" tabindex="0" role="button" aria-label="Prüfstelle">
+  <rect class="treffer" x="668" y="500" width="144" height="102" rx="18"/>
+  <rect x="680" y="510" width="120" height="60" rx="14" fill="#fff" fill-opacity=".5" stroke="#8fb0cf" stroke-width="3" stroke-dasharray="9 7"/>
+  <g id="w6stoff"></g>
+  ${tag6('w6tagPruef')}
 </g>
-<g id="w2mess" display="none" pointer-events="none">
-  <rect x="716" y="566" width="270" height="52" rx="16" fill="#ffc83d" stroke="#b97700" stroke-width="2.5"/>
-  <text id="w2messText" x="851" y="600" text-anchor="middle" font-size="21" font-weight="900" fill="#1b2745"></text>
-</g>
-<g id="w2punkte" pointer-events="none"></g>
-<g id="w2punkteKurz" pointer-events="none"></g>
 </svg>`;
+/* Namensschild im Bild: Breite nach dem Text */
+function schild6(g, text, { x, y, anker = 'mitte', balken = -1 }) {
+  const t = $('text', g), r = $('rect', g), bk = $('.balken6', g);
+  t.textContent = text;
+  t.setAttribute('x', 0); t.setAttribute('y', y + 7);
+  const w = t.getComputedTextLength(), gesamt = w + 28 + (balken >= 0 ? 50 : 0);
+  const x0 = anker === 'start' ? x : anker === 'ende' ? x - gesamt : x - gesamt / 2;
+  t.setAttribute('x', (x0 + 14).toFixed(1));
+  Object.entries({ x: x0.toFixed(1), y: y - 18, width: gesamt.toFixed(1), height: 36, rx: 18 }).forEach(([k, v]) => r.setAttribute(k, v));
+  bk.replaceChildren(...(balken >= 0 ? [0, 1, 2].map((i) => s('rect', { x: (x0 + 26 + w + i * 13).toFixed(1), y: y + 9 - (8 + i * 6), width: 9, height: 8 + i * 6, rx: 2, fill: i <= balken ? '#b4642c' : '#e3e8ef', stroke: '#b4642c', 'stroke-width': 1.5 })) : []));
+}
+const BILD_KURZ6 = `<svg viewBox="0 0 320 170" aria-hidden="true">
+  <defs><radialGradient id="w6heissK"><stop offset="0" stop-color="#ff7a2e" stop-opacity=".7"/><stop offset="1" stop-color="#ff7a2e" stop-opacity="0"/></radialGradient></defs>
+  <rect width="320" height="170" rx="14" fill="#fbf8f1"/>
+  <circle cx="140" cy="96" r="96" fill="url(#w6heissK)"/>
+  <rect x="90" y="88" width="100" height="62" rx="6" fill="#b4642c"/><rect x="94" y="92" width="92" height="54" rx="4" fill="#e39a5c"/>
+  <ellipse cx="140" cy="100" rx="60" ry="38" fill="#7d8799"/><ellipse cx="140" cy="88" rx="60" ry="38" fill="#dfe4ec" stroke="#9aa3b5" stroke-width="3"/>
+  <text x="140" y="108" text-anchor="middle" font-size="38" font-weight="900" fill="#1b2745">+</text>
+  <path d="M140 66C146 24 252 18 254 82 256 132 222 146 186 144" fill="none" stroke="#7d8799" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="74" cy="146" r="14" fill="#1b2745"/><text x="74" y="155" text-anchor="middle" font-size="26" font-weight="900" fill="#fff">−</text>
+  <path d="M52 52q-9-13 0-26M80 40q-9-13 0-26M196 44q-9-13 0-26" fill="none" stroke="#d4463f" stroke-width="4" stroke-linecap="round"/>
+  <path d="M286 12L314 62H258Z" fill="#ffc83d" stroke="#b97700" stroke-width="3" stroke-linejoin="round"/><text x="286" y="56" text-anchor="middle" font-size="30" font-weight="900" fill="#1b2745">!</text>
+</svg>`;
+
 function weltLabor(main) {
   const st = W2;
-  const { buehne, svg, status, steuer, links, rechts, welt } = geruest(main, { cls: 'w2', svg: SZENE_LABOR, ar: 1000 / 640 });
-  welt.style.setProperty('--rand', '310px');
-  const k = strecke(KREIS), kk = strecke(KURZ);
-  const N = 30, NK = 14, punkte = [], kurzPunkte = [];
-  for (let i = 0; i < N; i++) { const c = s('circle', { r: 6.5, fill: '#ffc83d', stroke: '#fff', 'stroke-width': 2 }); $('#w2punkte', svg).append(c); punkte.push(c); }
-  for (let i = 0; i < NK; i++) { const c = s('circle', { r: 6.5, fill: '#ff7a2e', stroke: '#fff', 'stroke-width': 2 }); $('#w2punkteKurz', svg).append(c); kurzPunkte.push(c); }
-  let versatz = 0, versatzKurz = 0, offen = null, offenPos = null, offenSeite = 'oben';
-  const lege = (liste, kreis, v) => liste.forEach((p, i) => { const [x, y] = punktAuf(kreis, v + (i * kreis.gesamt) / liste.length); p.setAttribute('cx', x.toFixed(1)); p.setAttribute('cy', y.toFixed(1)); });
-  schleife((dt) => {
-    const z = laborZustand();
-    if (z.fliesst) versatz += dt * (20 + z.I * 1000 * 9);       // Tempo wächst mit der Stromstärke
-    if (z.kurz) versatzKurz += dt * 420;
-    lege(punkte, k, versatz);
-    if (z.kurz) lege(kurzPunkte, kk, versatzKurz);
-  });
-  lege(punkte, k, 0);
+  const { kap, bild, svg, pille, aktionen } = kapitelGeruest(main, { cls: 'lab6', svg: SZENE_LABOR() });
+  /* Lichtpunkte nur bei geschlossenem, leitendem Kreis */
+  const weg = strecke(WEG6), N = 24, punkte = [];
+  for (let i = 0; i < N; i++) { const c = s('circle', { r: 6.5, fill: '#ffe066', stroke: '#fff', 'stroke-width': 2 }); $('#w6punkte', svg).append(c); punkte.push(c); }
+  let versatz = 0;
+  const lege = () => punkte.forEach((p, i) => { const [x, y] = punktAuf(weg, versatz + (i * weg.gesamt) / N); p.setAttribute('cx', x.toFixed(1)); p.setAttribute('cy', y.toFixed(1)); });
+  schleife((dt) => { const k = kreis6(st); if (!k.an) return; versatz += dt * (40 + 90 * k.hell); lege(); });
+  lege();
 
+  const segAus = h('button', { type: 'button', onclick: () => schalterSetzen(false) }, icoEl('power'), h('span', {}, 'Aus'));
+  const segAn = h('button', { type: 'button', onclick: () => schalterSetzen(true) }, icoEl('power'), h('span', {}, 'An'));
   function zeichnen() {
-    const z = laborZustand(), w = WIDERSTAENDE[st.r], b = BATT[st.batt];
-    $('#w2hebel', svg).setAttribute('transform', st.schalter ? '' : 'rotate(-32 330 140)');
-    $('#w2schalterText', svg).textContent = st.schalter ? 'Schalter zu' : 'Schalter offen';
-    $('#w2baender', svg).replaceChildren(...w.baender.map((c, i) => s('rect', { x: 596 + i * 18, y: 118, width: 10, height: 44, fill: c })), s('rect', { x: 656, y: 118, width: 8, height: 44, fill: '#c9a227' }));
-    $('#w2ohm', svg).textContent = st.zahlen ? `Widerstand ${w.text}` : `Widerstand: ${w.wort}`;
-    $('#w2ledform', svg).setAttribute('transform', st.ledUm ? 'translate(0 660) scale(1 -1)' : '');
-    $('#w2bein', svg).setAttribute('y', st.ledUm ? 372 : 300);
-    $('#w2battVolt', svg).textContent = st.zahlen ? `${zahl(b.u, 1)} V` : '';
-    $('#w2battText', svg).textContent = b.name;
-    $('#w2battAnz', svg).replaceChildren(...[0, 1, 2].map((i) => s('rect', { x: 228 + i * 12, y: 336, width: 9, height: 30, rx: 2, fill: i < b.balken ? b.farbe : '#dfe6ef', stroke: b.farbe, 'stroke-width': 1.5 })));
-    $('#w2mat', svg).innerHTML = STOFFE[st.stoff].bild;
-    $('#w2matText', svg).textContent = 'Prüfstelle: ' + STOFFE[st.stoff].name;
-    const hell = z.fliesst ? z.hell : 0;
-    $('#w2glow', svg).setAttribute('opacity', hell.toFixed(2));
-    $('#w2kuppel', svg).setAttribute('fill', `rgb(${Math.round(122 + 133 * hell)},${Math.round(42 + 70 * hell)},${Math.round(42 + 40 * hell)})`);
-    for (const p of punkte) p.setAttribute('opacity', z.fliesst ? '1' : '.3');
-    $('#w2punkteKurz', svg).setAttribute('display', z.kurz ? 'inline' : 'none');
-    $('#w2kurz', svg).setAttribute('display', st.kurz ? 'inline' : 'none');
-    $('#w2hitze', svg).setAttribute('opacity', st.kurz ? 1 : 0);
-    $('#w2hitze', svg).classList.toggle('heiss', st.kurz);
-    $('#w2richtung', svg).setAttribute('display', st.richtung ? 'inline' : 'none');
-    $('#w2mess', svg).setAttribute('display', st.zahlen ? 'inline' : 'none');
-    $('#w2messText', svg).textContent = z.kurz ? 'Strom: sehr groß!' : `Strom: ${z.fliesst ? zahl(z.I * 1000, 1) : '0'} mA`;
+    const k = kreis6(st), stufe = STUFEN6[st.r], stoff = STOFFE6[st.stoff];
+    kap.classList.toggle('an6', st.schalter);
+    const wort = $('#w6schalterWort', svg);
+    wort.textContent = st.schalter ? 'AN' : 'AUS';
+    wort.setAttribute('x', st.schalter ? 584 : 620);
+    $('#w6schalter', svg).setAttribute('aria-pressed', String(st.schalter));
+    $('#w6schalter', svg).setAttribute('aria-label', `Schalter: ${st.schalter ? 'an' : 'aus'}. Antippen schaltet ${st.schalter ? 'aus' : 'an'}.`);
+    segAus.setAttribute('aria-pressed', String(!st.schalter)); segAn.setAttribute('aria-pressed', String(st.schalter));
+    $('#w6ledform', svg).setAttribute('transform', st.ledUm ? 'translate(0 890) scale(1 -1)' : '');
+    $('#w6plus', svg).setAttribute('transform', `translate(878 ${st.ledUm ? 506 : 384})`);
+    $('#w6minus', svg).setAttribute('transform', `translate(878 ${st.ledUm ? 384 : 506})`);
+    const hl = k.hell;
+    $('#w6dome', svg).setAttribute('fill', `rgb(${Math.round(122 + 133 * hl)},${Math.round(42 + 46 * hl)},${Math.round(42 + 22 * hl)})`);
+    $('#w6schein', svg).setAttribute('opacity', hl.toFixed(2));
+    $('#w6strahlen', svg).setAttribute('opacity', hl.toFixed(2));
+    $('#w6stoff', svg).innerHTML = stoff.bild;
+    $('#w6punkte', svg).style.display = k.an ? '' : 'none';
+    schild6($('#w6tagSchalter', svg), st.schalter ? 'Schalter: an' : 'Schalter: aus', { x: 600, y: 428 });
+    schild6($('#w6tagBatt', svg), 'Batterie', { x: 256, y: 420, anker: 'ende' });
+    schild6($('#w6tagLed', svg), 'LED', { x: 836, y: 445, anker: 'ende' });
+    schild6($('#w6tagWid', svg), 'Widerstand: ' + stufe.wort, { x: 540, y: 496, balken: st.r });
+    schild6($('#w6tagPruef', svg), 'Prüfstelle: ' + stoff.name, { x: 740, y: 580 });
+    $('#w6led', svg).setAttribute('aria-label', `LED: ${st.ledUm ? 'falsch herum' : 'richtig herum'}, ${k.an ? 'leuchtet ' + stufe.led : 'dunkel'}`);
+    $('#w6widerstand', svg).setAttribute('aria-label', `Widerstand: ${stufe.wort}`);
+    $('#w6pruef', svg).setAttribute('aria-label', `Prüfstelle: ${stoff.name}`);
   }
+  function hinweis(vorweg, sprechen) {
+    const l = lage6(st);
+    hinweisSetzen(pille, { ...l, sprechen: [vorweg, l.sprechen || l.zeigen].filter(Boolean).join(' ') }, sprechen);
+  }
+  /* Jede Änderung wirkt sofort im Bild; ein offenes Detail zeigt den neuen Zustand */
+  function aendern(fn, vorweg) {
+    fn();
+    st.begonnen = true;
+    zeichnen();
+    hinweis(vorweg, true);
+    const d = bild.querySelector('.detail');
+    if (d && d._neu) d._neu();
+  }
+  function schalterSetzen(an) { aendern(() => { st.schalter = an; }, an ? 'Schalter an.' : ''); }
+  const ausschnitt = (id) => svgAusschnitt($('#' + id, svg), 10);
+  function ledZeigen() {
+    const knopf = h('button', { class: 'knopf an', type: 'button', onclick: () => aendern(() => { st.ledUm = !st.ledUm; }, 'Die LED ist umgedreht.') }, icoEl('drehen'), h('span', {}, 'LED drehen'));
+    const d = detailZeigen(bild, { titel: 'LED', seite: 'links', bildEl: ausschnitt('w6led'),
+      text: 'Eine LED ist eine kleine Leuchte. Sie lässt Strom vor allem in einer Richtung durch. Deshalb müssen Plus und Minus richtig angeschlossen sein.',
+      info: 'Das lange Bein gehört meist zu Plus, das kurze zu Minus. Beim echten Bauteil nachsehen!', extra: knopf });
+    d._neu = () => $('.detail-bild', d).replaceChildren(ausschnitt('w6led'));
+  }
+  function widerstandZeigen() {
+    const kleiner = h('button', { class: 'knopf', type: 'button', onclick: () => aendern(() => { st.r = Math.max(0, st.r - 1); }, `Widerstand ${STUFEN6[Math.max(0, st.r - 1)].wort}.`) }, h('span', { class: 'zeichen6' }, '−'), h('span', {}, 'kleiner'));
+    const groesser = h('button', { class: 'knopf', type: 'button', onclick: () => aendern(() => { st.r = Math.min(2, st.r + 1); }, `Widerstand ${STUFEN6[Math.min(2, st.r + 1)].wort}.`) }, h('span', { class: 'zeichen6' }, '+'), h('span', {}, 'größer'));
+    const d = detailZeigen(bild, { titel: 'Widerstand', seite: 'links', bildEl: ausschnitt('w6widerstand'),
+      text: 'Der Widerstand begrenzt den Strom. Bei größerem Widerstand leuchtet die LED in unserem Modell schwächer.',
+      modell: 'Welcher Widerstand in die echte Karte kommt, prüfen wir beim Probebau.', extra: h('div', { class: 'stufe6' }, kleiner, groesser) });
+    d._neu = () => { kleiner.disabled = st.r === 0; groesser.disabled = st.r === STUFEN6.length - 1; $('.detail-bild', d).replaceChildren(ausschnitt('w6widerstand')); };
+    d._neu();
+  }
+  function pruefZeigen() {
+    const knoepfe = Object.entries(STOFFE6).map(([id, x]) => h('button', { class: 'knopf', type: 'button', 'data-wahl': id, onclick: () => aendern(() => { st.stoff = id; }, `Prüfstelle: ${x.name}.`) },
+      h('span', { class: 'mini6', html: `<svg viewBox="684 514 112 52" aria-hidden="true">${x.bild}</svg>` }), h('span', {}, x.name)));
+    const d = detailZeigen(bild, { titel: 'Prüfstelle: Was leitet?', seite: 'links',
+      text: 'Kupfer, Aluminium und viele andere Metalle leiten Strom. Papier und Kunststoff leiten unter normalen trockenen Bedingungen kaum Strom.',
+      extra: h('div', { class: 'wahl6' }, knoepfe) });
+    d._neu = () => knoepfe.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wahl === st.stoff)));
+    d._neu();
+  }
+  function batterieZeigen() {
+    spannungZeigen(bild, 'links', { titel: 'Die Batterie', vorne: [
+      { bildEl: ausschnitt('w6batt'), chips: [chip('knopfzelle', 'Plus oben, Minus unten', 'gelb')],
+        text: 'Die Batterie liefert die Spannung. Wenn sie leer ist, kann unsere LED nicht mehr richtig leuchten.',
+        warn: 'Knopfzellen setzen nur Erwachsene ein. Gut sichern und beschädigte Knopfzellen sofort entfernen.' },
+      { bildEl: bildAus(BILD_KURZ6), chips: [chip('kurzschluss', 'Kurzschluss', 'rot')],
+        text: 'Wenn Plus und Minus direkt verbunden sind, kann die Batterie heiß werden.', warn: 'Das ist nur ein Bild. Wir probieren es nicht aus.' }] });
+  }
+  tippbar($('#w6schalter', svg), () => schalterSetzen(!st.schalter));
+  tippbar($('#w6led', svg), ledZeigen);
+  tippbar($('#w6widerstand', svg), widerstandZeigen);
+  tippbar($('#w6pruef', svg), pruefZeigen);
+  tippbar($('#w6batt', svg), batterieZeigen);
+  svg.addEventListener('click', (e) => { if (!e.target.closest('.klick')) detailSchliessen(bild); });
+  lauschen(document, 'keydown', (e) => { if (e.key === 'Escape') detailSchliessen(bild); });
 
-  function statusZeichnen() {
-    const z = laborZustand(), w = WIDERSTAENDE[st.r], stoff = STOFFE[st.stoff];
-    const CHECK = [['kreis', 'Kreis geschlossen'], ['leitet', 'alles leitet'], ['richtig', 'LED richtig herum'], ['spannung', 'genug Spannung']];
-    const checks = h('div', { class: 'checks' }, CHECK.map(([id, t]) => h('span', { class: 'check' + (z.checks[id] ? '' : ' nein') }, icoEl(z.checks[id] ? 'ja' : 'nein'), t)));
-    let zahlen = null;
-    if (st.zahlen) {
-      const strom = z.kurz ? 'sehr groß' : z.fliesst ? `etwa ${zahl(z.I * 1000, 1)} mA` : '0 mA';
-      zahlen = h('p', { class: 'hinweis gelb' }, h('b', {}, 'Modellwerte (Beispiele): '), `Knopfzelle ${zahl(BATT[st.batt].u, 1)} V · LED braucht etwa ${zahl(LED_U, 1)} V · Widerstand ${w.text} · Strom ${strom}`);
-    }
-    if (z.kurz) {
-      statusSetzen(status, { ico: 'warnung', titel: 'Kurzschluss! (nur simuliert)', badge: h('span', { class: 'badge rot' }, 'Gefahr'),
-        text: 'Der Draht verbindet Plus und Minus direkt. Der Strom nimmt diesen bequemen Weg und fließt nicht mehr durch die LED. Dabei fließt sehr viel Strom: Draht und Batterie werden heiß, die Batterie ist schnell leer. Probiert das nie mit echten Batterien aus!',
-        mehr: [checks, zahlen] });
-      return;
-    }
-    if (z.fliesst) {
-      let t = `Der Kreis ist geschlossen. Alles leitet, die LED steckt richtig herum und die Batterie hat genug Kraft. Der Widerstand ist ${w.wort}: Je größer der Widerstand, desto weniger Strom fließt und desto dunkler leuchtet die LED.`;
-      if (st.batt === 'schwach') t += ' Die Batterie ist schwach, darum leuchtet die LED nur schwach.';
-      if (st.stoff !== 'kupfer') t += ` An der Prüfstelle liegt ${stoff.name}: Das ist Metall und leitet auch.`;
-      statusSetzen(status, { ico: 'heller', titel: 'Die LED leuchtet!', text: t, mehr: [checks, zahlen] });
-      return;
-    }
-    const gruende = {
-      kreis: 'Der Schalter ist offen. Der Kreis hat eine Lücke, darum fließt nirgends Strom, auch nicht vor dem Schalter.',
-      leitet: st.stoff === 'klebeband' ? 'Normales Klebeband leitet nicht, es ist aus Kunststoff. Darum nehmen wir für die Karte Kupferband: Es klebt und leitet.'
-        : st.stoff === 'luecke' ? 'An der Prüfstelle ist nur Luft. Luft lässt den Strom hier nicht durch, der Kreis hat eine Lücke.'
-          : `${stoff.name} lässt den Strom nicht durch. Der Kreis ist an der Prüfstelle unterbrochen.`,
-      richtig: 'Die LED steckt falsch herum. Sie lässt den Strom nur in eine Richtung durch: Das lange Bein gehört zum Plus der Batterie.',
-      spannung: 'Die Batterie ist leer. Sie hat nicht mehr genug Kraft (Spannung), damit die LED leuchtet.',
-    };
-    statusSetzen(status, { ico: 'led', titel: 'Die LED bleibt dunkel', text: gruende[z.grund], mehr: [checks, zahlen] });
-  }
-
-  function regler() {
-    const minus = aktion('−', () => { st.r--; aenderung(); }, { cls: 'mitte' });
-    const plus = aktion('+', () => { st.r++; aenderung(); }, { cls: 'mitte' });
-    minus.disabled = st.r === 0; plus.disabled = st.r === WIDERSTAENDE.length - 1;
-    minus.setAttribute('aria-label', 'Widerstand kleiner'); plus.setAttribute('aria-label', 'Widerstand größer');
-    const w = WIDERSTAENDE[st.r];
-    return h('div', { class: 'regler' }, minus,
-      h('div', { class: 'regler-wert' }, h('b', {}, w.wort + (st.zahlen ? ` · ${w.text}` : '')),
-        h('div', { class: 'regler-balken', 'aria-hidden': 'true' }, WIDERSTAENDE.map((_, i) => h('i', { class: i <= st.r ? 'an' : '' })))), plus);
-  }
-  const stoffKnopf = (id) => h('button', { class: `knopf senkrecht ${st.stoff === id ? 'an' : ''}`, type: 'button', 'aria-pressed': String(st.stoff === id), onclick: () => { st.stoff = id; aenderung(); } },
-    h('span', { class: 'ico', html: `<svg viewBox="440 496 120 50" style="width:3.2em;height:1.35em" aria-hidden="true">${STOFFE[id].bild}</svg>` }), h('span', {}, id === 'luecke' ? 'nichts' : STOFFE[id].name));
-  const battKnoepfe = () => Object.entries(BATT).map(([id, b]) => wahlKnopf(b.name, st.batt === id, () => { st.batt = id; aenderung(); }, { cls: 'mitte' }));
-  function steuerZeichnen() {
-    steuer.replaceChildren(
-      gruppe('Ausprobieren', raster(2,
-        umschalter('Schalter', st.schalter, () => { st.schalter = !st.schalter; aenderung(); }, { ico: 'schalter', wortAn: 'zu', wortAus: 'offen' }),
-        aktion('LED umdrehen', () => { st.ledUm = !st.ledUm; aenderung(); }, { ico: 'drehen' }))),
-      gruppe('Widerstand', regler()),
-      gruppe('Prüfstelle: Was leitet?', raster(4, Object.keys(STOFFE).map(stoffKnopf))),
-      gruppe('Batterie (Modell)', raster(3, battKnoepfe())),
-      gruppe('Fehler ausprobieren', umschalter('Kurzschluss (simuliert)', st.kurz, () => { st.kurz = !st.kurz; aenderung(); }, { ico: 'kurzschluss', warn: true })),
-      gruppe('Anzeigen', raster(2,
-        umschalter('Zahlen', st.zahlen, () => { st.zahlen = !st.zahlen; aenderung(); }, { ico: 'messgeraet' }),
-        umschalter('Richtung', st.richtung, () => { st.richtung = !st.richtung; aenderung(); }, { ico: 'pfeil' }))),
-      zuruecksetzen(() => { W2 = neuW2(); zeige(); }));
-  }
-  /* Erklärungen direkt am angetippten Bauteil */
-  const BLASEN = {
-    batt: () => [h('h3', {}, icoEl('knopfzelle'), 'Knopfzelle'),
-      text('So eine Batterie steckt auch in der Weihnachtskarte. Sie hat einen Plus-Pol und einen Minus-Pol und treibt den Strom durch den Kreis. Im Modell hat sie 3 Volt.'),
-      h('p', { class: 'hinweis warm' }, 'Knopfzellen sind gefährlich, wenn man sie verschluckt. Nur mit Erwachsenen benutzen!'),
-      raster(3, battKnoepfe())],
-    led: () => [h('h3', {}, icoEl('led'), 'LED'),
-      text('LED heißt Leuchtdiode. Sie lässt den Strom nur in eine Richtung durch, wie eine Einbahnstraße. Das lange Bein gehört zum Plus. Und sie braucht genug Spannung, sonst bleibt sie dunkel.'),
-      aktion('LED umdrehen', () => { st.ledUm = !st.ledUm; aenderung(); }, { ico: 'drehen', cls: 'an' })],
-    band: () => [h('h3', {}, icoEl('kupferband'), 'Kupferband'),
-      text('Die Leitungen sind aus Kupferband: ein dünner Streifen Kupfer mit Klebeschicht. Kupfer ist ein Metall und leitet den Strom sehr gut. Normales Klebeband ist aus Kunststoff und leitet nicht.'),
-      aktion('Klebeband an der Prüfstelle testen', () => { st.stoff = 'klebeband'; aenderung(); }, { ico: 'klebeband' })],
-    widerstand: () => [h('h3', {}, icoEl('widerstand'), 'Widerstand'),
-      text('Der Widerstand bremst den Strom. Je größer der Widerstand, desto weniger Strom fließt und desto dunkler leuchtet die LED. Ein passender Widerstand schützt die LED vor zu viel Strom.'),
-      regler()],
-    pruef: () => [h('h3', {}, icoEl('lupe'), 'Prüfstelle'),
-      text('Was lässt den Strom durch? Legt etwas zwischen die beiden Klemmen.'),
-      raster(4, Object.keys(STOFFE).map(stoffKnopf))],
-  };
-  function blase(art, pos, seite = 'oben') {
-    offen = art; offenPos = pos; offenSeite = seite;
-    const b = blaseZeigen(buehne, svg, pos, BLASEN[art](), seite);
-    b.querySelector('.zu').addEventListener('click', () => { offen = null; });
-  }
-  function aenderung() {
-    zeichnen(); statusZeichnen(); steuerZeichnen();
-    if (offen) blase(offen, offenPos, offenSeite);
-  }
-  tippbar($('#w2schalter', svg), () => { st.schalter = !st.schalter; aenderung(); });
-  tippbar($('#w2batt', svg), () => blase('batt', [322, 330], 'rechts'));
-  tippbar($('#w2led', svg), () => blase('led', [800, 330], 'links'));
-  tippbar($('#w2widerstand', svg), () => blase('widerstand', [630, 112]));
-  tippbar($('#w2pruef', svg), () => blase('pruef', [500, 470]));
-  tippbar($('#w2band', svg), (e) => { const p = e && e.clientX ? svgPunkt(svg, e) : { x: 500, y: 140 }; blase('band', [p.x, p.y - 10]); });
-  svg.addEventListener('click', (e) => { if (!e.target.closest('.klick')) { offen = null; blaseSchliessen(buehne); } });
-  links.append(
-    mehr('Was bedeuten V, Ω und mA?',
-      'Volt (V) sagt, wie stark die Batterie den Strom antreibt. Das nennt man Spannung.',
-      'Ohm (Ω) sagt, wie stark ein Widerstand bremst. Milliampere (mA) sagt, wie viel Strom fließt.',
-      'Mit „Zahlen“ im Steuerpult blendet ihr die Werte ein. Es sind Beispielwerte aus dem Modell.'),
-    mehr('In welche Richtung fließt der Strom?',
-      'Man hat festgelegt: Außen im Kreis fließt der Strom von Plus nach Minus. Das heißt technische Stromrichtung. Die winzigen Teilchen im Draht, die Elektronen, wandern in Wirklichkeit andersherum und sehr langsam.',
-      'Wichtig: Der Strom fließt überall im Kreis gleichzeitig. Er wird in der LED nicht verbraucht, sondern fließt zur Batterie zurück. Die LED wandelt Energie in Licht um.'),
-    mehr('Was ist eine LED?',
-      'LED heißt Leuchtdiode. Eine Diode ist wie eine Einbahnstraße für den Strom. Das lange Bein heißt Anode und gehört zum Plus.',
-      'Eine LED braucht eine Mindest-Spannung. Zu viel Strom kann sie kaputt machen. Ein Widerstand begrenzt den Strom.'),
-    mehr('Was ist ein Kurzschluss?',
-      'Bei einem Kurzschluss sind Plus und Minus direkt verbunden, ohne LED oder Lampe dazwischen. Dann fließt sehr viel Strom. Drähte und Batterie werden heiß, die Batterie wird schnell leer.',
-      'An der Steckdose oder mit großen Batterien kann ein Kurzschluss einen Brand auslösen. Darum probieren wir ihn nur hier in der Simulation aus.'),
-    modellKarte('Vereinfachtes Modell wie in der Weihnachtskarte: eine Knopfzelle mit 3 Volt, eine rote LED und ein Widerstand. Die Zahlen sind Beispielwerte, echte Bauteile verhalten sich etwas anders. Welcher Widerstand in die echte Karte kommt, legen wir beim Probebau fest.'));
-  rechts.append(impulse(['Warum muss der Stromkreis geschlossen sein?', 'Was passiert, wenn wir die LED umdrehen?', 'Warum nehmen wir Kupferband und kein normales Klebeband?', 'Was verändert der Widerstand?']));
-  zeichnen(); statusZeichnen(); steuerZeichnen();
+  const schalter = h('div', { class: 'schalter6', role: 'group', 'aria-label': 'Schalter' }, segAus, segAn);
+  const zurueck = h('button', { class: 'knopf klein-symbol', type: 'button', title: 'Alles wie am Anfang', onclick: () => { W2 = neuW2(); zeige(); } }, icoEl('nochmal'), h('span', {}, 'Zurücksetzen'));
+  aktionen.append(schalter, zurueck);
+  zeichnen();
+  hinweis('', false);
+  sage(SPRACHE.text);
 }
 
 
@@ -2731,7 +2777,7 @@ const WELTEN = [
   { id: 'quellen', name: 'Woher kommt der Strom?', ico: 'rotor', mount: weltQuellen, neu: true, nacht: true },
   { id: 'reise', name: 'Die Reise des Stroms', ico: 'leitung', mount: weltReise, neu: true },
   { id: 'zukunft', name: 'Die Stadt der Zukunft', ico: 'speicher', mount: weltZukunft, neu: true },
-  { id: 'labor', name: 'Das Stromkreis-Labor', ico: 'led', mount: weltLabor },
+  { id: 'labor', name: 'Das Stromkreis-Labor', ico: 'led', mount: weltLabor, neu: true },
   { id: 'karte', name: 'Die Weihnachtskarte', ico: 'karte', mount: weltKarte },
 ];
 /* Lichterkette: Jede besuchte Lernwelt lässt ihre Lampe leuchten */
