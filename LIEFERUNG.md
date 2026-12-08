@@ -27,6 +27,7 @@ Die frühere Version ist gesichert, unter `Downloads\Sicherungen\*_vor_Handbuch_
 - 3 × 2 Bildkacheln in der Reihenfolge 1–6.
 - Die Lichterkette zeigt, welche Kapitel besucht wurden.
 - „Neue Gruppe“ setzt alles zurück und fragt vorher nach.
+- Die Kachel 6 zeigt die aufgeklappte Karte im neuen Stil: vorne der Weihnachtsbaum mit leuchtendem Stern, innen Kupferband, LED und Batteriegehäuse.
 
 ### 1 Eine Welt ohne Strom
 - Ein Haus mit vier Räumen und einem Sicherungskasten.
@@ -134,7 +135,6 @@ Zusätzlich wurde jede Ansicht während der Umsetzung im Browser angesehen, mit 
 
 ## Verbleibende Punkte
 
-- **Startseite:** Die Kachelbilder zeigen noch die älteren Motive. Bei Kapitel 6 ist das noch nicht die neue Karte.
 - **Kapitel 6:**
   - Die endgültigen Druckvorlagen und die LED-Farbe sind noch offen. Die App kennzeichnet die Anleitung deshalb als Modell.
   - Das Batteriegehäuse ist noch nicht im Probebau geprüft.
