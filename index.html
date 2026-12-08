@@ -318,14 +318,31 @@ details.mehr > summary:focus-visible { outline: 4px solid var(--licht-2); outlin
 .quellen-wahl { display: grid; grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); gap: 8px; }
 .quellen-wahl .knopf { justify-content: flex-start; }
 
-/* Welt „Reise des Stroms“ */
-.w4 .station .ring { opacity: 0; transition: opacity .3s; }
-.w4 .station.aktiv .ring { opacity: 1; }
-.w4 .station.aktiv .ring circle { animation: puls 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-#w4glow { opacity: 0; transition: opacity .6s; }
-.w4.hell #w4glow { opacity: 1; }
-.w4 .spannung { display: none; }
-.w4.spannungen .spannung { display: inline; }
+/* Kapitel 3 „Die Reise des Stroms“ (Handbuch 2.0, S. 9–11) */
+.reise-start { position: absolute; z-index: 5; top: 8px; left: 50%; transform: translateX(-50%); font-size: 1.3em; min-height: 2.9em; padding: .3em 1.4em .3em .35em; border-radius: 999px; box-shadow: 0 6px 0 var(--eis-2), 0 12px 26px rgba(10, 19, 48, .22); white-space: nowrap; }
+.reise-start:active { transform: translateX(-50%) translateY(4px); }
+.reise-start .ico { width: 2.1em; height: 2.1em; border-radius: 50%; background: var(--licht); display: grid; place-items: center; }
+.reise-start .ico svg { width: 1.15em; height: 1.15em; }
+.reise-start.angehalten { background: var(--licht); box-shadow: 0 6px 0 var(--licht-2), 0 12px 26px rgba(10, 19, 48, .22); }
+.reise-start.angehalten .ico { background: var(--weiss); }
+.aktionen .weiter-gross { background: var(--licht); box-shadow: 0 5px 0 var(--licht-2); font-size: 1.12em; padding-inline: 1.3em; }
+.w4 .station.aktiv .anlage { filter: drop-shadow(0 0 8px #ffc83d) drop-shadow(0 0 3px #ffc83d); }
+.w4 .schild { cursor: pointer; }
+.w4 .schild.besucht .schild-nr { fill: var(--licht); }
+.w4 .schild.aktiv .schild-grund { fill: var(--licht-hell); stroke: var(--licht-2); stroke-width: 4; }
+.w4 .fenster-licht { fill: #dde4f0; transition: fill .8s; }
+.w4.hell .fenster-licht { fill: #ffe9b8; }
+.w4 .lampenschein { opacity: 0; transition: opacity .8s; }
+.w4.hell .lampenschein { opacity: 1; }
+.w4 .birne { fill: #c9cfd9; }
+.w4.hell .birne { fill: #fff3c4; }
+.w4 .lk { fill: #8d93a8; transition: fill .6s; }
+.w4.hell .lk { fill: var(--c); }
+.w4 .rauch { animation: schweben 3.4s ease-out infinite; transform-box: fill-box; }
+.strom-fluss { stroke-dasharray: 6 10; animation: fliessen 1s linear infinite; }
+.wasserfluss, .wasserstrahl { animation: fliessen72 1.6s linear infinite; }
+.wasserstrahl { stroke-dasharray: 12 6; }
+@keyframes fliessen72 { to { stroke-dashoffset: -72; } }
 
 /* Welt „Stadt der Zukunft“ */
 .welt.w5welt { --rand: 330px; }
@@ -697,21 +714,22 @@ function seiteFuer(bild, el) {
   return r.left + r.width / 2 < b.left + b.width / 2 ? 'rechts' : 'links';
 }
 /* schritte: mehrere Zustände im selben Fenster (z. B. Erklärung → Vorteil → Grenze), eine einzige Aktion „Weiter“ */
-function detailZeigen(bild, { titel, bildEl, chips, text: t, modell, info, warn, seite = 'rechts', beimSchliessen, breit, schritte }) {
+function detailZeigen(bild, { titel, bildEl, chips, text: t, modell, info, warn, seite = 'rechts', beimSchliessen, breit, schritte, extra }) {
   detailSchliessen(bild, false);
   const liste = schritte || [{ chips, text: t, modell, info, warn }];
   let nr = 0;
   const anhoeren = h('button', { class: 'knopf anhoeren', type: 'button' }, icoEl('lautsprecher'), h('span', {}, 'Anhören'));
   const inhalt = h('div', { class: 'detail-inhalt', 'aria-live': 'polite' });
   const mehrere = liste.length > 1;
+  const bildBox = bildEl || liste.some((x) => x.bildEl) ? h('div', { class: 'detail-bild' }) : null;
   const punkte = mehrere ? h('span', { class: 'schrittpunkte', 'aria-hidden': 'true' }, liste.map(() => h('i', {}))) : null;
   const weiter = mehrere ? h('button', { class: 'knopf weiter', type: 'button' }, h('span', {}, 'Weiter'), icoEl('pfeil')) : null;
   const d = h('div', { class: 'detail ' + seite + (breit ? ' breit' : ''), role: 'dialog', 'aria-label': titel },
     h('button', { class: 'zu', type: 'button', 'aria-label': 'Schließen', title: 'Schließen', onclick: () => detailSchliessen(bild) }, '×'),
     h('h2', {}, titel),
-    bildEl ? h('div', { class: 'detail-bild' }, bildEl) : null,
+    bildBox,
     inhalt,
-    h('div', { class: 'detail-fuss' }, anhoeren, punkte, weiter));
+    h('div', { class: 'detail-fuss' }, anhoeren, extra || null, punkte, weiter));
   d._zu = beimSchliessen;
   const gesprochen = () => {
     const x = liste[nr];
@@ -720,6 +738,7 @@ function detailZeigen(bild, { titel, bildEl, chips, text: t, modell, info, warn,
   };
   function schrittZeigen() {
     const x = liste[nr];
+    if (bildBox) bildBox.replaceChildren(...[x.bildEl || bildEl].filter(Boolean));
     inhalt.replaceChildren(...[
       x.chips && x.chips.length ? h('div', { class: 'chips' }, x.chips) : null,
       [].concat(x.text || []).map((p) => h('p', {}, p)),
@@ -1502,143 +1521,348 @@ function weltQuellen(main) {
   hinweis(false);
   sage(SPRACHE.text);
 }
-/* altes Windrad, noch für Kapitel 3 */
-const windrad = (x, y, hoehe, s = 1) => `<path d="M${x - 4 * s} ${y + hoehe} L${x - 2 * s} ${y} H${x + 2 * s} L${x + 4 * s} ${y + hoehe}Z" fill="#fff" stroke="#c9dcee"/>
-  <g class="rotor" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y} L${x + 3 * s} ${y - 46 * s} L${x - 3 * s} ${y - 46 * s}Z M${x} ${y} L${x + 41 * s} ${y + 21 * s} L${x + 38 * s} ${y + 26 * s}Z M${x} ${y} L${x - 38 * s} ${y + 26 * s} L${x - 41 * s} ${y + 21 * s}Z" fill="#fff" stroke="#9fb6cc" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${5 * s}" fill="#dfe6ef" stroke="#9fb6cc"/></g>`;
-
-/* ================================================================ Welt 3: Die Reise des Stroms ================================================================ */
-const REISE = [[100, 196], [100, 412], [232, 412], [255, 352], [360, 128], [440, 166], [520, 128], [600, 166], [680, 128], [785, 352], [830, 330], [880, 262], [930, 330], [958, 376], [958, 456], [1062, 456], [1062, 392], [1128, 392], [1150, 318]];
-const STATIONEN = [
-  { id: 'kraftwerk', p: 0, ico: 'rotor', name: 'Kraftwerk', text: 'Hier wird Strom erzeugt, in diesem Bild von Windrädern. Genauso könnte hier ein Solarpark oder ein anderes Kraftwerk stehen.' },
-  { id: 'hoch', p: 3, ico: 'trafo', name: 'Umspannwerk', volt: 'bis 380.000 Volt', text: 'Ein Transformator setzt die Spannung für die weite Reise hoch. So geht auf dem langen Weg weniger Energie verloren.' },
-  { id: 'leitung', p: 6, ico: 'leitung', name: 'Stromnetz', volt: 'bis 380.000 Volt', text: 'Hohe Masten tragen die Leitungen viele Kilometer weit über das Land. Sie hängen hoch, damit niemand herankommt. Niemals hinaufklettern und keine Drachen in der Nähe steigen lassen!' },
-  { id: 'runter', p: 9, ico: 'trafo', name: 'Umspannwerk', volt: 'zum Beispiel 20.000 Volt', text: 'Vor der Stadt setzt ein Transformator die Spannung wieder herunter, eine Stufe nach unten.' },
-  { id: 'trafo', p: 13, ico: 'trafo', name: 'Trafostation', volt: '230 Volt', text: 'Das kleine Häuschen in eurer Straße setzt die Spannung noch einmal herunter, bis sie zur Steckdose passt. Von hier führt ein Erdkabel unter der Straße zu den Häusern.' },
-  { id: 'haus', p: 16, ico: 'haus', name: 'Hausanschluss', volt: '230 Volt', text: 'Das Erdkabel kommt im Keller an. Dort sind der Hausanschluss, der Stromzähler und der Sicherungskasten. Der Zähler misst, wie viel Energie das Haus nutzt.' },
-  { id: 'lampe', p: 18, ico: 'lampe', name: 'Steckdose und Lampe', volt: '230 Volt', text: 'Leitungen in der Wand führen zur Steckdose. Die Lampe leuchtet. Die Energie ist fast sofort da, auch wenn das Kraftwerk weit weg ist.' },
+/* ================================================================ Kapitel 3: Die Reise des Stroms (Handbuch 2.0, S. 9–11) ================================================================
+   Sieben nummerierte Stationen direkt im Bild. Große Aktion „Starte die Reise!“ im Bild, danach Pause/Fortsetzen.
+   „Weiter“ führt zur nächsten Station; dort bleibt die Reise stehen (keine Zeitlimits). Erdkabel sichtbar, am Ende leuchtet die Lampe.
+   Das Leuchten auf der Strecke steht für Energieübertragung, nicht für wandernde Elektronen. „Was ist Spannung?“ gilt auch für Kapitel 5. */
+const STATIONEN4 = [
+  { name: 'Kraftwerk', ico: 'blitz', pkt: [203, 330], schild: [128, 410],
+    text: 'Hier wird Energie in elektrische Energie umgewandelt, zum Beispiel mit Wind oder Sonnenlicht.' },
+  { name: 'Umspannwerk', ico: 'trafo', pkt: [300, 330], schild: [305, 452], trafo: 'hoch',
+    text: 'Hier wird die Spannung für die lange Reise erhöht. So geht unterwegs weniger Energie verloren.' },
+  { name: 'Strommasten', ico: 'leitung', pkt: [495, 202], schild: [495, 410],
+    text: 'Die großen Masten tragen Leitungen. Durch sie wird elektrische Energie über weite Strecken übertragen.' },
+  { name: 'Umspannwerk', ico: 'trafo', pkt: [690, 330], schild: [690, 452], trafo: 'runter',
+    text: 'In der Nähe von Städten wird die Spannung wieder kleiner gemacht.' },
+  { name: 'Trafostation', ico: 'trafo', pkt: [828, 356], schild: [850, 282], trafo: 'runter',
+    text: 'Ein Transformator macht die Spannung noch einmal kleiner, damit die Häuser versorgt werden können.' },
+  { name: 'Hausanschluss und Erdkabel', schildname: 'Hausanschluss', ico: 'kabel', pkt: [975, 396], schild: [906, 534],
+    text: 'Viele Leitungen liegen unter der Erde. Sie bringen elektrische Energie bis zum Hausanschluss.' },
+  { name: 'Steckdose', ico: 'steckdose', pkt: [1014, 360], schild: [1090, 428], hinweisIco: 'warnung',
+    text: 'Jetzt können wir Geräte mit elektrischer Energie versorgen.', warn: 'Steckdosenstrom ist lebensgefährlich. Damit experimentieren wir niemals.',
+    zeigen: 'Jetzt können wir Geräte mit elektrischer Energie versorgen. Steckdosenstrom ist lebensgefährlich: Damit experimentieren wir niemals!' },
 ];
-const mast = (x) => `<path d="M${x - 30} 420 L${x - 8} 136 H${x + 8} L${x + 30} 420 M${x - 24} 340 L${x + 22} 290 M${x + 24} 340 L${x - 22} 290 M${x - 18} 260 L${x + 14} 210 M${x + 18} 260 L${x - 14} 210 M${x - 44} 138 H${x + 44} M${x - 34} 170 H${x + 34}" fill="none" stroke="#6b7690" stroke-width="5" stroke-linejoin="round"/>`;
-const pille = (x, y, t, cls = '', farbe = '#1b2745', grund = '#fff') => { const b = t.length * 9.6 + 26; return `<g class="${cls}" pointer-events="none"><rect x="${x - b / 2}" y="${y - 17}" width="${b}" height="30" rx="15" fill="${grund}" stroke="${farbe}" stroke-width="2.5"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="17" font-weight="900" fill="${farbe}">${t}</text></g>`; };
-const SZENE_REISE = `
-<svg viewBox="0 70 1200 420" role="img" aria-label="Der Weg des Stroms vom Windpark über Umspannwerke, Leitungen und Erdkabel bis zur Lampe">
-<defs><linearGradient id="w4h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3fb"/><stop offset="1" stop-color="#f3f9ff"/></linearGradient>
-<radialGradient id="w4g"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffd76a" stop-opacity=".6"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient></defs>
-<rect width="1200" height="560" fill="url(#w4h)"/>
-<path d="M0 330 Q200 260 420 320 T860 300 T1200 300 V560 H0Z" fill="#cfe9d6"/>
-<rect y="420" width="1200" height="140" fill="#8fd19e"/><path d="M0 422 Q300 410 600 424 T1200 420" fill="none" stroke="#fff" stroke-width="10"/>
-<!-- Erdreich aufgeschnitten: Erdkabel von der Trafostation zum Haus -->
-<path d="M900 426 H1112 V492 H900Z" fill="#9b6b43"/><path d="M900 426 H1112" stroke="#7a5a3a" stroke-width="3"/>
-<g fill="#7a5a3a" opacity=".6"><circle cx="918" cy="472" r="4"/><circle cx="1092" cy="442" r="3"/><circle cx="990" cy="480" r="3.5"/><circle cx="1036" cy="478" r="3"/><circle cx="930" cy="440" r="2.5"/></g>
-<path d="M958 420 V456 H1062 V420" fill="none" stroke="#1b2745" stroke-width="10" stroke-linejoin="round"/>
-<path d="M958 420 V456 H1062 V420" fill="none" stroke="#4a5a80" stroke-width="3" stroke-linejoin="round"/>
-<text x="1010" y="482" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">Erdkabel</text>
-${windrad(100, 196, 224, 1.4)}${windrad(170, 236, 184, 1.1)}
-<g><rect x="204" y="344" width="96" height="76" rx="6" fill="none" stroke="#8d9bb5" stroke-width="3" stroke-dasharray="6 5"/><rect x="220" y="372" width="30" height="44" rx="3" fill="#8d9bb5"/><path d="M224 380h22M224 390h22M224 400h22" stroke="#6b7690" stroke-width="3"/><rect x="262" y="380" width="22" height="36" rx="3" fill="#a9b4c6"/><path d="M235 372v-14M273 380v-16" stroke="#6b7690" stroke-width="4"/></g>
-${mast(360)}${mast(520)}${mast(680)}
-<path d="M255 352 L316 140 Q400 192 476 140 Q560 192 636 140 L785 352 M255 352 L404 140 Q480 188 564 140 Q640 188 724 140 L785 352" fill="none" stroke="#2a2f3f" stroke-width="2"/>
-<path d="M255 352 L360 128 Q440 182 520 128 Q600 182 680 128 L785 352" fill="none" stroke="#2a2f3f" stroke-width="3"/>
-<g><rect x="740" y="344" width="96" height="76" rx="6" fill="none" stroke="#8d9bb5" stroke-width="3" stroke-dasharray="6 5"/><rect x="772" y="372" width="30" height="44" rx="3" fill="#8d9bb5"/><path d="M776 380h22M776 390h22M776 400h22" stroke="#6b7690" stroke-width="3"/><path d="M787 372v-14" stroke="#6b7690" stroke-width="4"/></g>
-<rect x="876" y="262" width="8" height="158" fill="#7a5a3a"/><path d="M856 268h48" stroke="#7a5a3a" stroke-width="6"/>
-<path d="M785 352 L830 330 L880 262 L930 330 L958 376" fill="none" stroke="#2a2f3f" stroke-width="3"/>
-<g><rect x="930" y="372" width="58" height="48" fill="#e3eef8" stroke="#8d9bb5" stroke-width="3"/><path d="M924 374 L959 352 L994 374Z" fill="#8d9bb5"/><path d="M959 384 l-12 22 h24Z" fill="#ffc83d" stroke="#1b2745" stroke-width="2"/><path d="M961 389l-5 9h4l-2 6 6-9h-4Z" fill="#1b2745"/></g>
-<g><rect x="1022" y="300" width="160" height="120" fill="#e7d2b4" stroke="#8f6a4a" stroke-width="5"/><path d="M1012 302 L1102 236 L1192 302Z" fill="#b5523b"/><path d="M1020 298 L1102 240 L1184 298" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-  <rect x="1046" y="372" width="30" height="36" rx="3" fill="#fff" stroke="#4a5a80" stroke-width="3"/><circle cx="1061" cy="386" r="7" fill="#e3eef8" stroke="#4a5a80" stroke-width="2"/><path d="M1061 386l4-4" stroke="#d4463f" stroke-width="2"/>
-  <path d="M1062 392 H1128" stroke="#c7743b" stroke-width="3"/><rect x="1122" y="384" width="14" height="18" rx="3" fill="#fff" stroke="#8d9bb5" stroke-width="2"/>
-  <path d="M1136 396 q14 0 14 -12 V340" fill="none" stroke="#4a5a80" stroke-width="3"/><path d="M1150 418 V330" stroke="#4a5a80" stroke-width="4"/><path d="M1134 330 H1166 L1158 310 H1142Z" fill="#d4463f"/>
-  <circle id="w4glow" cx="1150" cy="336" r="70" fill="url(#w4g)"/><circle cx="1150" cy="334" r="7" fill="#fff3c4"/></g>
-${pille(600, 226, 'bis 380.000 V', 'spannung', '#9c2c27', '#fde4e1')}${pille(880, 236, 'z. B. 20.000 V', 'spannung', '#8a5a00', '#fff3c4')}${pille(1102, 284, '230 V', 'spannung', '#1f6342', '#def2e6')}
-<g id="w4stationen"></g>
-<g id="w4punkte"></g>
-<g id="w4schild"></g>
+const ROUTE4 = 'M203 330 H300 L345 322 L420 182 Q495 222 570 182 L650 322 L690 330 H740 L760 302 L810 340 H828 V470 H975 V360 H1014';
+const MODELL4 = 'Das echte Netz ist verzweigt und hat verschiedene Spannungsebenen. Das Leuchten zeigt Energieübertragung, nicht einzelne Elektronen.';
+const START4 = { ico: 'blitz', zeigen: 'Elektrische Energie macht eine lange Reise: vom Kraftwerk über Leitungen und Transformatoren bis zu dir nach Hause.',
+  sprechen: 'Elektrische Energie macht eine lange Reise: vom Kraftwerk über Leitungen und Transformatoren bis zu dir nach Hause. Tippe auf: Starte die Reise!' };
+
+/* ---- Zeichnungen */
+const mast4 = (x, unten = 386, oben = 160) => `<g fill="none" stroke="#2d3a5c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M${x - 34} ${unten} L${x - 9} ${oben + 18} L${x} ${oben} L${x + 9} ${oben + 18} L${x + 34} ${unten}"/>
+  <path d="M${x - 27} ${unten - 50} L${x + 21} ${unten - 112} M${x + 27} ${unten - 50} L${x - 21} ${unten - 112} M${x - 19} ${unten - 122} L${x + 14} ${unten - 172} M${x + 19} ${unten - 122} L${x - 14} ${unten - 172} M${x - 29} ${unten - 50} H${x + 29} M${x - 21} ${unten - 116} H${x + 21}"/>
+  <path d="M${x - 52} ${oben + 22} H${x + 52} M${x - 40} ${oben + 50} H${x + 40}" stroke-width="6"/></g>
+  <g fill="#cfe3f5" stroke="#2d3a5c" stroke-width="1.5">${[[x - 48, oben + 22], [x + 48, oben + 22], [x - 36, oben + 50], [x + 36, oben + 50]].map(([a, b]) => `<rect x="${a - 3.5}" y="${b}" width="7" height="13" rx="3"/>`).join('')}</g>
+  <path d="M${x - 11} ${oben + 6} L${x} ${oben - 3} L${x + 11} ${oben + 6} Z M${x - 54} ${oben + 19} H${x + 54} V${oben + 23} H${x - 54}Z" fill="#fff"/>`;
+function umspannwerk4(x) {
+  return `<rect x="${x}" y="318" width="92" height="66" rx="5" fill="#eef3f9" fill-opacity=".55" stroke="#8d9bb5" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <rect x="${x + 12}" y="340" width="32" height="42" rx="3" fill="#8d9bb5" stroke="#5d6886" stroke-width="2"/><path d="M${x + 16} 348h24M${x + 16} 358h24M${x + 16} 368h24" stroke="#6b7690" stroke-width="3"/>
+  <rect x="${x + 52}" y="348" width="28" height="34" rx="3" fill="#a9b4c6" stroke="#5d6886" stroke-width="2"/>
+  <g fill="#cfe3f5" stroke="#5d6886" stroke-width="1.5">${[0, 10, 20].map((d) => `<rect x="${x + 17 + d}" y="326" width="6" height="14" rx="2.5"/>`).join('')}<rect x="${x + 63}" y="334" width="6" height="14" rx="2.5"/></g>
+  <path d="M${x - 2} 316 h96 v5 h-96Z" fill="#fff"/>`;
+}
+const schneemann4 = (x, y) => `<circle cx="${x}" cy="${y}" r="34" fill="#fff" stroke="#c9dcee" stroke-width="2"/><circle cx="${x}" cy="${y - 52}" r="24" fill="#fff" stroke="#c9dcee" stroke-width="2"/>
+  <path d="M${x - 22} ${y - 68} h44 l-6-22 h-32Z" fill="#d4463f"/><circle cx="${x}" cy="${y - 94}" r="6" fill="#fff"/>
+  <circle cx="${x - 8}" cy="${y - 56}" r="3" fill="#1b2745"/><circle cx="${x + 8}" cy="${y - 56}" r="3" fill="#1b2745"/><path d="M${x} ${y - 50} l16 4-16 3Z" fill="#f08a24"/>
+  <path d="M${x - 20} ${y - 32} q20 10 40 0 l2 9 q-22 10-44 0Z" fill="#d4463f"/><path d="M${x + 10} ${y - 28} v20 h9 v-18" fill="#d4463f"/>
+  <path d="M${x - 32} ${y - 16} l-24-16 M${x + 32} ${y - 16} l24-18" stroke="#7a4f27" stroke-width="4" stroke-linecap="round"/>`;
+const SZENE_REISE = () => `
+<svg viewBox="0 0 1200 600" role="img" aria-label="Die Reise der elektrischen Energie: vom Kraftwerk über Umspannwerke, Strommasten, Trafostation und Erdkabel bis zur Steckdose">
+<defs>
+  <linearGradient id="w4himmel" gradientUnits="userSpaceOnUse" x1="0" y1="-300" x2="0" y2="380"><stop offset="0" stop-color="#4f6cc0"/><stop offset=".45" stop-color="#93a6e2"/><stop offset=".78" stop-color="#d9b8dc"/><stop offset="1" stop-color="#f8c8a4"/></linearGradient>
+  <radialGradient id="w4schein"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffd76a" stop-opacity=".7"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient>
+  <mask id="w4maske" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1400" height="800"><path id="w4maskweg" d="${ROUTE4}" fill="none" stroke="#fff" stroke-width="44" stroke-dasharray="0 99999"/></mask>
+</defs>
+<rect x="-900" y="-500" width="3000" height="1600" fill="url(#w4himmel)"/>
+${Array.from({ length: 50 }, (_, i) => `<circle cx="${(-500 + zufall2(i + 300) * 2200).toFixed(0)}" cy="${(-260 + zufall2(i + 500) * 400).toFixed(0)}" r="${(1 + zufall2(i + 77) * 1.6).toFixed(1)}" fill="#fff" opacity="${(0.5 + zufall2(i + 33) * 0.45).toFixed(2)}"/>`).join('')}
+<path d="M1150 44 Q1080 62 1012 92" fill="none" stroke="#fff3c4" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+<path d="M1008 80 l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2Z" fill="#ffd23d"/>
+<!-- Berge -->
+<path d="M-300 330 L120 172 L260 282 L420 142 L560 262 L700 152 L860 292 L1000 162 L1150 262 L1500 200 V420 H-300Z" fill="#b6bce4"/>
+<path d="M120 172 L148 196 L132 192 L120 204 L106 192 L92 196Z M420 142 L450 168 L434 164 L421 176 L407 164 L390 168Z M700 152 L728 176 L712 172 L700 184 L687 172 L672 176Z M1000 162 L1028 186 L1012 182 L1000 194 L987 182 L972 186Z" fill="#fff"/>
+<path d="M-300 366 Q200 306 500 350 T1100 334 T1600 344 V430 H-300Z" fill="#d3d2ef"/>
+<g fill="#45708a">${Array.from({ length: 80 }, (_, i) => { const x = -400 + i * 26, hh = 24 + zufall2(i + 140) * 20, y = 372 + zufall2(i + 111) * 8; return `<path d="M${x} ${y} L${x + 10} ${y - hh} L${x + 20} ${y}Z"/>`; }).join('')}</g>
+<path d="M-900 378 Q200 356 600 378 T1500 372 T2100 378 V1100 H-900Z" fill="#e9effa"/>
+<path d="M-900 520 Q300 492 640 514 T1500 506 T2100 514 V1100 H-900Z" fill="#f6f9ff"/>
+<!-- Leitungen (dunkel), darüber später das Leuchten -->
+<path d="M372 194 Q446 236 522 194 M468 194 Q544 236 618 194 M340 324 L372 194 M618 194 L652 322" fill="none" stroke="#2a2f3f" stroke-width="2"/>
+<path d="M232 330 H300 L345 322 L420 182 Q495 222 570 182 L650 322 L690 330 H740 L760 302 L810 340" fill="none" stroke="#2a2f3f" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M760 392 V296" stroke="#7a5a3a" stroke-width="7" stroke-linecap="round"/><path d="M745 300 h30" stroke="#7a5a3a" stroke-width="5" stroke-linecap="round"/>
+<path d="M754 300 v-7 M766 300 v-7" stroke="#cfe3f5" stroke-width="5"/>
+${baum2(250, 384, .7)}${baum2(590, 380, .75)}${baum2(755, 388, .6)}${baum2(1195, 390, .9)}
+
+<!-- ===== Stationen ===== -->
+<g class="ding station" data-n="0" tabindex="0" role="button" aria-label="Station 1: Kraftwerk">
+  <rect class="treffer" x="30" y="110" width="222" height="290" rx="18"/>
+  <g class="anlage">
+    ${windrad2(80, 208, 170, .85)}${windrad2(150, 182, 196, .95)}
+    <rect x="48" y="300" width="128" height="84" fill="#8f9bb8" stroke="#5d6886" stroke-width="2"/>
+    <path d="M42 302 L112 266 L182 302Z" fill="#6f7d98"/>
+    <path d="M60 296 L92 279 L104 285 L72 302Z M100 276 L112 270 L144 286 L132 292Z" fill="#1f3f7a" stroke="#c9dcee" stroke-width="2"/>
+    <path d="M106 268 L112 264 L118 268Z" fill="#fff"/>
+    ${[0, 1, 2, 3].map((i) => `<rect x="${58 + i * 28}" y="318" width="16" height="14" rx="2" fill="#ffd66b"/><rect x="${58 + i * 28}" y="346" width="16" height="14" rx="2" fill="#ffd66b"/>`).join('')}
+    <rect x="170" y="276" width="66" height="108" fill="#a9b4c6" stroke="#5d6886" stroke-width="2"/>
+    <rect x="166" y="270" width="74" height="10" rx="5" fill="#fff"/>
+    <circle class="kraftwerk-zeichen" cx="203" cy="306" r="20" fill="#1b2745"/><path d="M207 290 l-12 19 h9 l-4 15 13-20 h-9 l4-14Z" fill="#ffc83d"/>
+    <rect x="190" y="350" width="26" height="34" rx="3" fill="#6f7d98"/>
+  </g>
+</g>
+<g class="ding station" data-n="1" tabindex="0" role="button" aria-label="Station 2: Umspannwerk">
+  <rect class="treffer" x="256" y="296" width="104" height="180" rx="16"/>
+  <g class="anlage">${umspannwerk4(262)}</g>
+</g>
+<g class="ding station" data-n="2" tabindex="0" role="button" aria-label="Station 3: Strommasten">
+  <rect class="treffer" x="372" y="136" width="246" height="294" rx="18"/>
+  <g class="anlage">${mast4(420)}${mast4(570)}</g>
+</g>
+<g class="ding station" data-n="3" tabindex="0" role="button" aria-label="Station 4: Umspannwerk">
+  <rect class="treffer" x="632" y="296" width="106" height="180" rx="16"/>
+  <g class="anlage">${umspannwerk4(640)}</g>
+</g>
+<g class="ding station" data-n="4" tabindex="0" role="button" aria-label="Station 5: Trafostation">
+  <rect class="treffer" x="790" y="300" width="100" height="96" rx="16"/>
+  <g class="anlage">
+    <rect x="808" y="328" width="66" height="64" fill="#dfe5ee" stroke="#6f7d98" stroke-width="2.5"/>
+    <path d="M800 330 L841 304 L882 330Z" fill="#8d9bb5"/><path d="M797 331 L841 300 L885 331 L877 333 L841 308 L805 333Z" fill="#fff"/>
+    <path d="M856 344 l-13 24 h26Z" fill="#ffc83d" stroke="#1b2745" stroke-width="2"/><path d="M858 350 l-6 9 h5 l-3 7 8-10 h-5Z" fill="#1b2745"/>
+    <rect x="814" y="372" width="22" height="20" fill="#c4ccd8"/>
+  </g>
+</g>
+<g class="ding station" data-n="5" tabindex="0" role="button" aria-label="Station 6: Hausanschluss und Erdkabel">
+  <rect class="treffer" x="800" y="398" width="214" height="158" rx="16"/>
+  <g class="anlage">
+    <path d="M805 404 H1012 V502 H805Z" fill="#9b6b43"/><path d="M805 404 H1012" stroke="#7a5a3a" stroke-width="4"/>
+    <g fill="#7a5a3a" opacity=".7"><circle cx="822" cy="488" r="4"/><circle cx="992" cy="420" r="3"/><circle cx="890" cy="440" r="3.5"/><circle cx="944" cy="492" r="3"/><circle cx="1000" cy="488" r="2.5"/><circle cx="860" cy="420" r="2.5"/></g>
+    <path d="M828 392 V470 H975 V398" fill="none" stroke="#1b2745" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M828 392 V470 H975 V398" fill="none" stroke="#4a5a80" stroke-width="4" stroke-linejoin="round"/>
+    <text x="902" y="494" text-anchor="middle" font-size="18" font-weight="900" fill="#fff">Erdkabel</text>
+  </g>
+</g>
+
+<g class="ding station" data-n="6" tabindex="0" role="button" aria-label="Station 7: Steckdose">
+  <rect class="treffer" x="936" y="172" width="262" height="230" rx="18"/>
+  <g class="anlage">
+    <rect x="955" y="262" width="225" height="138" fill="#f1d7b0" stroke="#8a6a4a" stroke-width="2"/>
+    <path d="M938 268 L1067 184 L1197 268Z" fill="#b5523b"/>
+    <rect x="1128" y="198" width="22" height="40" fill="#b5523b"/><rect x="1124" y="192" width="30" height="8" rx="3" fill="#fff"/>
+    <path d="M934 270 L1067 178 L1200 270 L1190 274 L1067 190 L944 274Z" fill="#fff"/>
+    ${dampf2(1140, 178, .7, '#fff')}
+    ${Array.from({ length: 13 }, (_, i) => { const t = i / 12, x = 950 + t * 235, y = t < 0.5 ? 274 - t * 2 * 82 : 192 + (t - 0.5) * 2 * 82; return `<circle class="lk" cx="${x.toFixed(1)}" cy="${(y + 6).toFixed(1)}" r="4.5" style="--c:${['#ffc83d', '#ff5a4a', '#5aa9ff', '#5fd27a'][i % 4]}"/>`; }).join('')}
+    <rect class="fenster-licht" x="992" y="290" width="118" height="98" rx="6" stroke="#8a6a4a" stroke-width="4"/>
+    <g class="lampenschein"><circle cx="1080" cy="318" r="74" fill="url(#w4schein)"/><g stroke="#ffb400" stroke-width="4" stroke-linecap="round">${Array.from({ length: 7 }, (_, i) => { const w = Math.PI * (0.15 + i * 0.7 / 6); return `<path d="M${(1080 + Math.cos(w) * 26).toFixed(1)} ${(330 + Math.sin(w) * 26).toFixed(1)} L${(1080 + Math.cos(w) * 40).toFixed(1)} ${(330 + Math.sin(w) * 40).toFixed(1)}"/>`; }).join('')}</g></g>
+    <rect x="1008" y="348" width="26" height="26" rx="5" fill="#fff" stroke="#4a5a80" stroke-width="2.5"/><circle cx="1016" cy="361" r="2.6" fill="#4a5a80"/><circle cx="1026" cy="361" r="2.6" fill="#4a5a80"/>
+    <path d="M1028 366 q18 22 46 18" stroke="#3a3f4f" stroke-width="3" fill="none"/><rect x="1024" y="356" width="10" height="12" rx="2" fill="#3a3f4f"/>
+    <path d="M1080 384 V320" stroke="#3a3f4f" stroke-width="4"/><path d="M1068 385 h24" stroke="#3a3f4f" stroke-width="5" stroke-linecap="round"/>
+    <circle class="birne" cx="1080" cy="326" r="6.5"/>
+    <path d="M1062 322 L1068 300 H1092 L1098 322Z" fill="#ffd66b" stroke="#b97700" stroke-width="2"/>
+    <path d="M1128 400 V336 a20 20 0 0 1 40 0 V400Z" fill="#8a4a33"/><circle cx="1148" cy="344" r="10" fill="none" stroke="#2f8a5a" stroke-width="5"/><path d="M1144 352 l4-4 4 4" fill="#d4463f" stroke="#d4463f" stroke-width="3"/>
+  </g>
+</g>
+<g class="klick" id="w4kasten" aria-hidden="true">
+    <rect x="960" y="358" width="32" height="42" rx="4" fill="#dfe5ee" stroke="#4a5a80" stroke-width="2.5"/>
+    <circle cx="976" cy="372" r="7" fill="#fff" stroke="#4a5a80" stroke-width="2"/><path d="M976 372 l4-4" stroke="#d4463f" stroke-width="2"/>
+    <path d="M977 382 l-5 8 h4 l-2 6 6-9 h-4Z" fill="#1b2745"/>
+</g>
+
+<!-- Leuchten der Strecke (Maske legt frei, wie weit die Energie schon gekommen ist) -->
+<g id="w4strom" mask="url(#w4maske)" pointer-events="none">
+  <path d="${ROUTE4}" fill="none" stroke="#fff3a8" stroke-width="20" stroke-linejoin="round" opacity=".55"/>
+  <path d="${ROUTE4}" fill="none" stroke="#ffc83d" stroke-width="8" stroke-linejoin="round"/>
+  <path class="strom-fluss" d="${ROUTE4}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="w4front" pointer-events="none" opacity="0"><circle r="18" fill="#ffe58a" opacity=".55"/><circle r="8" fill="#fff3c4" stroke="#ffc83d" stroke-width="3"/></g>
+
+<!-- Vorne -->
+${baum2(58, 586, 1.45, true)}
+<g><rect x="96" y="548" width="34" height="30" fill="#d4463f"/><path d="M113 548 V578 M96 562 H130" stroke="#ffc83d" stroke-width="4"/><rect x="128" y="560" width="26" height="20" fill="#2f8a5a"/><path d="M141 560 V580" stroke="#ffc83d" stroke-width="3"/></g>
+${schneemann4(270, 562)}
+<g fill="#8a4a33">${[1010, 1060, 1110, 1160].map((x) => `<rect x="${x}" y="520" width="12" height="70" rx="3"/><rect x="${x - 2}" y="514" width="16" height="8" rx="4" fill="#fff"/>`).join('')}<rect x="990" y="534" width="230" height="10" rx="4"/><rect x="990" y="562" width="230" height="10" rx="4"/></g>
+<g><path d="M1186 600 V520" stroke="#3a3f4f" stroke-width="5"/><circle cx="1186" cy="508" r="26" fill="#ffd66b" opacity=".3"/><path d="M1174 494 H1198 L1202 524 H1170Z" fill="#ffe58a" stroke="#3a3f4f" stroke-width="3"/><path d="M1170 494 L1186 480 L1202 494Z" fill="#3a3f4f"/></g>
+<g id="w4schilder"></g>
 </svg>`;
-const neuW4 = () => ({ stand: -1, laeuft: false, auto: true, fertig: false, info: null, spannungen: false });
+
+/* ---- Bilder für „Was ist Spannung?“ (Wasser nur als Vergleich) und den Transformator */
+const tank4 = (x, wasser, jetEnde) => `<rect x="${x}" y="52" width="120" height="156" rx="8" fill="#f4f9ff" stroke="#8d9bb5" stroke-width="3"/>
+  <rect x="${x + 3}" y="${205 - wasser}" width="114" height="${wasser}" rx="5" fill="#5fb0e8"/><path d="M${x + 3} ${205 - wasser} h114" stroke="#bfe3fa" stroke-width="3"/>
+  <rect x="${x + 120}" y="190" width="24" height="12" fill="#8d9bb5"/>
+  <path class="wasserstrahl" d="M${x + 144} 196 Q${x + 144 + jetEnde * 0.55} 194 ${x + 144 + jetEnde} 238" fill="none" stroke="#5fb0e8" stroke-width="7" stroke-linecap="round"/>
+  <path d="M${x - 14} 205 V${205 - wasser}" stroke="#d4463f" stroke-width="3"/><path d="M${x - 20} ${211 - wasser} l6-8 6 8" fill="none" stroke="#d4463f" stroke-width="3"/>`;
+const BILD_SPANNUNG = `<svg viewBox="0 0 620 250" role="img" aria-label="Zwei Wasserbehälter: wenig Wasserhöhe, kurzer Strahl; viel Wasserhöhe, langer Strahl">
+  ${tank4(40, 44, 26)}${tank4(360, 140, 96)}
+  <text x="100" y="36" text-anchor="middle" font-size="22" font-weight="800" fill="#1b2745">wenig Höhe</text>
+  <text x="420" y="36" text-anchor="middle" font-size="22" font-weight="800" fill="#1b2745">viel Höhe: mehr Druck</text></svg>`;
+const rohr4 = (y, dichte, label, eng = false) => `<text x="40" y="${y - 26}" font-size="21" font-weight="800" fill="#1b2745">${label}</text>
+  ${eng ? `<path d="M30 ${y - 18} H250 Q280 ${y - 18} 290 ${y - 6} H350 Q360 ${y - 18} 390 ${y - 18} H590 V${y + 18} H390 Q360 ${y + 18} 350 ${y + 6} H290 Q280 ${y + 18} 250 ${y + 18} H30Z" fill="#e3eef8" stroke="#8d9bb5" stroke-width="3"/>`
+    : `<rect x="30" y="${y - 18}" width="560" height="36" rx="6" fill="#e3eef8" stroke="#8d9bb5" stroke-width="3"/>`}
+  <path class="wasserfluss" d="M40 ${y} H580" stroke="#3d8fd6" stroke-width="${eng ? 9 : 13}" stroke-linecap="round" stroke-dasharray="0 ${dichte}"/>`;
+const BILD_STROMSTAERKE = `<svg viewBox="0 0 620 230" role="img" aria-label="Zwei Rohre: wenig Wasser pro Sekunde und viel Wasser pro Sekunde">
+  ${rohr4(80, 72, 'wenig Wasser pro Sekunde')}${rohr4(184, 24, 'viel Wasser pro Sekunde')}</svg>`;
+const BILD_WIDERSTAND = `<svg viewBox="0 0 620 230" role="img" aria-label="Zwei Rohre bei gleichem Druck: ohne Engstelle viel Fluss, mit Engstelle weniger Fluss">
+  ${rohr4(80, 24, 'ohne Engstelle: mehr Fluss')}${rohr4(184, 72, 'mit Engstelle: weniger Fluss', true)}</svg>`;
+function trafoSvg(richtung = 'hoch') {
+  const spule = (x, n) => Array.from({ length: n }, (_, i) => `<rect x="${x - 26}" y="${88 + i * (84 / n)}" width="52" height="${Math.max(5, 84 / n - 3)}" rx="3" fill="#c7743b" stroke="#8a4a1f" stroke-width="1.2"/>`).join('');
+  const [nl, nr] = richtung === 'hoch' ? [4, 10] : [10, 4];
+  const [tl, tr] = richtung === 'hoch' ? ['kleinere', 'größere'] : ['größere', 'kleinere'];
+  return `<svg viewBox="0 0 620 250" role="img" aria-label="Transformator: zwei Spulen auf einem Eisenkern. Links ${tl}, rechts ${tr} Spannung.">
+  <rect x="190" y="50" width="240" height="160" rx="10" fill="#9aa6b8" stroke="#5d6886" stroke-width="3"/><rect x="230" y="88" width="160" height="84" rx="4" fill="#f4f9ff" stroke="#5d6886" stroke-width="2"/>
+  <path class="strom-fluss" d="M210 130 V70 H410 V190 H210Z" fill="none" stroke="#ffc83d" stroke-width="5" stroke-linejoin="round"/>
+  ${spule(210, nl)}${spule(410, nr)}
+  <path d="M184 100 H120 M184 160 H120 M436 100 H500 M436 160 H500" stroke="#c7743b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M70 130 q12 -${richtung === 'hoch' ? 10 : 24} 24 0 t24 0" fill="none" stroke="#3d6fb6" stroke-width="4"/>
+  <path d="M526 130 q12 -${richtung === 'hoch' ? 24 : 10} 24 0 t24 0" fill="none" stroke="#3d6fb6" stroke-width="4"/>
+  <text x="94" y="200" text-anchor="middle" font-size="25" font-weight="800" fill="#1b2745">${tl}</text><text x="94" y="228" text-anchor="middle" font-size="25" font-weight="800" fill="#1b2745">Spannung</text>
+  <text x="532" y="200" text-anchor="middle" font-size="25" font-weight="800" fill="#1b2745">${tr}</text><text x="532" y="228" text-anchor="middle" font-size="25" font-weight="800" fill="#1b2745">Spannung</text>
+  <text x="310" y="34" text-anchor="middle" font-size="24" font-weight="800" fill="#4a5a80">Eisenkern mit zwei Spulen</text></svg>`;
+}
+const karte4 = (x, icoName, titel, wert, warn = false) => `<g transform="translate(${x} 10)"><rect width="140" height="200" rx="16" fill="#fff" stroke="${warn ? '#d4463f' : '#c9dcee'}" stroke-width="${warn ? 4 : 3}"/>
+  <g transform="translate(34 18) scale(1.5)">${ICON[icoName]}</g>
+  <text x="70" y="124" text-anchor="middle" font-size="17" font-weight="800" fill="#4a5a80">${titel}</text>
+  <text x="70" y="168" text-anchor="middle" font-size="${wert.length > 6 ? 25 : 32}" font-weight="900" fill="${warn ? '#9c2c27' : '#1b2745'}">${wert}</text></g>`;
+const BILD_VOLT = `<svg viewBox="0 0 640 220" role="img" aria-label="Bildkarten: AA-Batterie 1,5 Volt, Knopfzelle 3 Volt, Steckdose 230 Volt, Hochspannungsleitung 380.000 Volt">
+  ${karte4(4, 'batterie', 'AA-Batterie', '1,5 V')}${karte4(164, 'knopfzelle', 'Knopfzelle', '3 V')}${karte4(324, 'steckdose', 'Steckdose', '230 V', true)}${karte4(484, 'leitung', 'Hochspannung', '380.000 V', true)}</svg>`;
+const bildAus = (code) => { const d = h('div', { html: code }); return d.firstElementChild; };
+/* Gemeinsame Erklärung „Was ist Spannung?“ (Kapitel 3 beim Transformator, Kapitel 5 bei der Batterie) */
+function spannungZeigen(bild, seite = 'rechts') {
+  detailZeigen(bild, { titel: 'Was ist Spannung?', breit: true, seite,
+    schritte: [
+      { bildEl: bildAus(BILD_SPANNUNG), chips: [chip('blitz', 'Spannung – Volt', 'gelb')],
+        text: 'Spannung ist so etwas wie der Antrieb für den Strom. Sie kann Strom durch einen geschlossenen Weg fließen lassen.',
+        modell: 'Das Wasser ist nur ein Vergleich. Mehr Wasserhöhe bedeutet mehr Druck.' },
+      { bildEl: bildAus(BILD_STROMSTAERKE), chips: [chip('wasser', 'Stromstärke – Ampere', 'blau')],
+        text: 'Die Stromstärke sagt, wie viel elektrische Ladung in einer bestimmten Zeit durch eine Leitung fließt.',
+        modell: 'Das Wasser ist nur ein Vergleich: viel Wasser pro Sekunde, große Stromstärke.' },
+      { bildEl: bildAus(BILD_WIDERSTAND), chips: [chip('widerstand', 'Widerstand – Ohm', 'rot')],
+        text: 'Ein Widerstand bremst den Strom. Er kann unsere LED vor zu viel Strom schützen.',
+        modell: 'Das Wasser ist nur ein Vergleich: Bei gleichem Druck fließt durch die Engstelle weniger.' },
+      { bildEl: bildAus(trafoSvg('hoch')), chips: [chip('trafo', 'Transformator', 'blau')],
+        text: ['Ein Transformator kann die elektrische Wechselspannung größer oder kleiner machen.', 'Für die lange Reise hilft eine hohe Spannung. Zu Hause brauchen wir eine kleinere.'],
+        info: 'Die Energie wird übertragen, nicht erzeugt.' },
+      { bildEl: bildAus(BILD_VOLT), chips: [chip('messgeraet', 'Volt im Alltag', 'gelb')],
+        text: 'Volt ist die Einheit für Spannung.', warn: 'Mit Steckdosen und Stromleitungen experimentieren wir niemals!' },
+    ] });
+}
+
+const neuW4 = () => ({ stand: -1 });
 let W4 = neuW4();
 function weltReise(main) {
   const st = W4;
-  const { buehne, svg, status, steuer, links, rechts } = geruest(main, { cls: 'w4' + (st.fertig ? ' hell' : '') + (st.spannungen ? ' spannungen' : ''), svg: SZENE_REISE, ar: 1200 / 420, breit: true });
-  const k = strecke(REISE), abstand = STATIONEN.map((x) => k.l[x.p]);
-  const ringe = STATIONEN.map((sta) => {
-    const [x, y] = REISE[sta.p];
-    const g = s('g', { class: 'station klick', tabindex: 0, role: 'button', 'aria-label': sta.name },
-      s('rect', { class: 'treffer', x: x - 34, y: y - 34, width: 68, height: 68, rx: 34 }),
-      s('g', { class: 'ring' }, s('circle', { cx: x, cy: y, r: 28, fill: 'none', stroke: '#f59e0b', 'stroke-width': 5 })),
-      s('circle', { cx: x, cy: y, r: 9, fill: '#fff', stroke: '#1b2745', 'stroke-width': 3 }));
-    tippbar(g, () => { st.info = sta.id; anzeigen(); });
-    $('#w4stationen', svg).append(g);
+  const { kap, bild, svg, pille, aktionen } = kapitelGeruest(main, { cls: 'w4', svg: SZENE_REISE() });
+  const weg = $('#w4maskweg', svg), front = $('#w4front', svg), L = weg.getTotalLength();
+  /* Wo liegt jede Station auf der Strecke? */
+  const abstand = STATIONEN4.map(({ pkt: [px, py] }) => {
+    let best = 0, bd = Infinity;
+    for (let d = 0; d <= L; d += 2) { const p = weg.getPointAtLength(d), q = (p.x - px) ** 2 + (p.y - py) ** 2; if (q < bd) { bd = q; best = d; } }
+    return best;
+  });
+  abstand[0] = 0; abstand[abstand.length - 1] = L;
+  const letzte = STATIONEN4.length - 1;
+  let fort = st.stand >= 0 ? abstand[st.stand] : 0, ziel = null;
+  const gruppen = [...svg.querySelectorAll('.station')].sort((a, b) => a.dataset.n - b.dataset.n);
+  /* Schilder mit Nummer */
+  const schilder = STATIONEN4.map((sta, i) => {
+    const [x, y] = sta.schild, name = sta.schildname || sta.name;
+    const g = s('g', { class: 'schild klick' });
+    const grund = s('rect', { class: 'schild-grund', y: y - 21, height: 42, rx: 21, fill: '#fff', stroke: '#c9dcee', 'stroke-width': 2 });
+    const nr = s('circle', { class: 'schild-nr', r: 15, cy: y, fill: '#fff', stroke: '#1b2745', 'stroke-width': 2.5 });
+    const nt = s('text', { y: y + 7, 'text-anchor': 'middle', 'font-size': 19, 'font-weight': 900, fill: '#1b2745' }, String(i + 1));
+    const t = s('text', { y: y + 7, 'font-size': 20, 'font-weight': 800, fill: '#1b2745' }, name);
+    g.append(grund, nr, nt, t);
+    $('#w4schilder', svg).append(g);
+    const b = (t.getBBox().width || name.length * 12) + 62, links = x - b / 2;
+    grund.setAttribute('x', links); grund.setAttribute('width', b);
+    nr.setAttribute('cx', links + 22); nt.setAttribute('x', links + 22); t.setAttribute('x', links + 44);
+    g.addEventListener('click', () => stationAntippen(i));
     return g;
   });
-  const punkte = Array.from({ length: 7 }, () => { const c = s('circle', { r: 8, fill: '#ffc83d', stroke: '#fff', 'stroke-width': 2.5, opacity: 0 }); $('#w4punkte', svg).append(c); return c; });
-  let kopf = st.fertig ? k.gesamt : 0, ziel = kopf, pause = 0;
-  function schild() {
-    const g = $('#w4schild', svg);
-    const sta = STATIONEN.find((x) => x.id === st.info);
-    g.innerHTML = '';
-    if (!sta) return;
-    const [x, y] = REISE[sta.p];
-    g.innerHTML = pille(Math.min(1140, Math.max(90, x)), sta.id === 'leitung' ? y + 50 : y - 46, sta.name);
+  /* Zeichnen */
+  function stromZeichnen() {
+    weg.setAttribute('stroke-dasharray', `${fort.toFixed(1)} ${L + 100}`);
+    const sichtbar = (st.stand >= 0 || ziel !== null) && !(st.stand === letzte && ziel === null);
+    front.setAttribute('opacity', sichtbar ? '1' : '0');
+    if (sichtbar) { const p = weg.getPointAtLength(fort); front.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`); }
   }
-  function statusZeichnen() {
-    const sta = STATIONEN.find((x) => x.id === st.info);
-    if (!sta) { statusSetzen(status, { ico: 'blitz', titel: 'Schickt den Strom auf die Reise', text: 'Startet die Reise automatisch oder Schritt für Schritt. Ihr könnt auch eine Station im Bild antippen.' }); return; }
-    const nr = STATIONEN.indexOf(sta) + 1;
-    statusSetzen(status, { ico: sta.ico, titel: `${nr}. ${sta.name}`, text: sta.text,
-      mehr: st.spannungen && sta.volt ? h('p', { class: 'hinweis gelb' }, h('b', {}, 'Beispielwert: '), sta.volt + '. Zum Vergleich: Die Knopfzelle der Weihnachtskarte hat 3 Volt.') : null });
+  function markieren() {
+    gruppen.forEach((g, i) => { g.classList.toggle('aktiv', i === st.stand); g.classList.toggle('besucht', i <= st.stand); });
+    schilder.forEach((g, i) => { g.classList.toggle('aktiv', i === st.stand); g.classList.toggle('besucht', i <= st.stand); });
+    kap.classList.toggle('hell', st.stand === letzte);
+    kap.classList.toggle('unterwegs', st.stand >= 0 || ziel !== null);
   }
-  function steuerZeichnen() {
-    const schritt = st.stand < 0 || st.fertig ? 'Schritt für Schritt' : 'Nächste Station';
-    steuer.replaceChildren(
-      gruppe('Reise', raster(2,
-        wahlKnopf('Automatisch abspielen', st.laeuft && st.auto, () => starten(true), { ico: 'play' }),
-        wahlKnopf(schritt, false, weiter, { ico: 'pfeil' }))),
-      h('div', { class: 'gruppe', style: 'flex:3 1 34em' }, h('div', { class: 'titel' }, 'Stationen'),
-        raster(7, STATIONEN.map((x, i) => wahlKnopf(`${i + 1} ${x.name.split(' ')[0]}`, x.id === st.info, () => { st.info = x.id; anzeigen(); }, { ico: x.ico, cls: 'senkrecht' })))),
-      gruppe('Zusatzwissen', umschalter('Spannungen zeigen (Beispielwerte)', st.spannungen, () => { st.spannungen = !st.spannungen; buehne.classList.toggle('spannungen', st.spannungen); anzeigen(); }, { ico: 'messgeraet' })),
-      gruppe('', zuruecksetzen(() => { W4 = neuW4(); zeige(); })));
+  function lage() {
+    if (st.stand < 0) return START4;
+    const sta = STATIONEN4[st.stand], nr = st.stand + 1;
+    const zeigen = `${nr} ${sta.name}: ${sta.zeigen || sta.text}`;
+    return { ico: sta.hinweisIco || sta.ico, zeigen, sprechen: `${sta.name}. ${sta.text}${sta.warn ? ' ' + sta.warn : ''}` };
   }
-  function anzeigen() { ringe.forEach((g, i) => g.classList.toggle('aktiv', STATIONEN[i].id === st.info)); schild(); statusZeichnen(); steuerZeichnen(); }
-  function starten(auto) {
-    st.auto = auto; st.stand = 0; st.fertig = false; kopf = 0; st.laeuft = true; pause = 0.9; ziel = abstand[1];
-    buehne.classList.remove('hell'); st.info = STATIONEN[0].id; anzeigen();
+  function knoepfe() {
+    const amAnfang = st.stand < 0 && ziel === null, amEnde = st.stand === letzte && ziel === null;
+    let icoName, wort;
+    if (amAnfang) { icoName = 'play'; wort = 'Starte die Reise!'; }
+    else if (amEnde) { icoName = 'nochmal'; wort = 'Reise neu starten'; }
+    else if (pausiert) { icoName = 'play'; wort = 'Fortsetzen'; }
+    else { icoName = 'pause'; wort = 'Pause'; }
+    startKnopf.firstChild.innerHTML = ico(icoName);
+    startKnopf.lastChild.textContent = wort;
+    startKnopf.classList.toggle('angehalten', !amAnfang && !amEnde && pausiert);
+    weiterKnopf.disabled = amAnfang || amEnde;
   }
-  function weiter() {
-    if (st.laeuft && st.auto) { st.auto = false; anzeigen(); return; }   // Automatik anhalten, dann einzeln weiter
-    if (st.laeuft) return;
-    if (st.stand < 0 || st.fertig) { starten(false); return; }
-    ziel = abstand[st.stand + 1]; st.laeuft = true; pause = 0;
+  function ankommen(n, sprechen = true) {
+    st.stand = n;
+    markieren(); stromZeichnen(); knoepfe();
+    hinweisSetzen(pille, lage(), sprechen);
+  }
+  function fahreZu(n) {
+    detailSchliessen(bild, false);
+    sprechenStoppen();
+    if (pausiert || ruhig) { fort = abstand[n]; ankommen(n); return; }   // angehalten oder ruhige Bewegung: sofort hin
+    ziel = n;
+    markieren(); knoepfe();
+  }
+  function ausschnitt6() {
+    const t = s('g'); t.append($('.anlage', gruppen[5]).cloneNode(true), $('#w4kasten', svg).cloneNode(true));
+    svg.append(t); const b = svgAusschnitt(t, 8); t.remove(); return b;
+  }
+  function stationAntippen(n) {
+    ziel = null;
+    fort = abstand[n];
+    ankommen(n, false);
+    const sta = STATIONEN4[n], g = gruppen[n];
+    const extra = sta.trafo ? h('button', { class: 'knopf', type: 'button', onclick: () => spannungZeigen(bild, seiteFuer(bild, g)) }, icoEl('blitz'), h('span', {}, 'Was ist Spannung?')) : null;
+    detailZeigen(bild, { titel: `${n + 1} ${sta.name}`, seite: seiteFuer(bild, g), breit: !!sta.trafo,
+      bildEl: sta.trafo ? bildAus(trafoSvg(sta.trafo)) : n === 5 ? ausschnitt6() : svgAusschnitt($('.anlage', g), 8),
+      text: sta.text, warn: sta.warn, modell: MODELL4, extra });
   }
   schleife((dt) => {
-    if (st.laeuft) {
-      if (pause > 0) pause -= dt;
-      else if (kopf < ziel) kopf = Math.min(ziel, kopf + dt * (ruhig ? 160 : 260));
-      else {
-        st.stand++;
-        st.info = STATIONEN[st.stand].id;
-        if (st.stand >= STATIONEN.length - 1) { st.laeuft = false; st.fertig = true; buehne.classList.add('hell'); }
-        else if (st.auto) { ziel = abstand[st.stand + 1]; pause = 1.4; }
-        else st.laeuft = false;
-        anzeigen();
-      }
-    }
-    punkte.forEach((p, i) => {
-      const d = kopf - i * 15;
-      const sichtbar = (st.laeuft || st.stand >= 0) && d >= 0 && !st.fertig;
-      p.setAttribute('opacity', sichtbar ? String(1 - i * 0.11) : '0');
-      if (sichtbar) { const [x, y] = punktAuf(k, Math.min(d, k.gesamt - 0.1)); p.setAttribute('cx', x.toFixed(1)); p.setAttribute('cy', y.toFixed(1)); }
-    });
+    if (ziel === null) return;
+    fort = Math.min(abstand[ziel], fort + dt * 300);
+    stromZeichnen();
+    if (fort >= abstand[ziel]) { const n = ziel; ziel = null; ankommen(n); }
   });
-  links.append(
-    mehr('Was macht ein Transformator?',
-      'Ein Transformator, kurz Trafo, verändert die Spannung. Für den weiten Weg wird sie hochgesetzt, wie auf einer Treppe nach oben. Vor der Stadt und in der Straße geht es Stufe für Stufe wieder hinunter, bis die Spannung zur Steckdose passt.',
-      'Im Trafo dreht sich nichts: Zwei Drahtspulen sitzen auf einem Eisenkern. Sie geben die Energie über Magnetismus weiter, ohne sich zu berühren.'),
-    mehr('Freileitung oder Erdkabel?',
-      'Freileitungen hängen an Masten. Sie sind günstiger und leichter zu reparieren.',
-      'Erdkabel liegen unter der Erde. Man sieht sie nicht, und Sturm oder Schnee können ihnen kaum schaden. In Städten liegen fast alle Leitungen unter der Erde. Erdkabel zu verlegen ist aber teurer.'),
-    mehr('Warum ist Netzspannung gefährlich?',
-      'An der Steckdose ist die Spannung so hoch, dass Strom durch den Körper fließen kann. Das ist lebensgefährlich. Darum: Nie etwas in die Steckdose stecken, keine Kabel aufschneiden, Abstand von Stromleitungen und Umspannwerken halten.',
-      'Die Knopfzelle der Weihnachtskarte hat nur 3 Volt. Damit kann man sicher basteln.'),
-    modellKarte('Die Punkte zeigen, wie Energie übertragen wird. Sie zeigen nicht, wie einzelne Elektronen reisen: Die schwingen in den Leitungen nur ein kleines Stück hin und her. Die Energie kommt trotzdem fast sofort an.'));
-  rechts.append(impulse(['Warum gibt es große Strommasten?', 'Warum liegen manche Leitungen unter der Erde?', 'Warum ist Netzspannung gefährlich?']));
-  anzeigen();
+
+  const startKnopf = h('button', { class: 'knopf reise-start', type: 'button' }, h('span', { class: 'ico' }), h('span', {}));
+  startKnopf.addEventListener('click', () => {
+    const amAnfang = st.stand < 0 && ziel === null, amEnde = st.stand === letzte && ziel === null;
+    if (amAnfang) { fahreZu(0); return; }
+    if (amEnde) { st.stand = -1; fort = 0; stromZeichnen(); fahreZu(0); return; }
+    pausiert = !pausiert;
+    pauseAnwenden();
+  });
+  bild.append(startKnopf);
+  const weiterKnopf = h('button', { class: 'knopf weiter-gross', type: 'button', onclick: () => {
+    if (ziel !== null) { fort = abstand[ziel]; const n = ziel; ziel = null; ankommen(n); return; }   // unterwegs: gleich ankommen
+    if (st.stand < letzte) fahreZu(st.stand + 1);
+  } }, h('span', {}, 'Weiter'), icoEl('pfeil'));
+  const zurueck = h('button', { class: 'knopf klein-symbol', type: 'button', title: 'Alles wie am Anfang', onclick: () => { W4 = neuW4(); zeige(); } }, icoEl('nochmal'), h('span', {}, 'Zurücksetzen'));
+  aktionen.append(weiterKnopf, zurueck);
+
+  gruppen.forEach((g, i) => tippbar(g, () => stationAntippen(i)));
+  $('#w4kasten', svg).addEventListener('click', () => stationAntippen(5));
+  svg.addEventListener('click', (e) => { if (!e.target.closest('.ding, .klick')) detailSchliessen(bild); });
+  lauschen(document, 'keydown', (e) => { if (e.key === 'Escape') detailSchliessen(bild); });
+  lauschen(document, 'pausewechsel', knoepfe);
+
+  markieren(); stromZeichnen(); knoepfe();
+  hinweisSetzen(pille, lage(), false);
+  sage(SPRACHE.text);
 }
 
 
@@ -2503,7 +2727,7 @@ const sternNr = (n) => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24
 const WELTEN = [
   { id: 'ohne-strom', name: 'Eine Welt ohne Strom', ico: 'lampe', mount: weltOhneStrom, neu: true, nacht: true },
   { id: 'quellen', name: 'Woher kommt der Strom?', ico: 'rotor', mount: weltQuellen, neu: true, nacht: true },
-  { id: 'reise', name: 'Die Reise des Stroms', ico: 'leitung', mount: weltReise },
+  { id: 'reise', name: 'Die Reise des Stroms', ico: 'leitung', mount: weltReise, neu: true },
   { id: 'zukunft', name: 'Die Stadt der Zukunft', ico: 'speicher', mount: weltZukunft },
   { id: 'labor', name: 'Das Stromkreis-Labor', ico: 'led', mount: weltLabor },
   { id: 'karte', name: 'Die Weihnachtskarte', ico: 'karte', mount: weltKarte },
@@ -2559,6 +2783,7 @@ function pauseAnwenden() {
   $('#pauseText').textContent = pausiert ? 'Abspielen' : 'Pause';
   b.title = pausiert ? 'Bewegung fortsetzen' : 'Bewegung anhalten';
   b.setAttribute('aria-label', b.title);
+  document.dispatchEvent(new Event('pausewechsel'));
 }
 function tonAnzeigen() {
   const b = $('#tonKnopf');
