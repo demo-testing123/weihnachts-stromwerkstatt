@@ -344,25 +344,40 @@ details.mehr > summary:focus-visible { outline: 4px solid var(--licht-2); outlin
 .wasserstrahl { stroke-dasharray: 12 6; }
 @keyframes fliessen72 { to { stroke-dashoffset: -72; } }
 
-/* Welt „Stadt der Zukunft“ */
-.welt.w5welt { --rand: 330px; }
-.bilanz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12em), 1fr)); gap: 8px; }
-.bilanz > div { background: var(--eis); border-radius: 16px; padding: .45em .7em; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.bilanz b { font-size: .8em; text-transform: uppercase; letter-spacing: .05em; color: var(--nacht-2); display: flex; align-items: center; gap: .3em; }
-.bilanz b svg { width: 1.4em; height: 1.4em; }
-.energie { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; min-height: 1.2em; font-variant-numeric: tabular-nums; }
-.energie i { width: .9em; height: .9em; border-radius: 50%; background: var(--licht); box-shadow: 0 0 0 2px var(--licht-2) inset; display: inline-block; }
-.energie i.weg { background: var(--beere-hell); box-shadow: 0 0 0 2px var(--beere) inset; }
-.energie i.leer { background: transparent; box-shadow: 0 0 0 2px var(--grau) inset; }
-.energie i.gruen { background: var(--tanne-hell); box-shadow: 0 0 0 2px var(--tanne) inset; }
-.energie i.fehlt { background: transparent; box-shadow: 0 0 0 2px var(--beere) inset; }
-.energie em { font-style: normal; font-weight: 800; margin-left: .3em; font-size: .9em; }
-.ergebnis { font-weight: 850; border-radius: 16px; padding: .45em .8em; }
-.ergebnis.gut { background: var(--tanne-hell); color: #1f6342; }
-.ergebnis.knapp { background: var(--beere-hell); color: #9c2c27; }
-.ergebnis.mehr { background: var(--licht-hell); color: #8a5a00; }
-.w5 .flackern { animation: funkeln .25s steps(2) infinite; }
-.w5 .rotor-dyn { will-change: transform; }
+/* Kapitel 4 „Die Stadt der Zukunft“ (Handbuch 2.0, S. 12–13) */
+.kacheln5 { position: absolute; z-index: 5; top: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 14px; }
+.kachel5 { font: inherit; border: 0; cursor: pointer; width: 8.4em; min-height: 6.3em; border-radius: 24px; background: var(--weiss); color: var(--nacht); box-shadow: 0 6px 0 var(--eis-2), 0 12px 24px rgba(10, 19, 48, .22); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1em; padding: .45em .4em; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.kachel5 .ico svg { width: 2.9em; height: 2.9em; display: block; }
+.kachel5 .wort { font-weight: 850; font-size: 1.08em; line-height: 1.1; }
+.kachel5 small { font-weight: 700; font-size: .8em; opacity: .85; }
+.kachel5.hell { background: #e6f4ff; box-shadow: 0 6px 0 #9fc6e8, 0 12px 24px rgba(10, 19, 48, .22); }
+.kachel5.dunkel { background: #1b2a5e; color: #fff; box-shadow: 0 6px 0 #0d1636, 0 12px 24px rgba(10, 19, 48, .3); }
+.kachel5.an { background: var(--licht-hell); box-shadow: 0 6px 0 var(--licht-2), 0 0 0 4px var(--licht) inset, 0 12px 24px rgba(10, 19, 48, .22); }
+.kachel5.aus { background: var(--weiss); color: var(--nacht); }
+.kachel5.aus .ico { opacity: .55; }
+.kachel5:active { transform: translateY(4px); }
+.kachel5:focus-visible { outline: 4px solid var(--licht-2); outline-offset: 3px; }
+.w5 .himmel-nacht, .w5 .sterne5, .w5 .mond5 { opacity: 0; transition: opacity .8s; }
+.w5.nacht5 .himmel-nacht, .w5.nacht5 .sterne5, .w5.nacht5 .mond5 { opacity: 1; }
+.w5 .sonne5, .w5 .wolken5 { transition: opacity .8s; }
+.w5.nacht5 .sonne5, .w5.nacht5 .wolken5 { opacity: 0; }
+.w5 .fenster5 { fill: #cfe6fb; transition: fill .8s; }
+.w5.nacht5 .fenster5 { fill: #ffd66b; }
+.w5 .panel5 { fill: #2d5aa8; transition: fill .8s; }
+.w5.nacht5 .panel5 { fill: #142447; }
+.w5 .rotor { transform-box: view-box; animation: drehen 3s linear infinite; }
+.w5.windstill .rotor { animation-play-state: paused; }
+.w5 .windlinien5 { transition: opacity .5s; }
+.w5.windstill .windlinien5 { opacity: 0; }
+.w5 .lk5 { fill: var(--c); transition: fill .6s; }
+.w5.sparen .deko-u .lk5, .w5.fehlt .deko-u .lk5, .w5.fehlt .deko-o .lk5 { fill: #8d93a8; }
+.w5 .fluss5 { display: none; }
+.w5 .fluss5.an { display: inline; }
+.w5 .punkte5 { stroke-dasharray: 0 32; animation: fliessen 1.1s linear infinite; }
+.w5 .seg5 { fill: #e3e8ef; transition: fill .4s; }
+.w5 .seg5.voll { fill: #4cc46a; }
+.w5 .seg5.geht { fill: #b9ebc6; }
+.w5 .seg5.kommt { fill: #fff3c4; stroke: #ffc83d; stroke-width: 2; }
 
 /* Welt „Stromkreis-Labor“ */
 #w2hitze { transition: opacity .4s; }
@@ -1866,260 +1881,247 @@ function weltReise(main) {
 }
 
 
-/* ================================================================ Welt 4: Die Stadt der Zukunft ================================================================ */
-const VERBRAUCHER = {
-  haeuser: { name: 'Häuser', p: 3, ico: 'haus', ziel: [320, 430], warn: [326, 362] },
-  schule: { name: 'Schule', p: 2, ico: 'schule', ziel: [636, 440], warn: [636, 318] },
-  bahn: { name: 'Straßenbahn', p: 2, ico: 'bahn', ziel: [700, 512], warn: null },
-  laternen: { name: 'Laternen', p: 1, ico: 'lampe', ziel: [560, 470], warn: [560, 432] },
-  markt: { name: 'Weihnachtsmarkt', p: 2, ico: 'markt', ziel: [800, 446], warn: [800, 402] },
-};
-const SPEICHER_MAX = 10, NETZ_MAX = 3;
-const istTag = (stunde) => stunde >= 7 && stunde < 18;
-const TAGESZEITEN = [{ name: 'Morgen', stunde: 8, ico: 'morgen', von: 5, bis: 10 }, { name: 'Mittag', stunde: 12, ico: 'sonne', von: 11, bis: 15 }, { name: 'Abend', stunde: 18, ico: 'abend', von: 16, bis: 20 }, { name: 'Nacht', stunde: 22, ico: 'mond', von: 21, bis: 28 }];
-const SZENARIEN = {
-  sonne: { name: 'Ein sonniger Tag', ico: 'sonne', ziel: 'Viel Sonne! Versorgt die Stadt und speichert den Überschuss für den Abend. Startet die Zeit und beobachtet den Speicher.',
-    setze: { stunde: 9, sonne: 3, wind: 2, speicher: 2, speicherAn: true, bio: false, netzAn: false, sparen: false, an: { haeuser: true, schule: true, bahn: true, laternen: false, markt: false } } },
-  nacht: { name: 'Eine windstille Nacht', ico: 'mond', ziel: 'Keine Sonne und kein Wind. Wie bleibt die Stadt trotzdem versorgt? Probiert Speicher, Biogas und das Stromnetz aus und schaltet aus, was nachts niemand braucht.',
-    setze: { stunde: 21, sonne: 2, wind: 0, speicher: 6, speicherAn: true, bio: false, netzAn: false, sparen: false, an: { haeuser: true, schule: true, bahn: true, laternen: true, markt: true } } },
-  schlau: { name: 'Die schlaue Energiestadt', ico: 'sparen', ziel: 'Am Abend reicht die Energie nicht für alles. Spart Energie, schaltet Unnötiges aus und nutzt, was die Stadt sonst noch hat. Häuser, Straßenbahn und Laternen sollen versorgt bleiben.',
-    setze: { stunde: 18, sonne: 1, wind: 2, speicher: 2, speicherAn: true, bio: false, netzAn: false, sparen: false, an: { haeuser: true, schule: true, bahn: true, laternen: true, markt: true } } },
-};
-const neuW5 = () => ({ stunde: 12, sonne: 2, wind: 2, speicher: 4, speicherAn: true, bio: false, netzAn: false, sparen: false,
-  an: { haeuser: true, schule: true, bahn: true, laternen: false, markt: false }, laeuft: false, szenario: null, bahnX: 600 });
+/* ================================================================ Kapitel 4: Die Stadt der Zukunft (Handbuch 2.0, S. 12–13) ================================================================
+   Drei Hauptaktionen als große Kacheln im Himmel: Tag/Nacht, Wind an/aus, Energiesparen. Sonne, Windräder, Speicher, Stadt,
+   Stromnetz und Biogas im Bild antippbar. „Nächster Schritt“ statt laufender Uhr. Modell in Energiepunkten pro Schritt
+   (Beispielwerte, keine Messdaten): Sonne Tag 4 / Nacht 0, Wind an 4 / aus 0, Bedarf 6 / Sparen 4, Speicher 0–10, Start 4. */
+const MODELL5 = { sonneTag: 4, wind: 4, bedarf: 6, bedarfSparen: 4, max: 10, start: 4 };
+const MODELLHINWEIS5 = 'Die Energiepunkte sind Beispielwerte für unser Spiel, keine Messdaten.';
+const neuW5 = () => ({ nacht: false, wind: true, sparen: false, speicher: MODELL5.start, begonnen: false });
 let W5 = neuW5();
-const bedarfVon = (id) => (id === 'haeuser' && W5.sparen ? 2 : VERBRAUCHER[id].p);
-/* Energiebilanz für eine Modellstunde. Der Speicher gibt nur ab, was er vorher aufgenommen hat. */
-function rechne() {
-  const st = W5, tag = istTag(st.stunde), mittag = st.stunde >= 9 && st.stunde <= 15;
-  const sonneP = tag ? (mittag ? st.sonne * 2 : st.sonne) : 0, windP = st.wind * 2, bioP = st.bio ? 2 : 0;
-  const erzeugung = sonneP + windP + bioP;
-  const wichtig = ['haeuser', 'bahn', tag ? 'schule' : 'laternen', tag ? 'laternen' : 'schule', 'markt'];   // Reihenfolge bei Mangel
-  const an = wichtig.filter((id) => st.an[id]);
-  const bedarf = an.reduce((n, id) => n + bedarfVon(id), 0);
-  const speicherVerf = st.speicherAn ? st.speicher : 0, netzVerf = st.netzAn ? NETZ_MAX : 0;
-  let rest = erzeugung + speicherVerf + netzVerf;
-  const versorgt = new Set(), ohne = [];
-  for (const id of an) { const p = bedarfVon(id); if (p <= rest) { versorgt.add(id); rest -= p; } else ohne.push(id); }
-  const genutzt = [...versorgt].reduce((n, id) => n + bedarfVon(id), 0);
-  let laden = 0, entladen = 0, imp = 0, exp = 0, ungenutzt = 0;
-  if (genutzt >= erzeugung) {
-    const fehlt = genutzt - erzeugung;
-    entladen = Math.min(fehlt, speicherVerf);
-    imp = fehlt - entladen;
-  } else {
-    const ueber = erzeugung - genutzt;
-    laden = st.speicherAn ? Math.min(ueber, SPEICHER_MAX - st.speicher) : 0;
-    exp = st.netzAn ? Math.min(ueber - laden, NETZ_MAX) : 0;
-    ungenutzt = ueber - laden - exp;
-  }
-  return { tag, sonneP, windP, bioP, erzeugung, bedarf, genutzt, versorgt, ohne, mangel: bedarf - genutzt, laden, entladen, imp, exp, ungenutzt };
+function rechne5(st) {
+  const erz = (st.nacht ? 0 : MODELL5.sonneTag) + (st.wind ? MODELL5.wind : 0);
+  const bedarf = st.sparen ? MODELL5.bedarfSparen : MODELL5.bedarf, diff = erz - bedarf;
+  const rein = diff > 0 ? Math.min(diff, MODELL5.max - st.speicher) : 0;
+  const raus = diff < 0 ? Math.min(-diff, st.speicher) : 0;
+  return { erz, bedarf, diff, rein, raus, fehlt: diff < 0 ? -diff - raus : 0, direkt: Math.min(erz, bedarf) };
 }
-const SZENE_STADT = `
-<svg viewBox="0 0 1000 600" role="img" aria-label="Kleine Stadt mit Windrädern, Solardächern, Biogasanlage, Batteriespeicher, Stromnetz und Verbrauchern">
+function lage5(st, r) {
+  if (r.fehlt > 0 && r.raus === 0) return { ico: 'warnung', zeigen: 'Speicher leer – Energie fehlt. Die Weihnachtsbeleuchtung bleibt aus.' };
+  if (r.fehlt > 0) return { ico: 'warnung', zeigen: 'Der Speicher reicht nicht ganz: Energie fehlt. Die Weihnachtsbeleuchtung bleibt aus.' };
+  if (r.rein > 0) return { ico: 'speicher', zeigen: 'Speicher lädt: Es entsteht mehr Energie, als die Stadt braucht.' };
+  if (r.diff > 0) return { ico: 'ja', zeigen: 'Alles versorgt. Der Speicher ist voll.' };
+  if (r.raus > 0) return { ico: 'ja', zeigen: 'Alles versorgt: Der Speicher gibt Energie an die Stadt.' };
+  return { ico: 'ja', zeigen: 'Alles versorgt.' };
+}
+const EINFUEHRUNG5 = { ico: 'sprechen', zeigen: 'Unsere Stadt braucht Energie. Was passiert, wenn es dunkel wird?',
+  sprechen: 'Unsere Stadt braucht Energie. Sonne und Wind helfen uns. Was passiert, wenn es dunkel wird?' };
+
+/* ---- Zeichnungen */
+const fenster5 = (x, y, spalten, zeilen, dx = 22, dy = 24, b = 12, hh = 13) => Array.from({ length: spalten * zeilen }, (_, i) => `<rect class="fenster5" x="${x + (i % spalten) * dx}" y="${y + Math.floor(i / spalten) * dy}" width="${b}" height="${hh}" rx="2"/>`).join('');
+const lichterkette5 = (punkte, cls) => `<g class="${cls}">${punkte.map(([x, y], i) => `<circle class="lk5" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" style="--c:${['#ffc83d', '#ff5a4a', '#5aa9ff', '#5fd27a'][i % 4]}"/>`).join('')}</g>`;
+const bogen5 = (x0, y0, x1, y1, n, durch = 8) => Array.from({ length: n }, (_, i) => { const t = i / (n - 1); return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + Math.sin(t * Math.PI) * durch]; });
+function solardach5(x0, y0, x1, y1, reihen = 2, spalten = 5) {
+  let g = '';
+  for (let r = 0; r < reihen; r++) for (let c = 0; c < spalten; c++) {
+    const t0 = c / spalten, t1 = (c + 1) / spalten, a = r / reihen, b = (r + 1) / reihen;
+    const p = (t, u) => [x0 + (x1 - x0) * t + u * 14, y0 + (y1 - y0) * t + u * 26];
+    const pts = [p(t0, a), p(t1, a), p(t1, b), p(t0, b)].map(([x, y]) => `${(x + 1).toFixed(1)},${(y + 1).toFixed(1)}`).join(' ');
+    g += `<polygon class="panel5" points="${pts}" stroke="#c9dcee" stroke-width="1.6"/>`;
+  }
+  return g;
+}
+function haus5(x, y, b, hoch, farbe, dach = '#b5523b') {
+  return `<rect x="${x}" y="${y - hoch}" width="${b}" height="${hoch}" fill="${farbe}" stroke="#8a6a4a" stroke-width="2"/>
+  <path d="M${x - 10} ${y - hoch + 2} L${x + b / 2} ${y - hoch - b * 0.36} L${x + b + 10} ${y - hoch + 2}Z" fill="${dach}"/>
+  <path d="M${x - 13} ${y - hoch + 1} L${x + b / 2} ${y - hoch - b * 0.36 - 5} L${x + b + 13} ${y - hoch + 1} L${x + b + 3} ${y - hoch - 4} L${x + b / 2} ${y - hoch - b * 0.36 + 4} L${x - 3} ${y - hoch - 4}Z" fill="#fff"/>`;
+}
+const SZENE_STADT = () => `
+<svg viewBox="0 0 1200 600" role="img" aria-label="Eine Stadt im Winter mit Windrädern, Solardächern, einem großen Speicher, Straßenbahn und Weihnachtsmarkt">
 <defs>
-  <linearGradient id="w5tag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fcdf5"/><stop offset="1" stop-color="#e6f5ff"/></linearGradient>
-  <linearGradient id="w5nacht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1a3a"/><stop offset="1" stop-color="#2d3f70"/></linearGradient>
-  <radialGradient id="w5g"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffc83d" stop-opacity="0"/></radialGradient>
+  <linearGradient id="w5tag" gradientUnits="userSpaceOnUse" x1="0" y1="-300" x2="0" y2="340"><stop offset="0" stop-color="#4fa3e8"/><stop offset=".6" stop-color="#9fd3f5"/><stop offset="1" stop-color="#e6f4ff"/></linearGradient>
+  <linearGradient id="w5nacht" gradientUnits="userSpaceOnUse" x1="0" y1="-300" x2="0" y2="340"><stop offset="0" stop-color="#0f1a44"/><stop offset=".6" stop-color="#22397a"/><stop offset="1" stop-color="#4a64a8"/></linearGradient>
+  <radialGradient id="w5glanz"><stop offset="0" stop-color="#ffe58a" stop-opacity=".8"/><stop offset="1" stop-color="#ffe58a" stop-opacity="0"/></radialGradient>
 </defs>
-<rect id="w5himmel" width="1000" height="600" fill="url(#w5tag)"/>
-<g id="w5sterne" fill="#fff"><circle cx="90" cy="60" r="2"/><circle cx="260" cy="40" r="1.8"/><circle cx="410" cy="90" r="2.2"/><circle cx="560" cy="50" r="1.6"/><circle cx="700" cy="110" r="2"/><circle cx="960" cy="60" r="1.8"/><circle cx="330" cy="150" r="1.4"/><circle cx="620" cy="170" r="1.6"/></g>
-<g id="w5sonne"><circle cx="840" cy="96" r="58" fill="#ffc83d" opacity=".25"/><circle cx="840" cy="96" r="38" fill="#ffc83d"/></g>
-<g id="w5mond"><circle cx="840" cy="96" r="34" fill="#fff6d6"/><circle cx="856" cy="86" r="30" fill="#18244a"/></g>
-<g id="w5wolken" fill="#fff"></g>
-<g id="w5uhr"><rect x="16" y="14" width="176" height="56" rx="18" fill="#fff" opacity=".94"/><text id="w5uhrText" x="104" y="53" text-anchor="middle" font-size="31" font-weight="900" fill="#1b2745">12:00</text></g>
-<path d="M0 420 Q200 360 420 410 T1000 400 V600 H0Z" fill="#dbe9f5"/>
-<rect y="480" width="1000" height="120" fill="#f4f8ff"/>
-<rect y="530" width="1000" height="26" fill="#b9c4d4"/><path d="M0 538 H1000 M0 548 H1000" stroke="#8d9bb5" stroke-width="2"/>
-<path d="M40 494 H960" stroke="#1b2745" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".55"/>
-<g id="w5wind1"><path d="M106 480 L108 262 H112 L114 480Z" fill="#fff" stroke="#c9dcee"/><g class="rotor-dyn" id="w5r1"><path d="M110 262 L114 196 L106 196Z M110 262 L166 294 L162 300Z M110 262 L58 300 L54 294Z" fill="#fff" stroke="#9fb6cc" stroke-width="1.5"/><circle cx="110" cy="262" r="7" fill="#dfe6ef" stroke="#9fb6cc"/></g></g>
-<g id="w5wind2"><path d="M186 480 L188 300 H192 L194 480Z" fill="#fff" stroke="#c9dcee"/><g class="rotor-dyn" id="w5r2"><path d="M190 300 L193 250 L187 250Z M190 300 L233 324 L230 329Z M190 300 L150 329 L147 324Z" fill="#fff" stroke="#9fb6cc" stroke-width="1.5"/><circle cx="190" cy="300" r="6" fill="#dfe6ef" stroke="#9fb6cc"/></g></g>
-<g class="klick" id="w5bio" tabindex="0" role="button" aria-label="Biogasanlage an oder aus">
-  <rect class="treffer" x="2" y="410" width="98" height="76" rx="12"/>
-  <path d="M10 480 a40 40 0 0 1 80 0Z" fill="#2f8a5a"/><rect x="8" y="476" width="84" height="7" rx="2" fill="#8d9bb5"/>
-  <path id="w5bioFlamme" d="M50 420c6 7 6 12 0 16-6-4-6-9 0-16Z" fill="#5aa0ff"/>
-  <text x="50" y="472" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">Biogas</text>
+<rect x="-900" y="-500" width="3000" height="1600" fill="url(#w5tag)"/>
+<rect class="himmel-nacht" x="-900" y="-500" width="3000" height="1600" fill="url(#w5nacht)"/>
+<g class="sterne5">${Array.from({ length: 60 }, (_, i) => `<circle cx="${(-500 + zufall2(i + 900) * 2200).toFixed(0)}" cy="${(-260 + zufall2(i + 700) * 480).toFixed(0)}" r="${(1 + zufall2(i + 17) * 1.7).toFixed(1)}" fill="#fff" opacity="${(0.5 + zufall2(i + 23) * 0.45).toFixed(2)}"/>`).join('')}</g>
+<g class="wolken5" fill="#fff" opacity=".9"><ellipse cx="80" cy="150" rx="56" ry="18"/><ellipse cx="112" cy="138" rx="34" ry="20"/><ellipse cx="1040" cy="120" rx="60" ry="17"/><ellipse cx="1010" cy="108" rx="30" ry="18"/></g>
+<g class="ding" data-obj="sonne" id="w5himmelskoerper" tabindex="0" role="button" aria-label="Sonne">
+  <rect class="treffer" x="88" y="22" width="124" height="124" rx="62"/>
+  <g class="sonne5"><circle cx="150" cy="84" r="62" fill="url(#w5glanz)"/><g stroke="#ffc83d" stroke-width="6" stroke-linecap="round">${Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<path d="M${(150 + Math.cos(a) * 40).toFixed(1)} ${(84 + Math.sin(a) * 40).toFixed(1)} L${(150 + Math.cos(a) * 54).toFixed(1)} ${(84 + Math.sin(a) * 54).toFixed(1)}"/>`; }).join('')}</g><circle cx="150" cy="84" r="31" fill="#ffd23d" stroke="#f5a623" stroke-width="3"/></g>
+  <g class="mond5"><path d="M164 50a36 36 0 1 0 22 58 30 30 0 0 1-22-58Z" fill="#fff3c4" stroke="#e8c26a" stroke-width="3"/></g>
 </g>
-<g class="klick" data-v="haeuser" id="w5haeuser" tabindex="0" role="button" aria-label="Häuser an oder aus">
-  <rect class="treffer" x="226" y="372" width="202" height="112" rx="10"/>
-  ${[0, 1, 2].map((i) => { const x = 236 + i * 64; return `<rect x="${x}" y="410" width="54" height="70" fill="#e7d2b4" stroke="#8f6a4a" stroke-width="3"/><path d="M${x - 6} 412 L${x + 27} 378 L${x + 60} 412Z" fill="#1f3f7a" stroke="#7fc8f8" stroke-width="2"/><path d="M${x + 6} 404 L${x + 27} 384 M${x + 48} 404 L${x + 27} 384" stroke="#7fc8f8" stroke-width="1.5"/><rect class="fenster" x="${x + 8}" y="424" width="14" height="14" fill="#5b6786"/><rect class="fenster" x="${x + 32}" y="424" width="14" height="14" fill="#5b6786"/><rect x="${x + 20}" y="452" width="14" height="28" fill="#8f6a4a"/>`; }).join('')}
+<!-- Hügel und Wald -->
+<path d="M-900 330 Q100 250 420 300 T1000 270 T2100 300 V1100 H-900Z" fill="#dfeaf8"/>
+<g fill="#2f6a6a">${Array.from({ length: 80 }, (_, i) => { const x = -400 + i * 26, hh = 22 + zufall2(i + 240) * 22, y = 318 + zufall2(i + 211) * 10; return `<path d="M${x} ${y} L${x + 10} ${y - hh} L${x + 20} ${y}Z"/>`; }).join('')}</g>
+<path d="M-900 352 Q200 316 600 350 T2100 344 V1100 H-900Z" fill="#edf3fc"/>
+<!-- Biogas auf dem Hügel -->
+<g class="ding" data-obj="biogas" tabindex="0" role="button" aria-label="Biogasanlage">
+  <rect class="treffer" x="890" y="252" width="130" height="92" rx="16"/>
+  <path d="M902 336 V318 A28 28 0 0 1 958 318 V336Z" fill="#3fa06a" stroke="#2f8a5a" stroke-width="2"/><path d="M908 306 A28 28 0 0 1 952 306 Q930 298 908 306Z" fill="#fff"/>
+  <path d="M960 336 V322 A22 22 0 0 1 1004 322 V336Z" fill="#2f8a5a"/><path d="M965 312 A22 22 0 0 1 999 312 Q982 306 965 312Z" fill="#fff"/>
+  <circle cx="930" cy="324" r="9" fill="#fff"/><path d="M924 328 c0-8 6-12 12-12 0 8-6 12-12 12Z" fill="#2f8a5a"/>
 </g>
-<g class="klick" id="w5speicher" tabindex="0" role="button" aria-label="Batteriespeicher benutzen oder nicht"><rect class="treffer" x="430" y="366" width="120" height="118" rx="10"/>
-  <rect x="436" y="384" width="108" height="96" rx="10" fill="#2f8a5a" stroke="#1f6342" stroke-width="3"/><rect x="474" y="374" width="32" height="12" rx="3" fill="#8d9bb5"/>
-  <text x="490" y="408" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">Speicher</text>
-  <g id="w5balken"></g>
-  <text id="w5speicherText" x="490" y="474" text-anchor="middle" font-size="13" font-weight="800" fill="#fff"></text></g>
-<g class="klick" data-v="schule" id="w5schule" tabindex="0" role="button" aria-label="Schule an oder aus"><rect class="treffer" x="560" y="330" width="152" height="154" rx="10"/>
-  <rect x="574" y="370" width="124" height="110" fill="#3d6fb6" stroke="#2a4f8a" stroke-width="3"/><path d="M566 372 L636 334 L706 372Z" fill="#2a4f8a"/><rect x="626" y="440" width="20" height="40" fill="#ffc83d"/>
-  ${[0, 1, 2].map((c) => [0, 1].map((r) => `<rect class="fenster" x="${586 + c * 38}" y="${386 + r * 26}" width="22" height="16" fill="#5b6786"/>`).join('')).join('')}</g>
-<g class="klick" data-v="markt" id="w5markt" tabindex="0" role="button" aria-label="Weihnachtsmarkt an oder aus"><rect class="treffer" x="716" y="408" width="170" height="76" rx="10"/>${[0, 1, 2].map((i) => { const x = 724 + i * 54; return `<rect x="${x}" y="444" width="46" height="36" fill="#e7d2b4"/><path d="M${x - 4} 446 L${x + 6} 424 H${x + 40} L${x + 50} 446Z" fill="#d4463f"/><path d="M${x + 8} 424 l-2 22 M${x + 23} 424 v22 M${x + 38} 424 l2 22" stroke="#fff" stroke-width="3"/>`; }).join('')}
-  <path d="M720 418 Q775 432 830 418 T940 418" fill="none" stroke="#1b2745" stroke-width="1.5"/>
-  ${Array.from({ length: 11 }, (_, i) => `<circle class="lichtlein" cx="${724 + i * 20}" cy="${422 + (i % 2) * 4}" r="4" fill="#5b6786"/>`).join('')}</g>
-<g class="klick" data-v="laternen" id="w5laternen" tabindex="0" role="button" aria-label="Laternen an oder aus">${[330, 560, 900].map((x) => `<rect class="treffer" x="${x - 20}" y="440" width="40" height="92" rx="10"/><path d="M${x} 528 V462" stroke="#4a5a80" stroke-width="5"/><circle class="laterne" cx="${x}" cy="458" r="9" fill="#5b6786"/><circle class="laternenschein" cx="${x}" cy="466" r="40" fill="url(#w5g)" opacity="0" pointer-events="none"/>`).join('')}</g>
-<g class="klick" id="w5netz" tabindex="0" role="button" aria-label="Stromnetz zu Nachbarregionen an oder aus"><rect class="treffer" x="938" y="360" width="62" height="126" rx="10"/>
-  <path d="M950 482 L966 384 H978 L994 482 M955 452 H989 M960 420 H984 M944 392 H1000" fill="none" stroke="#6b7690" stroke-width="4" stroke-linejoin="round"/>
-  <path id="w5netzLeitung" d="M944 392 Q920 382 900 380 M1000 392 Q1010 386 1020 384" fill="none" stroke="#2a2f3f" stroke-width="2.5"/>
-  <text x="972" y="376" text-anchor="middle" font-size="14" font-weight="900" fill="#1b2745" id="w5netzText">Netz</text></g>
-<path d="M0 488 H1000" stroke="#4a5a80" stroke-width="1.5" opacity=".6"/>
-<g class="klick" data-v="bahn" id="w5bahn" tabindex="0" role="button" aria-label="Straßenbahn an oder aus"><rect class="treffer" x="-6" y="482" width="132" height="58" rx="10"/><rect x="0" y="504" width="120" height="30" rx="10" fill="#d4463f"/><rect x="10" y="510" width="26" height="12" rx="3" fill="#cfefff"/><rect x="44" y="510" width="26" height="12" rx="3" fill="#cfefff"/><rect x="78" y="510" width="30" height="12" rx="3" fill="#cfefff"/><path d="M60 504 L52 488 H70" fill="none" stroke="#4a5a80" stroke-width="3"/></g>
-<g id="w5warn"></g>
-<g id="w5punkte"></g>
+<!-- Stromnetz am Rand -->
+<g class="ding" data-obj="netz" tabindex="0" role="button" aria-label="Stromnetz">
+  <rect class="treffer" x="1100" y="150" width="104" height="270" rx="16"/>
+  <path d="M1128 420 L1146 186 H1158 L1176 420 M1132 380 L1170 330 M1172 380 L1134 330 M1137 320 L1165 270 M1167 320 L1139 270 M1118 196 H1186 M1124 226 H1180" fill="none" stroke="#2d3a5c" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M1118 198 Q1060 230 1000 222 M1186 198 Q1260 220 1320 214 M1124 228 Q1070 254 1020 250 M1180 228 Q1260 246 1320 244" fill="none" stroke="#2a2f3f" stroke-width="2"/>
+  <path d="M1144 186 L1152 178 L1160 186Z M1116 193 H1188 V197 H1116Z" fill="#fff"/>
+</g>
+<!-- Windräder -->
+<g class="ding" data-obj="wind" tabindex="0" role="button" aria-label="Windräder">
+  <rect class="treffer" x="16" y="140" width="290" height="250" rx="18"/>
+  <g class="anlage">
+    <g class="windlinien5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"><path d="M24 186 q26 -14 52 0 M30 202 q20 -10 40 0"/><path d="M258 186 q24 -12 48 0 M266 202 q16 -8 32 0"/></g>
+    ${windrad2(70, 214, 172, 1)}${windrad2(165, 192, 194, 1.05)}${windrad2(250, 236, 150, .85)}
+  </g>
+</g>
+<!-- Haus hinten mit Solardach -->
+<g class="klick" data-obj="stadt">${haus5(372, 420, 150, 70, '#f1d7b0')}${fenster5(388, 372, 5, 2, 26, 24)}</g>
+<g class="ding" data-obj="sonne" tabindex="-1" role="button" aria-label="Solardach">${solardach5(370, 352, 446, 296, 2, 4)}</g>
+<!-- Stadt rechts -->
+<g class="ding" data-obj="stadt" id="w5stadt" tabindex="0" role="button" aria-label="Die Stadt: Häuser, Straßenbahn und Weihnachtsmarkt">
+  <rect class="treffer" x="540" y="200" width="560" height="356" rx="18"/>
+  <rect x="566" y="250" width="84" height="210" fill="#5d7cc4" stroke="#3d5a9a" stroke-width="2"/>${fenster5(578, 266, 3, 7, 24, 26)}
+  <rect x="656" y="296" width="78" height="164" fill="#7f95c2" stroke="#5d6e9a" stroke-width="2"/>${fenster5(668, 312, 3, 5, 22, 28)}
+  <rect x="562" y="244" width="92" height="9" rx="4" fill="#fff"/><rect x="652" y="290" width="86" height="9" rx="4" fill="#fff"/>
+  ${lichterkette5([...bogen5(566, 262, 650, 262, 7, 10), ...bogen5(656, 306, 734, 306, 6, 9)], 'deko-u')}
+  <g class="deko-u"><path class="lk5" style="--c:#ffd23d" d="M608 206 l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2Z" stroke="#f5a623" stroke-width="2"/></g>
+  <rect x="752" y="282" width="62" height="178" fill="#e9d7bd" stroke="#8a6a4a" stroke-width="2"/><path d="M744 284 L783 236 L822 284Z" fill="#8a4a33"/><path d="M741 285 L783 232 L825 285 L817 287 L783 242 L749 287Z" fill="#fff"/>
+  <circle cx="783" cy="312" r="16" fill="#fff" stroke="#8a6a4a" stroke-width="2.5"/><path d="M783 312 V302 M783 312 h8" stroke="#1b2745" stroke-width="2.5" stroke-linecap="round"/>${fenster5(766, 344, 2, 3, 22, 30, 12, 16)}
+  <g class="deko-u"><path class="lk5" style="--c:#ffd23d" d="M783 206 l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2Z" stroke="#f5a623" stroke-width="2"/></g>
+  ${haus5(830, 460, 92, 86, '#f1d7b0')}${fenster5(842, 394, 3, 2, 26, 28, 14, 16)}
+  ${haus5(936, 460, 80, 74, '#e7c9a0', '#8a4a33')}${fenster5(948, 404, 3, 2, 22, 26)}
+  <!-- Straßenbahn (wichtiger Dienst: bleibt immer versorgt) -->
+  <path d="M540 536 H1110 M540 546 H1110" stroke="#8d9bb5" stroke-width="3"/>
+  <path d="M600 470 L620 452 M680 470 L660 452 M612 452 H668" stroke="#3a3f4f" stroke-width="3"/>
+  <rect x="566" y="470" width="226" height="60" rx="16" fill="#d4463f" stroke="#9c2c27" stroke-width="2"/>${fenster5(584, 482, 6, 1, 32, 0, 22, 20)}
+  <rect x="566" y="512" width="226" height="8" fill="#fff" opacity=".6"/><circle cx="600" cy="532" r="7" fill="#3a3f4f"/><circle cx="756" cy="532" r="7" fill="#3a3f4f"/>
+  <!-- Straßenlaternen -->
+  ${[820, 1030].map((x) => `<path d="M${x} 534 V470" stroke="#3a3f4f" stroke-width="4"/><path d="M${x - 9} 470 h18 l-3-14 h-12Z" fill="#ffd66b" stroke="#3a3f4f" stroke-width="2"/>`).join('')}
+  <!-- Weihnachtsmarkt -->
+  <rect x="848" y="476" width="70" height="56" fill="#b5523b"/><rect x="856" y="484" width="54" height="26" fill="#ffe6a8"/><path d="M840 478 L858 452 H908 L926 478Z" fill="#d4463f"/><path d="M864 452 L860 478 M883 452 V478 M902 452 L906 478" stroke="#fff" stroke-width="6"/>
+  <rect x="930" y="476" width="70" height="56" fill="#8a4a33"/><rect x="938" y="484" width="54" height="26" fill="#ffe6a8"/><path d="M922 478 L940 452 H990 L1008 478Z" fill="#2f8a5a"/><path d="M946 452 L942 478 M965 452 V478 M984 452 L988 478" stroke="#fff" stroke-width="6"/>
+  ${lichterkette5([...bogen5(842, 480, 924, 480, 6, 8), ...bogen5(924, 480, 1006, 480, 6, 8)], 'deko-o')}
+  <!-- Weihnachtsbaum -->
+  <path d="M1070 540 L1102 470 H1088 L1112 420 H1098 L1116 380 L1134 420 H1120 L1144 470 H1130 L1162 540Z" fill="#2b6b58"/>
+  <rect x="1108" y="540" width="16" height="14" fill="#7a4f27"/>
+  ${lichterkette5([[1100, 400], [1126, 410], [1094, 440], [1120, 446], [1140, 456], [1086, 486], [1112, 494], [1138, 500], [1156, 520], [1080, 524], [1104, 528], [1130, 530]], 'deko-o')}
+  <g class="deko-o"><path class="lk5" style="--c:#ffd23d" d="M1116 360 l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2Z" stroke="#f5a623" stroke-width="2"/></g>
+</g>
+<!-- Speicher: große Batterie mit Füllstand -->
+<g class="ding" data-obj="speicher" id="w5speicher" tabindex="0" role="button" aria-label="Speicher">
+  <rect class="treffer" x="326" y="414" width="208" height="140" rx="18"/>
+  <g class="anlage">
+    <rect x="338" y="436" width="186" height="110" rx="12" fill="#3fa06a" stroke="#2f8a5a" stroke-width="3"/>
+    <rect x="332" y="428" width="198" height="14" rx="7" fill="#fff"/>
+    <rect x="356" y="458" width="134" height="62" rx="10" fill="#fff" stroke="#1f6342" stroke-width="4"/>
+    <rect x="490" y="476" width="12" height="26" rx="3" fill="#1f6342"/>
+    <g id="w5segmente">${Array.from({ length: 10 }, (_, i) => `<rect class="seg5" x="${362 + i * 12.6}" y="464" width="10" height="50" rx="2.5" style="transition-delay:${i * 50}ms"/>`).join('')}</g>
+    <text id="w5leer" x="423" y="496" text-anchor="middle" font-size="22" font-weight="900" fill="#9c2c27">leer</text>
+    <path d="M510 452 l-10 16 h8 l-4 13 12-18 h-8 l4-11Z" fill="#ffd23d"/>
+  </g>
+</g>
+<!-- Haus vorne links mit Solardach -->
+<g class="klick" data-obj="stadt">${haus5(30, 548, 262, 118, '#f1d7b0')}${fenster5(52, 452, 5, 2, 38, 40, 18, 22)}
+  <rect x="236" y="486" width="34" height="62" rx="4" fill="#8a4a33"/><circle cx="253" cy="472" r="11" fill="none" stroke="#2f8a5a" stroke-width="6"/>
+  ${lichterkette5(bogen5(22, 434, 300, 434, 14, 10), 'deko-o')}</g>
+<g class="ding" data-obj="sonne" tabindex="-1" role="button" aria-label="Solardach">${solardach5(36, 424, 150, 336, 2, 5)}</g>
+<!-- Lichtpunkte: Energieflüsse -->
+<g pointer-events="none">
+  <g class="fluss5" id="w5zurStadt"><path d="M262 300 Q450 170 640 262" fill="none" stroke="#fff3a8" stroke-width="5" opacity=".6"/><path class="punkte5" d="M262 300 Q450 170 640 262" fill="none" stroke="#ffd23d" stroke-width="11" stroke-linecap="round"/></g>
+  <g class="fluss5" id="w5zumSpeicher"><path d="M250 330 Q330 340 404 430" fill="none" stroke="#fff3a8" stroke-width="5" opacity=".6"/><path class="punkte5" d="M250 330 Q330 340 404 430" fill="none" stroke="#ffd23d" stroke-width="11" stroke-linecap="round"/></g>
+  <g class="fluss5" id="w5vomSpeicher"><path d="M500 432 Q560 380 640 420" fill="none" stroke="#fff3a8" stroke-width="5" opacity=".6"/><path class="punkte5" d="M500 432 Q560 380 640 420" fill="none" stroke="#ffd23d" stroke-width="11" stroke-linecap="round"/></g>
+</g>
+<path d="M-900 556 Q300 540 640 552 T2100 548 V1100 H-900Z" fill="#f6f9ff"/>
 </svg>`;
+
 function weltZukunft(main) {
   const st = W5;
-  const { buehne, svg, status, steuer, links, rechts } = geruest(main, { cls: 'w5', svg: SZENE_STADT, ar: 1000 / 600, extra: 'w5welt' });
-  status.setAttribute('aria-live', 'off');
-  const punkteG = $('#w5punkte', svg);
-  const bilanzEl = h('div', { class: 'status', style: 'padding:0', role: 'status' });
-  function flug(x1, y1, x2, y2, verz, farbe = '#ffc83d') {
-    if (pausiert) return;
-    const c = s('circle', { r: 9, fill: farbe, stroke: '#fff', 'stroke-width': 2.5, cx: 0, cy: 0 });
-    punkteG.append(c);
-    try {
-      const a = c.animate([{ transform: `translate(${x1}px, ${y1}px)`, opacity: 0 }, { transform: `translate(${x1}px, ${y1}px)`, opacity: 1, offset: 0.1 }, { transform: `translate(${x2}px, ${y2}px)`, opacity: 1, offset: 0.9 }, { transform: `translate(${x2}px, ${y2}px)`, opacity: 0 }],
-        { duration: ruhig ? 1400 : 1000, delay: verz, easing: 'ease-in-out', fill: 'both' });
-      a.onfinish = () => c.remove();
-      a.oncancel = () => c.remove();
-    } catch { c.remove(); }
+  const { kap, bild, svg, pille, aktionen } = kapitelGeruest(main, { cls: 'w5', svg: SZENE_STADT() });
+  /* drei große Kacheln im Himmel */
+  const kachel = (onclick) => h('button', { class: 'kachel5', type: 'button', onclick }, h('span', { class: 'ico' }), h('span', { class: 'wort' }), h('small', {}));
+  const kNacht = kachel(() => umschalten(() => { st.nacht = !st.nacht; }, st.nacht ? 'Die Sonne scheint wieder. Solarzellen brauchen Licht.' : 'Es wird Nacht. Solarzellen brauchen Licht.'));
+  const kWind = kachel(() => umschalten(() => { st.wind = !st.wind; }, st.wind ? 'Windstille. Windräder brauchen Wind.' : 'Der Wind weht. Windräder brauchen Wind.'));
+  const kSparen = kachel(() => umschalten(() => { st.sparen = !st.sparen; }, st.sparen ? 'Die ganze Weihnachtsbeleuchtung ist wieder an.' : 'Unnötige Weihnachtsbeleuchtung ist aus. Wenn wir weniger Strom brauchen, reicht die gespeicherte Energie länger.'));
+  bild.append(h('div', { class: 'kacheln5' }, kNacht, kWind, kSparen));
+  function kachelSetzen(k, icoName, wort, klein, cls, label) {
+    k.className = 'kachel5 ' + cls;
+    k.querySelector('.ico').innerHTML = ico(icoName);
+    k.querySelector('.wort').textContent = wort;
+    k.querySelector('small').textContent = klein;
+    k.setAttribute('aria-label', label);
   }
-  /* Energiepunkte fliegen: Erzeuger → Netz der Stadt → Verbraucher, Speicher oder Nachbarnetz */
-  function fluege(e) {
-    let v = 0;
-    for (let i = 0; i < e.sonneP; i++) flug(260 + (i % 3) * 64, 392, 260 + (i % 3) * 64, 494, (v++) * 60);
-    for (let i = 0; i < e.windP; i++) flug(i % 2 ? 190 : 110, i % 2 ? 300 : 262, i % 2 ? 190 : 110, 494, (v++) * 60);
-    for (let i = 0; i < e.bioP; i++) flug(50, 430, 50, 494, (v++) * 60);
-    for (let i = 0; i < e.entladen; i++) flug(490, 430, 490, 494, (v++) * 60, '#7cd38f');
-    for (let i = 0; i < e.imp; i++) flug(972, 392, 940, 494, (v++) * 60, '#7fc8f8');
-    let w = 0;
-    for (const id of Object.keys(VERBRAUCHER)) if (e.versorgt.has(id)) {
-      const [x, y] = VERBRAUCHER[id].ziel;
-      const echteX = id === 'bahn' ? Math.max(40, Math.min(960, st.bahnX + 60)) : x;
-      for (let i = 0; i < bedarfVon(id); i++) flug(echteX, 494, echteX, y, 700 + (w++) * 55);
-    }
-    for (let i = 0; i < e.laden; i++) flug(490, 494, 490, 430, 700 + (w++) * 55, '#7cd38f');
-    for (let i = 0; i < e.exp; i++) flug(940, 494, 972, 392, 700 + (w++) * 55, '#7fc8f8');
+  function zeichnen() {
+    const r = rechne5(st);
+    kap.classList.toggle('nacht5', st.nacht);
+    kap.classList.toggle('windstill', !st.wind);
+    kap.classList.toggle('sparen', st.sparen);
+    kap.classList.toggle('fehlt', r.fehlt > 0);
+    kachelSetzen(kNacht, st.nacht ? 'mond' : 'sonne', st.nacht ? 'Nacht' : 'Tag', 'antippen', st.nacht ? 'dunkel' : 'hell', `Tageszeit: ${st.nacht ? 'Nacht' : 'Tag'}. Antippen wechselt zu ${st.nacht ? 'Tag' : 'Nacht'}.`);
+    kachelSetzen(kWind, 'rotor', st.wind ? 'Wind an' : 'Wind aus', st.wind ? 'Windräder drehen' : 'Windstille', st.wind ? 'hell an' : 'aus', `Wind: ${st.wind ? 'an' : 'aus'}`);
+    kachelSetzen(kSparen, 'sparen', 'Energiesparen', st.sparen ? 'an' : 'aus', st.sparen ? 'an' : 'aus', `Energiesparen: ${st.sparen ? 'an' : 'aus'}`);
+    kWind.setAttribute('aria-pressed', String(st.wind)); kSparen.setAttribute('aria-pressed', String(st.sparen));
+    $('#w5himmelskoerper', svg).setAttribute('aria-label', st.nacht ? 'Mond: Nacht' : 'Sonne');
+    /* Speicher: volle Segmente, dazu Vorschau für den nächsten Schritt */
+    [...svg.querySelectorAll('.seg5')].forEach((seg, i) => {
+      seg.classList.toggle('voll', i < st.speicher - r.raus);
+      seg.classList.toggle('geht', i >= st.speicher - r.raus && i < st.speicher);
+      seg.classList.toggle('kommt', i >= st.speicher && i < st.speicher + r.rein);
+    });
+    $('#w5leer', svg).style.display = st.speicher === 0 ? '' : 'none';
+    $('#w5speicher', svg).setAttribute('aria-label', `Speicher: ${st.speicher} von ${MODELL5.max} Energiepunkten`);
+    $('#w5zurStadt', svg).classList.toggle('an', r.direkt > 0);
+    $('#w5zumSpeicher', svg).classList.toggle('an', r.rein > 0);
+    $('#w5vomSpeicher', svg).classList.toggle('an', r.raus > 0);
+    return r;
   }
-  let winkel = 0;
-  schleife((dt) => {
-    winkel += dt * st.wind * 110;
-    $('#w5r1', svg).setAttribute('transform', `rotate(${winkel} 110 262)`);
-    $('#w5r2', svg).setAttribute('transform', `rotate(${winkel * 1.15} 190 300)`);
-    if (st.an.bahn && aktuell.versorgt.has('bahn')) { st.bahnX += dt * 70; if (st.bahnX > 1000) st.bahnX = -130; }
-    $('#w5bahn', svg).setAttribute('transform', `translate(${st.bahnX.toFixed(1)} 0)`);
-  });
-  let aktuell = rechne();
-  function himmel() {
-    const tag = istTag(st.stunde);
-    $('#w5himmel', svg).setAttribute('fill', tag ? 'url(#w5tag)' : 'url(#w5nacht)');
-    $('#w5sterne', svg).setAttribute('opacity', tag ? 0 : 1);
-    $('#w5sonne', svg).setAttribute('opacity', tag ? 0.35 + st.sonne * 0.22 : 0);
-    $('#w5mond', svg).setAttribute('opacity', tag ? 0 : 1);
-    $('#w5uhrText', svg).textContent = `${String(st.stunde).padStart(2, '0')}:00 Uhr`;
-    const wolken = $('#w5wolken', svg); wolken.replaceChildren();
-    const n = tag ? 3 - st.sonne : 1;
-    [[650, 90], [420, 70], [250, 120]].slice(0, n).forEach(([x, y]) => wolken.append(s('path', { d: `M${x - 50} ${y + 16}a20 20 0 0 1 10-32 28 28 0 0 1 52-6 22 22 0 0 1 34 18 16 16 0 0 1-4 20Z`, fill: tag ? '#fff' : '#4a5a80', opacity: 0.95 })));
+  function hinweis(vorweg, sprechen) {
+    const r = rechne5(st);
+    if (!st.begonnen) { hinweisSetzen(pille, EINFUEHRUNG5, sprechen); return; }
+    const l = lage5(st, r);
+    hinweisSetzen(pille, { ...l, sprechen: [vorweg, l.zeigen].filter(Boolean).join(' ') }, sprechen);
   }
-  function stadt() {
-    const e = aktuell, v = (id) => st.an[id] && e.versorgt.has(id);
-    const setz = (sel, an, farbe) => svg.querySelectorAll(sel).forEach((el) => el.setAttribute('fill', an ? farbe : '#5b6786'));
-    setz('#w5haeuser .fenster', v('haeuser'), st.sparen ? '#fff0b0' : '#ffd76a');
-    setz('#w5schule .fenster', v('schule'), '#fff3c4');
-    setz('#w5markt .lichtlein', v('markt'), '#ffc83d');
-    setz('#w5laternen .laterne', v('laternen'), '#fff3c4');
-    svg.querySelectorAll('#w5laternen .laternenschein').forEach((el) => el.setAttribute('opacity', v('laternen') ? (e.tag ? 0.4 : 1) : 0));
-    const balken = $('#w5balken', svg); balken.replaceChildren();
-    for (let i = 0; i < SPEICHER_MAX; i++) balken.append(s('rect', { x: 446 + i * 9, y: 428, width: 7, height: 24, rx: 2, fill: i < st.speicher ? '#ffc83d' : '#1f6342' }));
-    $('#w5speicherText', svg).textContent = st.speicherAn ? `${st.speicher} von ${SPEICHER_MAX}` : 'nicht benutzt';
-    $('#w5speicher', svg).setAttribute('opacity', st.speicherAn ? 1 : 0.55);
-    $('#w5bioFlamme', svg).setAttribute('opacity', st.bio ? 1 : 0);
-    $('#w5bio', svg).setAttribute('opacity', st.bio ? 1 : 0.6);
-    $('#w5netzLeitung', svg).setAttribute('stroke', st.netzAn ? '#f59e0b' : '#8d9bb5');
-    $('#w5netzText', svg).textContent = st.netzAn ? 'Netz an' : 'Netz';
-    const warn = $('#w5warn', svg); warn.replaceChildren();
-    for (const id of e.ohne) {
-      const pos = VERBRAUCHER[id].warn || [Math.max(40, Math.min(960, st.bahnX + 60)), 478];
-      warn.append(s('g', { 'pointer-events': 'none' }, s('circle', { cx: pos[0], cy: pos[1], r: 15, fill: '#d4463f', stroke: '#fff', 'stroke-width': 3 }),
-        s('text', { x: pos[0], y: pos[1] + 7, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 900, fill: '#fff' }, '!')));
-    }
+  function umschalten(fn, satz) {
+    detailSchliessen(bild, false);
+    fn();
+    st.begonnen = true;
+    zeichnen();
+    hinweis(satz, true);
   }
-  const punkte = (n, cls = '') => Array.from({ length: n }, () => h('i', { class: cls }));
-  const zeile = (i, n, label) => h('div', { class: 'energie', title: label }, h('span', { class: 'ico', html: ico(i), style: 'width:1.35em;height:1.35em' }), ...punkte(n), h('em', {}, String(n)));
-  function ergebnis(e) {
-    if (e.mangel) return h('p', { class: 'ergebnis knapp' }, `Mangel: ${e.mangel} ${e.mangel === 1 ? 'Päckchen fehlt' : 'Päckchen fehlen'}. Nicht versorgt: ${e.ohne.map((id) => VERBRAUCHER[id].name).join(', ')}.`);
-    const hilfe = [];
-    if (e.entladen) hilfe.push(`der Speicher gibt ${e.entladen} ab`);
-    if (e.imp) hilfe.push(`das Stromnetz liefert ${e.imp}`);
-    if (hilfe.length) return h('p', { class: 'ergebnis gut' }, `Alles versorgt: ${hilfe.join(' und ')}.`);
-    const ueber = [];
-    if (e.laden) ueber.push(`${e.laden} in den Speicher`);
-    if (e.exp) ueber.push(`${e.exp} ins Stromnetz`);
-    if (e.ungenutzt) ueber.push(`${e.ungenutzt} bleiben ungenutzt, die Anlagen werden gedrosselt`);
-    if (ueber.length) return h('p', { class: 'ergebnis mehr' }, `${e.bedarf ? 'Alles versorgt. ' : ''}Überschuss: ${ueber.join(', ')}.`);
-    if (!e.bedarf) return h('p', { class: 'ergebnis mehr' }, 'Alle Verbraucher sind ausgeschaltet.');
-    return h('p', { class: 'ergebnis gut' }, 'Genau ausgeglichen: Alles versorgt.');
+  function schritt() {
+    detailSchliessen(bild, false);
+    const r = rechne5(st);
+    st.speicher = st.speicher + r.rein - r.raus;
+    st.begonnen = true;
+    zeichnen();
+    hinweis('Zeit vergeht.', true);
   }
-  function bilanz() {
-    const e = aktuell;
-    const erz = h('div', {}, h('b', {}, icoEl('blitz'), `Erzeugung: ${e.erzeugung}`), zeile('sonne', e.sonneP, 'Sonne'), zeile('wind', e.windP, 'Wind'), st.bio ? zeile('biogas', e.bioP, 'Biogas') : null);
-    const spText = !st.speicherAn ? 'wird nicht benutzt' : e.laden ? `lädt: +${e.laden} pro Stunde` : e.entladen ? `gibt ab: −${e.entladen} pro Stunde` : st.speicher >= SPEICHER_MAX ? 'ist voll' : st.speicher === 0 ? 'ist leer' : 'wartet';
-    const sp = h('div', {}, h('b', {}, icoEl('speicher'), `Speicher: ${st.speicher} von ${SPEICHER_MAX}`),
-      h('div', { class: 'energie' }, Array.from({ length: SPEICHER_MAX }, (_, i) => h('i', { class: i < st.speicher ? 'gruen' : 'leer' }))), h('span', { class: 'klein' }, spText));
-    const ver = h('div', {}, h('b', {}, icoEl('haus'), `Verbrauch: ${e.bedarf}`),
-      h('div', { class: 'energie' }, punkte(e.genutzt), punkte(e.mangel, 'fehlt')), h('span', { class: 'klein' }, e.mangel ? `${e.mangel} ${e.mangel === 1 ? 'fehlt' : 'fehlen'}` : e.bedarf ? 'alles versorgt' : 'alles aus'));
-    const netz = st.netzAn ? h('div', {}, h('b', {}, icoEl('netz'), 'Stromnetz'), h('span', { class: 'klein' }, e.imp ? `liefert ${e.imp} in die Stadt` : e.exp ? `nimmt ${e.exp} ab` : 'wird gerade nicht gebraucht')) : null;
-    bilanzEl.replaceChildren(h('div', { class: 'bilanz' }, erz, sp, ver, netz), ergebnis(e));
+  /* Details über die Objekte */
+  function objektZeigen(el) {
+    const obj = el.dataset.obj, r = rechne5(st);
+    let d;
+    if (obj === 'sonne') d = { titel: st.nacht ? 'Nacht: keine Sonne' : 'Sonne und Solarzellen', quelle: st.nacht || el.id ? $('#w5himmelskoerper', svg) : el,
+      text: ['Solarzellen brauchen Licht.', st.nacht ? 'Gerade ist Nacht. Die Solarzellen liefern keine Energie.' : 'Gerade ist Tag. Die Solarzellen liefern Energie.'],
+      chips: [chip('sonne', `Tag: ${MODELL5.sonneTag} Punkte`, 'gelb'), chip('mond', 'Nacht: 0 Punkte', 'blau')] };
+    else if (obj === 'wind') d = { titel: 'Windräder', text: ['Windräder brauchen Wind.', st.wind ? 'Gerade weht Wind. Die Windräder liefern Energie.' : 'Gerade ist Windstille. Die Windräder liefern keine Energie.'],
+      chips: [chip('rotor', `Wind an: ${MODELL5.wind} Punkte`, 'blau'), chip('nein', 'Windstille: 0 Punkte', 'rot')] };
+    else if (obj === 'speicher') d = { titel: 'Speicher', text: ['Ein Speicher hebt Energie für später auf. Er macht keine neue Energie.',
+      st.speicher === 0 ? 'Gerade ist der Speicher leer. Ein leerer Speicher liefert nichts.' : `Gerade sind ${st.speicher} von ${MODELL5.max} Punkten gespeichert.`],
+      chips: [chip('speicher', `Platz für ${MODELL5.max} Punkte`, 'gruen')] };
+    else if (obj === 'stadt') d = { titel: 'Die Stadt', quelle: $('#w5stadt', svg), text: ['Unsere Stadt braucht Energie. Wenn wir weniger Strom brauchen, reicht die gespeicherte Energie länger.',
+      'Beim Energiesparen geht nur unnötige Weihnachtsbeleuchtung aus. Häuser, Straßenbahn und Laternen bleiben versorgt.'],
+      chips: [chip('haus', `Bedarf: ${MODELL5.bedarf} Punkte`, 'blau'), chip('sparen', `Beim Sparen: ${MODELL5.bedarfSparen} Punkte`, 'gruen')] };
+    else if (obj === 'netz') d = { titel: 'Stromnetz', text: 'Das Stromnetz verbindet viele Orte. Andere Anlagen können helfen, wenn hier gerade zu wenig Strom entsteht.',
+      modell: 'In unserem Spiel ist die Stadt allein. So sehen wir, wann der Speicher hilft.' };
+    else if (obj === 'biogas') d = { titel: 'Biogasanlage', text: ['Aus Pflanzenresten kann Biogas entstehen. Das Gas treibt einen Motor mit Generator an.', 'Biogas kann man aufheben. So kann die Anlage auch nachts und bei Windstille Strom machen.'],
+      modell: 'In unserem Spiel zählen nur Sonne, Wind und Speicher.' };
+    const quelle = d.quelle || $('.anlage', el) || el;
+    detailZeigen(bild, { titel: d.titel, breit: true, bildEl: svgAusschnitt(quelle, 8), chips: d.chips, text: d.text, modell: d.modell || MODELLHINWEIS5, seite: seiteFuer(bild, el) });
   }
-  function kopf() {
-    const sz = st.szenario && SZENARIEN[st.szenario];
-    statusSetzen(status, sz ? { ico: sz.ico, titel: 'Szenario: ' + sz.name, text: sz.ziel } : { ico: 'blitz', titel: 'Die Stadt der Zukunft', text: 'Stellt Sonne, Wind, Tageszeit und Verbrauch ein. Startet die Zeit, dann seht ihr, wie sich der Speicher füllt und leert. Ihr könnt auch Gebäude im Bild antippen.' });
-    status.append(bilanzEl);
-  }
-  function steuerZeichnen() {
-    const tz = TAGESZEITEN.find((t) => { const hh = st.stunde < 5 ? st.stunde + 24 : st.stunde; return hh >= t.von && hh <= t.bis; });
-    steuer.replaceChildren(
-      gruppe('Szenarien', raster(3, Object.entries(SZENARIEN).map(([id, sz]) => wahlKnopf(sz.name, st.szenario === id, () => szenario(id), { ico: sz.ico, cls: 'senkrecht' })))),
-      gruppe('Zeit', raster(2,
-        wahlKnopf(st.laeuft ? 'Zeit anhalten' : 'Zeit starten', st.laeuft, () => { st.laeuft = !st.laeuft; steuerZeichnen(); }, { ico: st.laeuft ? 'pause' : 'play' }),
-        aktion('1 Stunde weiter', stundeWeiter, { ico: 'plus1' }))),
-      gruppe('Tageszeit', raster(4, TAGESZEITEN.map((t) => wahlKnopf(t.name, tz === t, () => { st.stunde = t.stunde; aenderung(); }, { ico: t.ico, cls: 'senkrecht' })))),
-      gruppe('Sonnenschein', raster(4, ['Wolken', 'wenig', 'Sonne', 'viel'].map((t, i) => wahlKnopf(t, st.sonne === i, () => { st.sonne = i; aenderung(); }, { ico: i ? 'sonne' : 'wolke', cls: 'senkrecht' })))),
-      gruppe('Wind', raster(4, ['still', 'leicht', 'mittel', 'Sturm'].map((t, i) => wahlKnopf(t, st.wind === i, () => { st.wind = i; aenderung(); }, { ico: 'wind', cls: 'senkrecht' })))),
-      gruppe('Energie', raster(3,
-        umschalter('Speicher', st.speicherAn, () => { st.speicherAn = !st.speicherAn; aenderung(); }, { ico: 'speicher', cls: 'senkrecht' }),
-        umschalter('Biogas', st.bio, () => { st.bio = !st.bio; aenderung(); }, { ico: 'biogas', cls: 'senkrecht' }),
-        umschalter('Stromnetz', st.netzAn, () => { st.netzAn = !st.netzAn; aenderung(); }, { ico: 'netz', cls: 'senkrecht' }))),
-      gruppe('Verbraucher', raster(3,
-        Object.entries(VERBRAUCHER).map(([id, vb]) => umschalter(vb.name, st.an[id], () => { st.an[id] = !st.an[id]; aenderung(); }, { ico: vb.ico, cls: 'senkrecht' })),
-        umschalter('Energie sparen', st.sparen, () => { st.sparen = !st.sparen; aenderung(); }, { ico: 'sparen', cls: 'senkrecht' }))),
-      zuruecksetzen(() => { W5 = neuW5(); zeige(); }));
-  }
-  function alles() { aktuell = rechne(); himmel(); stadt(); bilanz(); steuerZeichnen(); }
-  function aenderung() { alles(); if (!st.laeuft) fluege(aktuell); }
-  function stundeWeiter() {
-    const e = rechne();
-    st.speicher += e.laden - e.entladen;
-    fluege(e);
-    st.stunde = (st.stunde + 1) % 24;
-    alles();
-  }
-  function szenario(id) { Object.assign(st, JSON.parse(JSON.stringify(SZENARIEN[id].setze))); st.szenario = id; st.laeuft = false; kopf(); aenderung(); }
-  intervall(() => { if (st.laeuft && !pausiert) stundeWeiter(); }, ruhig ? 2800 : 2000);
-  for (const el of svg.querySelectorAll('[data-v]')) tippbar(el, () => { const id = el.dataset.v; st.an[id] = !st.an[id]; aenderung(); });
-  tippbar($('#w5bio', svg), () => { st.bio = !st.bio; aenderung(); });
-  tippbar($('#w5speicher', svg), () => { st.speicherAn = !st.speicherAn; aenderung(); });
-  tippbar($('#w5netz', svg), () => { st.netzAn = !st.netzAn; aenderung(); });
-  links.append(
-    mehr('Was macht ein Speicher?',
-      'Ein Speicher nimmt Energie auf, wenn mehr da ist als gebraucht wird, und gibt sie später wieder ab. Er erzeugt selbst keine Energie: Er kann nur abgeben, was vorher hineingekommen ist.',
-      'Echte Speicher verlieren dabei ein wenig Energie. Im Modell lassen wir das weg.'),
-    mehr('Warum brauchen wir Stromnetze?',
-      'Über das Stromnetz helfen sich Städte und Regionen gegenseitig aus. Wo gerade viel Wind weht, wird Energie an andere abgegeben. So gleicht man Schwankungen aus.'),
-    mehr('Verschiedene Quellen und Energiesparen',
-      'Sonne und Wind hängen vom Wetter und von der Tageszeit ab. Eine Biogasanlage kann man dann einschalten, wenn Energie fehlt.',
-      'Am einfachsten ist Energie, die gar nicht gebraucht wird: Licht aus in leeren Räumen, sparsame Lampen und Geräte.'),
-    modellKarte('Ein Punkt ist ein Energie-Päckchen pro Stunde. Echte Städte brauchen viel mehr Energie, die Zahlen sind stark vereinfacht. Die Zeit läuft im Zeitraffer: Jeder Schritt ist eine Stunde. Sonne gibt es im Modell von 7 bis 18 Uhr.'));
-  rechts.append(impulse(['Was passiert mit dem Sonnenstrom in der Nacht?', 'Wie kann die Stadt Energie für später aufheben?', 'Was ist wichtig, und was können wir ausschalten?', 'Warum hilft es, mit anderen Städten verbunden zu sein?']));
-  kopf(); alles();
+  const weiter = h('button', { class: 'knopf', type: 'button', onclick: schritt, title: 'Ein Zeitschritt: Der Speicher lädt oder gibt Energie ab' }, icoEl('uhr'), h('span', {}, 'Nächster Schritt'));
+  const zurueck = h('button', { class: 'knopf klein-symbol', type: 'button', title: 'Alles wie am Anfang', onclick: () => { W5 = neuW5(); zeige(); } }, icoEl('nochmal'), h('span', {}, 'Zurücksetzen'));
+  aktionen.append(weiter, zurueck);
+
+  for (const el of svg.querySelectorAll('.ding, .klick[data-obj]')) tippbar(el, () => objektZeigen(el));
+  svg.addEventListener('click', (e) => { if (!e.target.closest('.ding, .klick')) detailSchliessen(bild); });
+  lauschen(document, 'keydown', (e) => { if (e.key === 'Escape') detailSchliessen(bild); });
+
+  zeichnen();
+  hinweis('', false);
+  sage(SPRACHE.text);
 }
 
 
@@ -2728,7 +2730,7 @@ const WELTEN = [
   { id: 'ohne-strom', name: 'Eine Welt ohne Strom', ico: 'lampe', mount: weltOhneStrom, neu: true, nacht: true },
   { id: 'quellen', name: 'Woher kommt der Strom?', ico: 'rotor', mount: weltQuellen, neu: true, nacht: true },
   { id: 'reise', name: 'Die Reise des Stroms', ico: 'leitung', mount: weltReise, neu: true },
-  { id: 'zukunft', name: 'Die Stadt der Zukunft', ico: 'speicher', mount: weltZukunft },
+  { id: 'zukunft', name: 'Die Stadt der Zukunft', ico: 'speicher', mount: weltZukunft, neu: true },
   { id: 'labor', name: 'Das Stromkreis-Labor', ico: 'led', mount: weltLabor },
   { id: 'karte', name: 'Die Weihnachtskarte', ico: 'karte', mount: weltKarte },
 ];
