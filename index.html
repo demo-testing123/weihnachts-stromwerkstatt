@@ -2442,45 +2442,89 @@ function weltLabor(main) {
 
 
 /* ================================================================ Kapitel 6: Bring Weihnachten zum Leuchten (Handbuch 2.0, S. 16–17) ================================================================
-   Drei Ansichten: Motivwahl (drei große Karten, „Direkt zur Bastelanleitung“), aufgeklappte Karte (Vorderseite und Innenseite
+   Drei Ansichten: Motivwahl (vier große Karten, „Direkt zur Bastelanleitung“), aufgeklappte Karte (Vorderseite und Innenseite
    nebeneinander, „Bauen“ ergänzt Bauteile, „Testen“ betätigt den Schalter) und Bastelanleitung (ein Bildschritt, Zurück/Weiter).
    Die Schaltung ist für alle Motive gleich. Bauteile und Halterung sind ein Modell, festgelegt wird nach dem Probebau. */
 const MOTIVE = {
-  rentier: { name: 'Rentier', farbe: '#ff3b30', glanz: '#ff8a80', led: [720, 296], leuchte: 'Die rote Nase leuchtet!' },
-  baum: { name: 'Weihnachtsbaum', farbe: '#ffc400', glanz: '#fff1a6', led: [720, 110], leuchte: 'Der Stern leuchtet!' },
-  winter: { name: 'Winterlandschaft', farbe: '#ff9f1c', glanz: '#ffd9a0', led: [786, 222], leuchte: 'Die Laterne leuchtet!' },
+  rentier: { name: 'Rudolph', farbe: '#ff3b30', glanz: '#ff8a80', led: [710, 252], schein: 58, leuchte: 'Die rote Nase leuchtet!' },
+  baum: { name: 'Weihnachtsbaum', farbe: '#ffc400', glanz: '#fff1a6', led: [710, 94], leuchte: 'Der Stern leuchtet!' },
+  dorf: { name: 'Weihnachtsdorf', farbe: '#ffb300', glanz: '#fff1a6', led: [710, 265], leuchte: 'Das Fenster leuchtet!' },
+  schneemann: { name: 'Schneemann', farbe: '#ffb300', glanz: '#fff3b0', led: [824, 148], leuchte: 'Die Laterne leuchtet!' },
 };
+/* gemeinsamer Rahmen „Winterzauber“: Nachthimmel mit Schnee, Tannen, Schneehügel, Gruß unten */
+const SCHNEE7 = Array.from({ length: 36 }, (_, i) => `<circle cx="${552 + ((i * 97) % 318)}" cy="${34 + ((i * 53) % 320)}" r="${i % 3 ? 2 : 3.2}"/>`).join('');
+const flocke7 = (x, y, r) => `<path d="M${x - r} ${y}H${x + r}M${x - r / 2} ${y - r * 0.87}L${x + r / 2} ${y + r * 0.87}M${x - r / 2} ${y + r * 0.87}L${x + r / 2} ${y - r * 0.87}"/>`;
+const tanne7 = (x, y, s = 1) => `<path d="M${x} ${y - 112 * s}L${x + 26 * s} ${y - 66 * s}H${x - 26 * s}ZM${x} ${y - 86 * s}L${x + 36 * s} ${y - 30 * s}H${x - 36 * s}ZM${x} ${y - 56 * s}L${x + 46 * s} ${y}H${x - 46 * s}Z" fill="#1f5a3a"/><path d="M${x - 20 * s} ${y - 70 * s}H${x + 20 * s}M${x - 30 * s} ${y - 34 * s}H${x + 30 * s}M${x - 40 * s} ${y - 4 * s}H${x + 40 * s}" stroke="#3c8a5e" stroke-width="${3 * s}"/>`;
+const stern5 = (cx, cy, R, r) => Array.from({ length: 10 }, (_, i) => { const w = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; return `${(cx + q * Math.cos(w)).toFixed(1)},${(cy + q * Math.sin(w)).toFixed(1)}`; }).join(' ');
+function rahmen7(baeume, inhalt) {
+  return `<rect x="540" y="20" width="340" height="460" rx="16" fill="url(#k7himmel)"/>
+    <g fill="#fff" opacity=".9">${SCHNEE7}</g><g stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85">${flocke7(572, 64, 11)}${flocke7(852, 196, 12)}${flocke7(836, 300, 9)}</g>
+    ${baeume}
+    <path d="M540 370Q612 342 694 360Q786 380 880 350V464Q880 480 864 480H556Q540 480 540 464Z" fill="#dce8f4"/>
+    ${inhalt}
+    <path d="M540 404Q640 386 724 398Q806 410 880 394V464Q880 480 864 480H556Q540 480 540 464Z" fill="#f3f7fb"/>
+    <text x="710" y="442" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="29" font-weight="700" fill="#22385e">Frohe Weihnachten!</text>
+    <text x="710" y="464" text-anchor="middle" font-size="13" font-weight="600" fill="#5a6b85">Ein kleines Licht für dich</text>`;
+}
+const kugel7 = (x, y, r, c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x - r * 0.35}" cy="${y - r * 0.35}" r="${r * 0.28}" fill="#fff" opacity=".55"/>`;
 function motivBild(id) {
-  if (id === 'rentier') return `<rect x="540" y="20" width="340" height="460" rx="16" fill="#f7e8d6"/>
-    <path d="M650 150 C610 120 600 80 620 50 M630 110 C600 100 590 80 596 66 M790 150 C830 120 840 80 820 50 M810 110 C840 100 850 80 844 66" fill="none" stroke="#a52a2a" stroke-width="10" stroke-linecap="round"/>
-    <ellipse cx="720" cy="240" rx="88" ry="104" fill="#a86b3a"/><ellipse cx="642" cy="176" rx="26" ry="14" fill="#a86b3a" transform="rotate(-30 642 176)"/><ellipse cx="798" cy="176" rx="26" ry="14" fill="#a86b3a" transform="rotate(30 798 176)"/>
-    <ellipse cx="720" cy="290" rx="52" ry="44" fill="#d9a873"/><circle cx="686" cy="212" r="12" fill="#1b2745"/><circle cx="754" cy="212" r="12" fill="#1b2745"/><circle cx="690" cy="208" r="4" fill="#fff"/><circle cx="758" cy="208" r="4" fill="#fff"/>
-    <path d="M700 330 q20 14 40 0" fill="none" stroke="#7a4f27" stroke-width="5" stroke-linecap="round"/>
-    <path d="M640 360 q80 40 160 0 v24 q-80 40 -160 0Z" fill="#d4463f"/><circle cx="720" cy="396" r="12" fill="#ffc83d"/>`;
-  if (id === 'baum') return `<rect x="540" y="20" width="340" height="460" rx="16" fill="#f7e8d6"/>
-    <path d="M720 118 L788 236 H652Z M720 180 L812 330 H628Z M720 260 L836 430 H604Z" fill="#2f8a5a"/><rect x="704" y="430" width="32" height="36" fill="#7a5a3a"/>
-    <circle cx="680" cy="250" r="9" fill="#d4463f"/><circle cx="760" cy="300" r="9" fill="#3d6fb6"/><circle cx="700" cy="380" r="9" fill="#ffc83d"/><circle cx="780" cy="396" r="9" fill="#d4463f"/><circle cx="740" cy="220" r="8" fill="#ffc83d"/>
-    <path d="M720 82 l9 20 22 2-16 15 5 22-20-11-20 11 5-22-16-15 22-2Z" fill="#ffe27a" stroke="#c9a227" stroke-width="3"/>`;
-  return `<rect x="540" y="20" width="340" height="460" rx="16" fill="#1f2f5c"/>
-    <g fill="#fff"><circle cx="580" cy="60" r="3"/><circle cx="640" cy="100" r="2"/><circle cx="830" cy="70" r="3"/><circle cx="700" cy="50" r="2"/></g>
-    <circle cx="610" cy="110" r="26" fill="#fff6d6"/>
-    <path d="M540 360 Q640 300 740 350 T880 330 V480 H540Z" fill="#fff"/><path d="M540 410 Q660 380 760 420 T880 400 V480 H540Z" fill="#e3eef8"/>
-    <circle cx="650" cy="360" r="28" fill="#fff" stroke="#c9dcee" stroke-width="3"/><circle cx="650" cy="318" r="20" fill="#fff" stroke="#c9dcee" stroke-width="3"/><path d="M650 318 l12 4-12 3Z" fill="#f59e0b"/><circle cx="644" cy="312" r="2.5" fill="#1b2745"/><circle cx="656" cy="312" r="2.5" fill="#1b2745"/>
-    <path d="M786 400 V244" stroke="#2a2f3f" stroke-width="8"/><path d="M770 244 h32 l-6 -26 h-20Z" fill="#2a2f3f"/><rect x="774" y="204" width="24" height="16" rx="3" fill="#2a2f3f"/>`;
+  if (id === 'rentier') return rahmen7(tanne7(578, 396, 0.85) + tanne7(842, 396, 0.85), `
+    <g fill="none" stroke="#6b3f22" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M668 142C646 112 628 84 614 46M642 104L604 94M626 74L644 44"/><path d="M752 142C774 112 792 84 806 46M778 104L816 94M794 74L776 44"/></g>
+    <ellipse cx="622" cy="196" rx="40" ry="19" fill="#c98a4b" transform="rotate(-18 622 196)"/><ellipse cx="626" cy="196" rx="25" ry="9" fill="#f3b8a0" transform="rotate(-18 626 196)"/>
+    <ellipse cx="798" cy="196" rx="40" ry="19" fill="#c98a4b" transform="rotate(18 798 196)"/><ellipse cx="794" cy="196" rx="25" ry="9" fill="#f3b8a0" transform="rotate(18 794 196)"/>
+    <circle cx="710" cy="222" r="92" fill="#c98a4b"/><ellipse cx="692" cy="190" rx="58" ry="46" fill="#d69a5c" opacity=".55"/>
+    <g fill="#f3d9b0"><circle cx="704" cy="150" r="5"/><circle cx="722" cy="160" r="4"/><circle cx="698" cy="168" r="3.5"/></g>
+    <path d="M660 186q16-10 32 0M728 186q16-10 32 0" fill="none" stroke="#6b3f22" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="676" cy="214" rx="12" ry="16" fill="#1b1b1b"/><circle cx="680" cy="208" r="4.5" fill="#fff"/><ellipse cx="744" cy="214" rx="12" ry="16" fill="#1b1b1b"/><circle cx="748" cy="208" r="4.5" fill="#fff"/>
+    <ellipse cx="710" cy="270" rx="62" ry="44" fill="#f2d3a8"/><ellipse cx="650" cy="252" rx="14" ry="9" fill="#e8907a" opacity=".6"/><ellipse cx="770" cy="252" rx="14" ry="9" fill="#e8907a" opacity=".6"/>
+    <circle cx="710" cy="252" r="21" fill="#d62828"/>
+    <path d="M684 286q26 22 52 0" fill="none" stroke="#5a3418" stroke-width="5" stroke-linecap="round"/>
+    <path d="M642 304q68 30 136 0v32q-68 30-136 0Z" fill="#c8323a"/><rect x="684" y="330" width="44" height="54" rx="4" fill="#b02a32"/>
+    <path d="M660 314v28M680 320v28M740 320v28M760 314v28M694 348v30M716 348v30" stroke="#e25a5f" stroke-width="5"/>`);
+  if (id === 'baum') return rahmen7(tanne7(576, 392, 0.7) + tanne7(846, 392, 0.7), `
+    <path d="M710 222L842 352H578Z" fill="#2e6b45"/><path d="M710 160L808 272H612Z" fill="#2e6b45"/><path d="M710 112L774 198H646Z" fill="#2e6b45"/>
+    <g fill="none" stroke="#e8c547" stroke-width="4"><path d="M662 188Q710 208 760 184"/><path d="M630 262Q710 290 792 258"/><path d="M598 342Q710 370 824 338"/></g>
+    ${kugel7(710, 168, 19, '#d6342c')}${kugel7(668, 232, 21, '#f2b632')}${kugel7(752, 232, 21, '#7cc0ea')}${kugel7(640, 308, 21, '#7cc0ea')}${kugel7(710, 304, 21, '#d6342c')}${kugel7(780, 308, 21, '#f2b632')}
+    <rect x="694" y="350" width="32" height="26" fill="#7a4a2a"/>
+    <rect x="594" y="338" width="56" height="42" fill="#d6342c"/><path d="M622 338V380M594 356H650" stroke="#f2c14e" stroke-width="7"/><path d="M622 338q-16-16-24-4q8 8 24 4q16-16 24-4q-8 8-24 4" fill="none" stroke="#f2c14e" stroke-width="5"/>
+    <rect x="772" y="344" width="50" height="36" fill="#4f8fc6"/><path d="M797 344V380M772 360H822" stroke="#f2c14e" stroke-width="6"/><path d="M797 344q-14-14-21-3q7 7 21 3q14-14 21-3q-7 7-21 3" fill="none" stroke="#f2c14e" stroke-width="4"/>
+    <polygon points="${stern5(710, 94, 32, 13)}" fill="#f5c518" stroke="#c9a227" stroke-width="3" stroke-linejoin="round"/>`);
+  if (id === 'dorf') return rahmen7(tanne7(588, 396, 1.05) + tanne7(842, 396, 1.05), `
+    <rect x="760" y="104" width="26" height="70" fill="#8a4a24"/><ellipse cx="773" cy="104" rx="18" ry="7" fill="#fff"/>
+    <rect x="624" y="200" width="172" height="146" fill="#b86f35"/><path d="M710 138L796 206V214H624V206Z" fill="#a95f2c"/>
+    <path d="M624 230H796M624 254H796M624 278H796M624 302H796M624 326H796M660 190H760M686 170H734" stroke="#8f5426" stroke-width="2.5"/>
+    <path d="M602 216L710 130L818 216" fill="none" stroke="#fff" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="710" cy="178" r="13" fill="#f2c14e" stroke="#7a4a22" stroke-width="3"/>
+    <rect x="668" y="224" width="84" height="82" rx="5" fill="#6b3a1c"/><g fill="#f7d35c"><rect x="676" y="232" width="31" height="30"/><rect x="713" y="232" width="31" height="30"/><rect x="676" y="268" width="31" height="30"/><rect x="713" y="268" width="31" height="30"/></g>
+    <path d="M598 352Q710 334 822 352V372H598Z" fill="#dce8f4"/>
+    <circle cx="628" cy="358" r="19" fill="#fff" stroke="#c9d6e4" stroke-width="2"/><circle cx="628" cy="330" r="13" fill="#fff" stroke="#c9d6e4" stroke-width="2"/>
+    <rect x="616" y="314" width="24" height="5" fill="#1b1b1b"/><rect x="620" y="298" width="16" height="17" fill="#1b1b1b"/><rect x="620" y="309" width="16" height="4" fill="#c8323a"/>
+    <circle cx="623" cy="328" r="2" fill="#1b1b1b"/><circle cx="633" cy="328" r="2" fill="#1b1b1b"/><path d="M628 332l9 2-9 2Z" fill="#f08a24"/><circle cx="628" cy="352" r="2" fill="#1b1b1b"/><circle cx="628" cy="362" r="2" fill="#1b1b1b"/>`);
+  return rahmen7(tanne7(576, 396, 0.85) + tanne7(864, 396, 0.6), `
+    <circle cx="824" cy="148" r="38" fill="#fff3b0" opacity=".22"/>
+    <path d="M824 392V172" stroke="#1d2433" stroke-width="9"/><rect x="810" y="384" width="28" height="12" rx="3" fill="#1d2433"/>
+    <path d="M800 128L824 108L848 128Z" fill="#1d2433"/><rect x="806" y="128" width="36" height="40" rx="3" fill="#ffd25e" stroke="#1d2433" stroke-width="4"/><rect x="800" y="166" width="48" height="8" rx="2" fill="#1d2433"/>
+    <path d="M642 300L596 262M606 270L590 278M740 300L784 266M774 272L784 286" fill="none" stroke="#6b3f22" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="690" cy="338" r="64" fill="#fff" stroke="#c9d6e4" stroke-width="3"/><circle cx="690" cy="226" r="48" fill="#fff" stroke="#c9d6e4" stroke-width="3"/>
+    <rect x="642" y="178" width="96" height="11" rx="4" fill="#1b1b1b"/><rect x="658" y="124" width="64" height="58" rx="5" fill="#1b1b1b"/><rect x="658" y="166" width="64" height="11" fill="#c8323a"/>
+    <circle cx="672" cy="216" r="5.5" fill="#1b1b1b"/><circle cx="708" cy="216" r="5.5" fill="#1b1b1b"/><ellipse cx="660" cy="236" rx="9" ry="6" fill="#f2a5a0" opacity=".7"/><ellipse cx="720" cy="236" rx="9" ry="6" fill="#f2a5a0" opacity=".7"/>
+    <path d="M690 228L732 238L690 242Z" fill="#f08a24"/><g fill="#1b1b1b"><circle cx="674" cy="252" r="2.6"/><circle cx="682" cy="257" r="2.6"/><circle cx="690" cy="259" r="2.6"/><circle cx="698" cy="257" r="2.6"/><circle cx="706" cy="252" r="2.6"/></g>
+    <path d="M646 268q44 18 88 0v18q-44 18-88 0Z" fill="#c8323a"/><rect x="702" y="280" width="20" height="46" rx="4" fill="#b02a32"/>
+    <g fill="#1b1b1b"><circle cx="690" cy="310" r="5"/><circle cx="690" cy="338" r="5"/><circle cx="690" cy="366" r="5"/></g>`);
 }
 /* Ein Motiv (340 × 460) an Stelle x, y mit Faktor k; die LED als Lichtpunkt darüber */
 function motivKarte(id, x, y, k, { markieren = false, deko = false } = {}) {
   const m = MOTIVE[id], lx = x + (m.led[0] - 540) * k, ly = y + (m.led[1] - 20) * k;
-  const sterne = deko ? [[0.12, 0.08, '#ffc83d'], [0.88, 0.1, '#ffc83d'], [0.1, 0.92, '#ff5a4a'], [0.9, 0.9, '#5aa9ff'], [0.86, 0.5, '#ff5a4a'], [0.14, 0.5, '#5fd27a']]
+  const sterne = deko ? [[0.12, 0.08, '#ffc83d'], [0.88, 0.1, '#ffc83d'], [0.1, 0.74, '#ff5a4a'], [0.9, 0.76, '#5aa9ff'], [0.86, 0.5, '#ff5a4a'], [0.14, 0.5, '#5fd27a']]
     .map(([fx, fy, c], i) => (i < 2 ? `<polygon points="${stern6(x + fx * 340 * k, y + fy * 460 * k, 22 * k, 9 * k)}" fill="${c}" stroke="#b97700" stroke-width="${2 * k}"/>` : `<circle cx="${x + fx * 340 * k}" cy="${y + fy * 460 * k}" r="${14 * k}" fill="${c}"/><circle cx="${x + fx * 340 * k - 4 * k}" cy="${y + fy * 460 * k - 4 * k}" r="${4 * k}" fill="#fff" opacity=".7"/>`)).join('') : '';
   return `<rect x="${x + 6 * k}" y="${y + 10 * k}" width="${340 * k}" height="${460 * k}" rx="${16 * k}" fill="#1b2745" opacity=".14"/>
     <g transform="translate(${x} ${y}) scale(${k}) translate(-540 -20)">${motivBild(id)}</g>${sterne}
-    <circle class="schein7" cx="${lx}" cy="${ly}" r="${100 * k}" fill="url(#k7g-${id})"/>
+    <circle class="schein7" cx="${lx}" cy="${ly}" r="${(m.schein || 100) * k}" fill="url(#k7g-${id})"/>
     <circle cx="${lx}" cy="${ly}" r="${15 * k}" fill="${m.farbe}" stroke="#7a2a2a" stroke-width="${2.5 * k}"/>
     <circle class="schein7" cx="${lx}" cy="${ly}" r="${15 * k}" fill="${m.glanz}"/>
     ${markieren ? `<circle cx="${lx}" cy="${ly}" r="${36 * k}" fill="none" stroke="#d4463f" stroke-width="${5 * k}" stroke-dasharray="${9 * k} ${7 * k}"/>` : ''}`;
 }
-const defs7 = () => `<defs>${Object.entries(MOTIVE).map(([id, m]) => `<radialGradient id="k7g-${id}"><stop offset="0" stop-color="${m.glanz}"/><stop offset=".4" stop-color="${m.farbe}" stop-opacity=".55"/><stop offset="1" stop-color="${m.farbe}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
+const defs7 = () => `<defs><linearGradient id="k7himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3d6b"/><stop offset=".6" stop-color="#4f7fb4"/><stop offset="1" stop-color="#9fbfdf"/></linearGradient>${Object.entries(MOTIVE).map(([id, m]) => `<radialGradient id="k7g-${id}"><stop offset="0" stop-color="${m.glanz}"/><stop offset=".4" stop-color="${m.farbe}" stop-opacity=".55"/><stop offset="1" stop-color="${m.farbe}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
 const HINTERGRUND7 = '<rect x="-900" y="-600" width="3000" height="1800" fill="#e7f0f7"/>';
 
 /* Innenseite (520 × 520 bei x 620, y 40): LED oben, Plus-Bahn rechts, Minus-Bahn links, unten das Batteriegehäuse mit Schalter (ohne Widerstand) */
@@ -2560,7 +2604,7 @@ function schrittBild7(n, motiv) {
     + kachel(2, '<ellipse cx="0" cy="14" rx="66" ry="40" fill="#a85a24"/><ellipse cx="0" cy="0" rx="66" ry="40" fill="#e39a5c"/><ellipse cx="0" cy="0" rx="30" ry="18" fill="#fff"/><path d="M60 10Q76 40 60 70" fill="none" stroke="#e39a5c" stroke-width="12"/>', 'Kupferband')
     + kachel(3, `<path d="M-20 8V-34A20 20 0 0 1 20 -34V8Z" fill="${MOTIVE[mo].farbe}" stroke="#7a2a2a" stroke-width="2.5"/><rect x="-25" y="6" width="50" height="10" rx="2" fill="#7a2a2a"/><path d="M-9 16V64M9 16V82" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round"/>`, 'LED')
     + kachel(4, `<g transform="scale(.68) translate(-880 -482)">${gehaeuse7()}</g>`, 'Batteriegehäuse');
-  if (n === 1) bildteil = Object.keys(MOTIVE).map((id, i) => { const x = 224 + i * 271; return `<g class="klick motiv7" data-motiv="${id}" tabindex="0" role="button" aria-label="Motiv ${MOTIVE[id].name} wählen"><rect class="treffer" x="${x - 14}" y="94" width="${340 * 0.62 + 28}" height="${460 * 0.62 + 28}" rx="24"/>${id === motiv ? `<rect x="${x - 12}" y="${96}" width="${340 * 0.62 + 24}" height="${460 * 0.62 + 24}" rx="22" fill="none" stroke="#ffc83d" stroke-width="8"/>` : ''}${motivKarte(id, x, 108, 0.62, { markieren: true })}</g>`; }).join('')
+  if (n === 1) bildteil = Object.keys(MOTIVE).map((id, i) => { const x = 151 + i * 236, k = 0.56; return `<g class="klick motiv7" data-motiv="${id}" tabindex="0" role="button" aria-label="Motiv ${MOTIVE[id].name} wählen"><rect class="treffer" x="${x - 14}" y="94" width="${340 * k + 28}" height="${460 * k + 28}" rx="24"/>${id === motiv ? `<rect x="${x - 12}" y="${96}" width="${340 * k + 24}" height="${460 * k + 24}" rx="22" fill="none" stroke="#ffc83d" stroke-width="8"/>` : ''}${motivKarte(id, x, 108, k, { markieren: true })}</g>`; }).join('')
     + `<circle cx="470" cy="440" r="16" fill="none" stroke="#d4463f" stroke-width="4" stroke-dasharray="6 5"/><text x="496" y="448" font-size="22" font-weight="800" fill="#33415c">Platz für das Licht</text>`;
   const klein = (inhalt) => `<g transform="translate(371 80) scale(.88) translate(-620 -40)">${inhalt}</g>`;
   if (n === 2) bildteil = klein(innen7(mo, { da: ['plus', 'minus', 'led'], geist: ['gehaeuse'] }));
@@ -2599,15 +2643,15 @@ function weltKarte(main) {
   /* ---- Motivwahl */
   if (st.ansicht === 'wahl') {
     const karten = Object.entries(MOTIVE).map(([id, m], i) => {
-      const x = 60 + i * 370;
+      const x = 12 + i * 298;
       return `<g class="klick wahl7" data-motiv="${id}" tabindex="0" role="button" aria-label="Motiv ${m.name} wählen">
-        <rect class="treffer" x="${x - 6}" y="34" width="352" height="482" rx="28"/>
-        <rect x="${x + 6}" y="50" width="340" height="470" rx="26" fill="#1b2745" opacity=".12"/>
-        <rect x="${x}" y="40" width="340" height="470" rx="26" fill="#fff"/>
-        ${motivKarte(id, x + 37, 60, 0.78)}
-        <text x="${x + 170}" y="${60 + 460 * 0.78 + 58}" text-anchor="middle" font-size="32" font-weight="900" fill="#1b2745">${m.name}</text></g>`;
+        <rect class="treffer" x="${x - 4}" y="30" width="290" height="470" rx="26"/>
+        <rect x="${x + 6}" y="46" width="282" height="452" rx="24" fill="#1b2745" opacity=".12"/>
+        <rect x="${x}" y="36" width="282" height="452" rx="24" fill="#fff"/>
+        ${motivKarte(id, x + 12, 50, 0.758)}
+        <text x="${x + 141}" y="${50 + 460 * 0.758 + 46}" text-anchor="middle" font-size="30" font-weight="900" fill="#1b2745">${m.name}</text></g>`;
     }).join('');
-    const { kap, bild, svg, pille, aktionen } = kapitelGeruest(main, { cls: 'k7 leuchtet7', svg: `<svg viewBox="0 0 1200 560" role="img" aria-label="Drei Motive zur Wahl">${defs7()}${HINTERGRUND7}${karten}</svg>` });
+    const { kap, bild, svg, pille, aktionen } = kapitelGeruest(main, { cls: 'k7 leuchtet7', svg: `<svg viewBox="0 0 1200 560" role="img" aria-label="Vier Motive zur Wahl">${defs7()}${HINTERGRUND7}${karten}</svg>` });
     for (const g of svg.querySelectorAll('.wahl7')) tippbar(g, () => { st.motiv = g.dataset.motiv; st.ansicht = 'karte'; zeige(); });
     aktionen.append(knopf('anleitung', 'Direkt zur Bastelanleitung', anleitungAuf, 'weiter-gross'));
     hinweisSetzen(pille, { ico: 'stern', zeigen: 'Wählt euer Weihnachtsmotiv. Hier soll später das Licht leuchten.' });
