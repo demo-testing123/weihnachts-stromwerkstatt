@@ -1,22 +1,23 @@
-# Die kleine Weihnachts-Stromwerkstatt
+# Die kleine Weihnachts-Stromwerkstatt 2.0
 
-Interaktive Lern-App zu Strom und Energie für die Grundschule (Klasse 1–4), gedacht für die gemeinsame Arbeit am Smartboard.
+Interaktive Lern-App zu Strom und Energie für die Grundschule (Klasse 1–4). Gedacht ist sie für die gemeinsame Arbeit am Smartboard, die Workshopleitung steuert. Auch Kinder ohne Lesekenntnisse können mitmachen: Die Bilder sind antippbar, und alles wird vorgelesen.
 
 **Online:** https://demo-testing123.github.io/weihnachts-stromwerkstatt/
 
 ## Sechs Lernwelten
 
-1. **Ohne Strom** – Was im Haus braucht Strom?
-2. **Stromkreis-Labor** – Schalter, LED, Widerstand, Leiter und Nichtleiter
-3. **Woher kommt unser Strom?** – sieben Kraftwerke, erneuerbar oder nicht
-4. **Reise des Stroms** – vom Kraftwerk bis zur Lampe
-5. **Stadt der Zukunft** – Sonne, Wind, Speicher und Energiebilanz
-6. **Bring Weihnachten zum Leuchten** – LED-Weihnachtskarte mit Bastelanleitung
+1. **Eine Welt ohne Strom:** Was im Haus braucht Strom?
+2. **Woher kommt der Strom?:** sieben Anlagen und ihre Funktionsketten
+3. **Die Reise des Stroms:** vom Kraftwerk bis zur Lampe
+4. **Die Stadt der Zukunft:** Sonne, Wind, Speicher und Energiesparen
+5. **Das Stromkreis-Labor:** Schalter, LED, Widerstand, Leiter und Nichtleiter
+6. **Bring Weihnachten zum Leuchten:** LED-Weihnachtskarte mit Bastelanleitung (Modell)
 
-Zwei Lernstufen („Kleine Stromforscher“ Kl. 1–2, „Große Stromforscher“ Kl. 3–4), Forscherfragen (erst vermuten, dann ausprobieren), Leuchtsterne als Belohnung, Vorlesen und Vollbild.
+Die Lichterkette auf der Startseite zeigt, welche Kapitel besucht wurden. „Neue Gruppe“ setzt alles zurück.
 
 ## Technik
 
-- Eine einzige Datei `index.html`, ohne externe Dienste, Schriften oder Bibliotheken. Funktioniert auch offline, wenn die Datei lokal geöffnet wird.
-- Leuchtsterne werden nur im Browser des Geräts gespeichert (localStorage). „Sterne zurücksetzen (neue Gruppe)“ im Hauptmenü löscht sie.
+- Die App ist eine einzige Datei, `index.html`. Sie kommt ohne externe Dienste, Schriften oder Bibliotheken aus und funktioniert offline, wenn man die Datei lokal öffnet.
+- Gespeichert werden nur die besuchten Kapitel und die Ton-Einstellung, im Browser des Geräts (localStorage). Es gibt keine Konten und keine Datenerhebung.
 - Das Vorlesen nutzt die Stimmen des Geräts (Web Speech API).
+- Was geändert wurde, wie getestet wurde und was offen ist, steht in `LIEFERUNG.md`. Das Testskript liegt in `tests/gesamttest.js`.
