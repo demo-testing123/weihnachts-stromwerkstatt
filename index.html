@@ -404,36 +404,20 @@ details.mehr > summary:focus-visible { outline: 4px solid var(--licht-2); outlin
 .w5 .seg5.geht { fill: #b9ebc6; }
 .w5 .seg5.kommt { fill: #fff3c4; stroke: #ffc83d; stroke-width: 2; }
 
-/* Welt „Stromkreis-Labor“ */
-.regler { display: grid; grid-template-columns: 3.1em minmax(0, 1fr) 3.1em; gap: 8px; align-items: center; }
-.regler .knopf { font-size: 1.2em; font-weight: 900; min-height: 2.3em; padding: 0; }
-.regler-wert { text-align: center; display: flex; flex-direction: column; gap: 4px; align-items: center; }
-.regler-balken { display: flex; gap: 4px; }
-.regler-balken i { width: 1.15em; height: .55em; border-radius: 4px; background: var(--eis-2); }
-.regler-balken i.an { background: var(--kupfer); }
 [hidden] { display: none !important; }
 
-/* Welt „Weihnachtskarte“ */
-.w6 .slot { fill: none; stroke: #c9b896; stroke-width: 4; stroke-dasharray: 10 8; }
-.w6 .glow, .w6 .gedrueckt-zeigen, .w6 .fluss, .w6 .hitze { opacity: 0; transition: opacity .25s; }
-.w6.gedrueckt .gedrueckt-zeigen { opacity: 1; }
-.w6.leuchtet .glow, .w6.leuchtet .fluss { opacity: 1; }
-.w6.wackelt.gedrueckt .glow, .w6.wackelt.gedrueckt .fluss { opacity: 1; animation: wackeln .5s steps(2, jump-none) infinite; }
-.w6.kurz.gedrueckt .hitze { opacity: 1; }
-.w6 .fluss { stroke-dasharray: 4 14; animation: fliessen 1s linear infinite; }
-.w6.wackelt.gedrueckt .fluss { animation: fliessen 1s linear infinite, wackeln .5s steps(2, jump-none) infinite; }
-.w6 .druckstelle { cursor: pointer; touch-action: none; }
-.w6 .fehlermarke circle { animation: puls 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-@keyframes wackeln { 0% { opacity: 1; } 50% { opacity: .1; } }
-.druck { touch-action: none; -webkit-touch-callout: none; min-height: 4.4em !important; font-size: 1.05em !important; justify-content: center !important; }
-.druck.gedrueckt { background: var(--licht); transform: translateY(4px); box-shadow: 0 0 0 var(--licht-2) !important; }
-.anleitung-text h3 { font-size: 1.3em; }
-.schritt-nr { display: inline-grid; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--licht); font-weight: 900; margin-right: .3em; flex: none; }
-.schritte .knopf { font-size: .82em; }
-.regeln { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19em), 1fr)); gap: 12px; padding: 6px; }
-.regel { display: flex; gap: .8em; align-items: flex-start; background: var(--schnee); border-radius: 22px; padding: 14px; }
-.regel > .ico svg { width: 3em; height: 3em; }
-.regel b { display: block; font-size: 1.08em; margin-bottom: .2em; }
+/* Kapitel 6 „Bring Weihnachten zum Leuchten“ (Handbuch 2.0, S. 16–17) */
+.k7 .teil7 { display: none; }
+.k7 .teil7.da { display: inline; }
+.k7 .teil7.geist { display: inline; opacity: .3; pointer-events: none; }
+.k7 .schein7 { opacity: 0; transition: opacity .3s; }
+.k7.leuchtet7 .schein7, .k7 .leuchtet7 .schein7 { opacity: 1; }
+.k7 .fluss7 { display: none; stroke-dasharray: 0 30; animation: fliessen 1.2s linear infinite; }
+.k7.leuchtet7 .fluss7, .k7 .leuchtet7 .fluss7 { display: inline; }
+.k7 .hzu { display: none; }
+.k7.zu7 .hzu, .k7 .zu7 .hzu { display: inline; }
+.k7.zu7 .hoffen, .k7 .zu7 .hoffen { display: none; }
+.k7 .klick:focus-visible > .treffer7 { stroke: rgba(255, 200, 61, .45); }
 
 @keyframes drehen { to { transform: rotate(360deg); } }
 @keyframes puls { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.12); } }
@@ -592,6 +576,7 @@ const ICON = {
   schule: '<path d="M6 20 24 8l18 12v22H6Z" fill="#3d6fb6"/><rect x="20" y="28" width="8" height="14" fill="#ffc83d"/><rect x="10" y="24" width="7" height="7" fill="#fff3c4"/><rect x="31" y="24" width="7" height="7" fill="#fff3c4"/>',
   bahn: '<rect x="6" y="12" width="36" height="22" rx="6" fill="#d4463f"/><rect x="10" y="16" width="10" height="8" rx="2" fill="#cfefff"/><rect x="24" y="16" width="14" height="8" rx="2" fill="#cfefff"/><path d="M4 40h40" stroke="#4a5a80" stroke-width="3"/><circle cx="14" cy="36" r="3" fill="#1b2745"/><circle cx="34" cy="36" r="3" fill="#1b2745"/>',
   power: '<path d="M24 6v16" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M14 12a15 15 0 1 0 20 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+  bauen: '<rect x="6" y="22" width="26" height="16" rx="3" fill="#e39a5c" stroke="#b4642c" stroke-width="3"/><circle cx="35" cy="14" r="10" fill="#ffc83d" stroke="#b97700" stroke-width="2"/><path d="M35 9v10M30 14h10" stroke="#1b2745" stroke-width="3" stroke-linecap="round"/>',
   kippAn: '<rect x="4" y="13" width="40" height="22" rx="11" fill="#2f8a5a"/><circle cx="33" cy="24" r="8" fill="#fff"/>',
   kippAus: '<rect x="4" y="13" width="40" height="22" rx="11" fill="#8d9bb5"/><circle cx="15" cy="24" r="8" fill="#fff"/>',
   stern: '<path d="M24 3l6.2 13.3 14.6 1.7-10.8 10 2.9 14.4L24 35.2 11.1 42.4 14 28 3.2 18l14.6-1.7Z" fill="#ffc83d" stroke="#e0a100" stroke-width="2.5" stroke-linejoin="round"/>',
@@ -2456,20 +2441,23 @@ function weltLabor(main) {
 }
 
 
-/* ================================================================ Welt 6: Die Weihnachtskarte ================================================================ */
+/* ================================================================ Kapitel 6: Bring Weihnachten zum Leuchten (Handbuch 2.0, S. 16–17) ================================================================
+   Drei Ansichten: Motivwahl (drei große Karten, „Direkt zur Bastelanleitung“), aufgeklappte Karte (Vorderseite und Innenseite
+   nebeneinander, „Bauen“ ergänzt Bauteile, „Testen“ betätigt den Schalter) und Bastelanleitung (ein Bildschritt, Zurück/Weiter).
+   Die Schaltung ist für alle Motive gleich. Bauteile und Halterung sind ein Modell, festgelegt wird nach dem Probebau. */
 const MOTIVE = {
   rentier: { name: 'Rentier', farbe: '#ff3b30', glanz: '#ff8a80', led: [720, 296], leuchte: 'Die rote Nase leuchtet!' },
   baum: { name: 'Weihnachtsbaum', farbe: '#ffc400', glanz: '#fff1a6', led: [720, 110], leuchte: 'Der Stern leuchtet!' },
   winter: { name: 'Winterlandschaft', farbe: '#ff9f1c', glanz: '#ffd9a0', led: [786, 222], leuchte: 'Die Laterne leuchtet!' },
 };
 function motivBild(id) {
-  if (id === 'rentier') return `<rect x="540" y="20" width="340" height="460" rx="16" fill="#fdf6ea"/>
-    <path d="M650 150 C610 120 600 80 620 50 M630 110 C600 100 590 80 596 66 M790 150 C830 120 840 80 820 50 M810 110 C840 100 850 80 844 66" fill="none" stroke="#7a4f27" stroke-width="10" stroke-linecap="round"/>
+  if (id === 'rentier') return `<rect x="540" y="20" width="340" height="460" rx="16" fill="#f7e8d6"/>
+    <path d="M650 150 C610 120 600 80 620 50 M630 110 C600 100 590 80 596 66 M790 150 C830 120 840 80 820 50 M810 110 C840 100 850 80 844 66" fill="none" stroke="#a52a2a" stroke-width="10" stroke-linecap="round"/>
     <ellipse cx="720" cy="240" rx="88" ry="104" fill="#a86b3a"/><ellipse cx="642" cy="176" rx="26" ry="14" fill="#a86b3a" transform="rotate(-30 642 176)"/><ellipse cx="798" cy="176" rx="26" ry="14" fill="#a86b3a" transform="rotate(30 798 176)"/>
     <ellipse cx="720" cy="290" rx="52" ry="44" fill="#d9a873"/><circle cx="686" cy="212" r="12" fill="#1b2745"/><circle cx="754" cy="212" r="12" fill="#1b2745"/><circle cx="690" cy="208" r="4" fill="#fff"/><circle cx="758" cy="208" r="4" fill="#fff"/>
     <path d="M700 330 q20 14 40 0" fill="none" stroke="#7a4f27" stroke-width="5" stroke-linecap="round"/>
     <path d="M640 360 q80 40 160 0 v24 q-80 40 -160 0Z" fill="#d4463f"/><circle cx="720" cy="396" r="12" fill="#ffc83d"/>`;
-  if (id === 'baum') return `<rect x="540" y="20" width="340" height="460" rx="16" fill="#fdf6ea"/>
+  if (id === 'baum') return `<rect x="540" y="20" width="340" height="460" rx="16" fill="#f7e8d6"/>
     <path d="M720 118 L788 236 H652Z M720 180 L812 330 H628Z M720 260 L836 430 H604Z" fill="#2f8a5a"/><rect x="704" y="430" width="32" height="36" fill="#7a5a3a"/>
     <circle cx="680" cy="250" r="9" fill="#d4463f"/><circle cx="760" cy="300" r="9" fill="#3d6fb6"/><circle cx="700" cy="380" r="9" fill="#ffc83d"/><circle cx="780" cy="396" r="9" fill="#d4463f"/><circle cx="740" cy="220" r="8" fill="#ffc83d"/>
     <path d="M720 82 l9 20 22 2-16 15 5 22-20-11-20 11 5-22-16-15 22-2Z" fill="#ffe27a" stroke="#c9a227" stroke-width="3"/>`;
@@ -2480,218 +2468,245 @@ function motivBild(id) {
     <circle cx="650" cy="360" r="28" fill="#fff" stroke="#c9dcee" stroke-width="3"/><circle cx="650" cy="318" r="20" fill="#fff" stroke="#c9dcee" stroke-width="3"/><path d="M650 318 l12 4-12 3Z" fill="#f59e0b"/><circle cx="644" cy="312" r="2.5" fill="#1b2745"/><circle cx="656" cy="312" r="2.5" fill="#1b2745"/>
     <path d="M786 400 V244" stroke="#2a2f3f" stroke-width="8"/><path d="M770 244 h32 l-6 -26 h-20Z" fill="#2a2f3f"/><rect x="774" y="204" width="24" height="16" rx="3" fill="#2a2f3f"/>`;
 }
-// Innenseite: LED oben links (Kathode links, Anode rechts), Widerstand (optional) in der Minus-Bahn, Knopfzelle unten rechts unter der Klappe
-const BAHN_PLUS = 'M176 150 H300 V250 H420 V318';
-const BAHN_MINUS = 'M124 162 V244 M124 302 V420 H396';
-const BAHN_MINUS_OHNE = 'M124 162 V420 H396';
-const FEHLER = {
-  led: { name: 'LED falsch herum', ico: 'led', pos: [150, 150], sieht: 'Die LED bleibt dunkel, auch beim Drücken.', warum: 'Die LED lässt den Strom nur in eine Richtung durch. Das lange Bein muss an die Plus-Bahn.', tun: 'LED vorsichtig lösen, umdrehen und wieder festkleben.' },
-  batt: { name: 'Knopfzelle falsch herum', ico: 'knopfzelle', pos: [420, 410], sieht: 'Die LED bleibt dunkel.', warum: 'Plus und Minus sind vertauscht. Jetzt müsste der Strom falsch herum durch die LED fließen.', tun: 'Ein Erwachsener dreht die Knopfzelle um: Plus nach oben.' },
-  bruch: { name: 'Bahn unterbrochen', ico: 'luecke', pos: [232, 150], sieht: 'Die LED bleibt dunkel.', warum: 'Das Kupferband ist gerissen. Der Kreis hat eine Lücke.', tun: 'Ein Stück Kupferband über die Lücke kleben und gut andrücken.' },
-  wackel: { name: 'Wackelkontakt', ico: 'hand', pos: [174, 146], sieht: 'Die LED flackert beim Drücken: mal an, mal aus.', warum: 'Ein LED-Bein liegt nicht fest auf dem Kupferband.', tun: 'Das Bein flach biegen und mit Klebeband fest auf das Kupferband drücken.' },
-  leer: { name: 'Knopfzelle leer', ico: 'sammeln', pos: [420, 410], sieht: 'Die LED bleibt dunkel, obwohl alles richtig aussieht.', warum: 'Die Knopfzelle hat nicht mehr genug Spannung.', tun: 'Ein Erwachsener tauscht die Knopfzelle. Die alte kommt in die Sammelbox.' },
-  kurz: { name: 'Kurzschluss', ico: 'kurzschluss', pos: [360, 335], sieht: 'Die LED bleibt dunkel. Die Knopfzelle kann warm werden.', warum: 'Ein Stück Kupferband verbindet die Plus-Bahn und die Minus-Bahn direkt. Der Strom fließt an der LED vorbei.', tun: 'Das Stück entfernen. Die beiden Bahnen dürfen sich nie berühren.' },
-};
-const ANSICHTEN = { anleitung: { name: 'Bastelanleitung', ico: 'anleitung' }, probieren: { name: 'Ausprobieren', ico: 'hand' }, detektiv: { name: 'Fehlerdetektiv', ico: 'lupe' }, sicherheit: { name: 'Sicherheit', ico: 'warnung' } };
-const neuW6 = () => ({ motiv: 'baum', ansicht: 'anleitung', schritt: 0, widerstand: true, fehler: null, geheim: false, aufgeloest: false });
-let W6 = neuW6();
-/* Bastelanleitung (Bilder der Innenseite, Schritt für Schritt) */
-function anleitungsBild(n, motiv) {
-  const m = MOTIVE[motiv || 'baum'];
-  const karte = '<rect x="20" y="20" width="360" height="240" rx="12" fill="#fffaf0" stroke="#e6d7bd" stroke-width="3"/>';
-  const led = (x, y) => `<circle cx="${x}" cy="${y}" r="13" fill="${m.farbe}"/><path d="M${x - 10} ${y + 8} l-12 10 M${x + 10} ${y + 8} l18 12" stroke="#8d9bb5" stroke-width="4" stroke-linecap="round"/><text x="${x + 30}" y="${y + 30}" font-size="16" font-weight="900" fill="#d4463f">+</text>`;
-  const plus = '<path d="M108 92 H200 V150 H300 V182" fill="none" stroke="#c7743b" stroke-width="10" stroke-linejoin="round"/>';
-  const minus = '<path d="M68 88 V140 M68 172 V226 H282" fill="none" stroke="#c7743b" stroke-width="10" stroke-linejoin="round"/>';
-  const wid = '<rect x="58" y="140" width="20" height="32" rx="8" fill="#e8c99a"/><rect x="58" y="148" width="20" height="4" fill="#7a4a25"/><rect x="58" y="156" width="20" height="4" fill="#1b1b1b"/><rect x="58" y="164" width="20" height="4" fill="#7a4a25"/>';
-  const batt = '<circle cx="300" cy="216" r="30" fill="#cfd6e0" stroke="#8d9bb5" stroke-width="3"/><text x="300" y="226" text-anchor="middle" font-size="26" font-weight="900" fill="#1b2745">+</text>';
-  const falz = '<path d="M240 170 H380 M240 170 V260" stroke="#c9b896" stroke-width="3" stroke-dasharray="8 6"/>';
-  const bilder = [
-    `${karte}<g transform="translate(40 50)"><rect width="80" height="60" rx="6" fill="#fdf6ea" stroke="#d4463f" stroke-width="3"/><path d="M40 10 58 44H22Z" fill="#2f8a5a"/></g><g transform="translate(150 60)"><circle cx="22" cy="22" r="20" fill="#cfd6e0" stroke="#8d9bb5" stroke-width="3"/><text x="22" y="30" text-anchor="middle" font-size="20" font-weight="900">+</text></g><g transform="translate(210 50)">${'<path d="M10 20 a12 12 0 0 1 24 0 v14 h-24Z" fill="#ff5a4a"/><path d="M16 34v26M28 34v20" stroke="#8d9bb5" stroke-width="3"/>'}</g><g transform="translate(270 52)"><circle cx="30" cy="30" r="24" fill="none" stroke="#c7743b" stroke-width="10"/></g><g transform="translate(60 150)"><rect width="50" height="16" rx="7" fill="#e8c99a"/></g><g transform="translate(140 140)"><rect width="70" height="22" rx="4" fill="#cfefff" stroke="#7fb5e0"/></g><g transform="translate(240 140)"><path d="M0 40 L60 0 M8 46 L68 6" stroke="#4a5a80" stroke-width="6" stroke-linecap="round"/></g>`,
-    `${karte}<rect x="120" y="40" width="160" height="200" rx="10" fill="#fdf6ea" stroke="#d4463f" stroke-width="3"/><g transform="translate(200 ${motiv === 'baum' ? 80 : 130})"><circle r="26" fill="none" stroke="#d4463f" stroke-width="3" stroke-dasharray="6 5"/><circle r="5" fill="#1b2745"/></g><path d="M300 70 l40 -30" stroke="#4a5a80" stroke-width="6" stroke-linecap="round"/><path d="M296 74 l-8 6" stroke="#8d9bb5" stroke-width="3"/>`,
-    `${karte}${led(88, 84)}<path d="M60 60 h80" stroke="#c9b896" stroke-width="2" stroke-dasharray="5 4"/><text x="150" y="70" font-size="15" font-weight="800" fill="#8a6a3a">langes Bein = Plus</text>`,
-    `${karte}${falz}${led(88, 84)}${plus}`,
-    `${karte}${falz}${led(88, 84)}${plus}${minus}${wid}`,
-    `${karte}${falz}${led(88, 84)}${plus}${minus}${wid}${batt}<path d="M330 150 q30 20 10 50" fill="none" stroke="#4a5a80" stroke-width="4"/><path d="M336 196l4 10 6-10" fill="none" stroke="#4a5a80" stroke-width="4" stroke-linecap="round"/>`,
-    `${karte}${falz}${led(88, 84)}${plus}${minus}${wid}${batt}<circle cx="88" cy="84" r="46" fill="${m.glanz}" opacity=".55"/><path d="M240 170 H380 V260 H240Z" fill="#fff6e0" opacity=".6"/><g transform="translate(300 200)"><path d="M-14 -6 v-22 a6 6 0 0 1 12 0 v16 v-6 a6 6 0 0 1 12 0 v10 c0 12-8 20-18 20 h-2 c-8 0-12-6-14-10l-6-12" fill="#fff3c4" stroke="#1b2745" stroke-width="3"/></g>`,
-    `${karte}${falz}${led(88, 84)}${plus}${minus}${wid}${batt}<rect x="34" y="34" width="332" height="212" rx="10" fill="#fdf6ea" stroke="#c9b896" stroke-width="3" stroke-dasharray="9 6" opacity=".95"/><text x="200" y="104" text-anchor="middle" font-size="19" font-weight="800" fill="#8a6a3a">Papier über die Technik</text><g transform="translate(70 70)"><circle r="17" fill="#2f8a5a"/><path d="m-8 1 5 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><text x="96" y="76" font-size="14" font-weight="800" fill="#2f8a5a">getestet</text><path d="M300 176 l8 17 19 2-14 13 4 19-17-10-17 10 4-19-14-13 19-2Z" fill="#ffc83d" stroke="#b97700" stroke-width="2.5"/><text x="300" y="250" text-anchor="middle" font-size="15" font-weight="800" fill="#8a6a3a">hier drücken</text>`,
-  ];
-  return `<svg viewBox="0 0 400 280" role="img" aria-label="Bild zum Bastelschritt ${n + 1}">${bilder[n]}</svg>`;
+/* Ein Motiv (340 × 460) an Stelle x, y mit Faktor k; die LED als Lichtpunkt darüber */
+function motivKarte(id, x, y, k, { markieren = false, deko = false } = {}) {
+  const m = MOTIVE[id], lx = x + (m.led[0] - 540) * k, ly = y + (m.led[1] - 20) * k;
+  const sterne = deko ? [[0.12, 0.08, '#ffc83d'], [0.88, 0.1, '#ffc83d'], [0.1, 0.92, '#ff5a4a'], [0.9, 0.9, '#5aa9ff'], [0.86, 0.5, '#ff5a4a'], [0.14, 0.5, '#5fd27a']]
+    .map(([fx, fy, c], i) => (i < 2 ? `<polygon points="${stern6(x + fx * 340 * k, y + fy * 460 * k, 22 * k, 9 * k)}" fill="${c}" stroke="#b97700" stroke-width="${2 * k}"/>` : `<circle cx="${x + fx * 340 * k}" cy="${y + fy * 460 * k}" r="${14 * k}" fill="${c}"/><circle cx="${x + fx * 340 * k - 4 * k}" cy="${y + fy * 460 * k - 4 * k}" r="${4 * k}" fill="#fff" opacity=".7"/>`)).join('') : '';
+  return `<rect x="${x + 6 * k}" y="${y + 10 * k}" width="${340 * k}" height="${460 * k}" rx="${16 * k}" fill="#1b2745" opacity=".14"/>
+    <g transform="translate(${x} ${y}) scale(${k}) translate(-540 -20)">${motivBild(id)}</g>${sterne}
+    <circle class="schein7" cx="${lx}" cy="${ly}" r="${100 * k}" fill="url(#k7g-${id})"/>
+    <circle cx="${lx}" cy="${ly}" r="${15 * k}" fill="${m.farbe}" stroke="#7a2a2a" stroke-width="${2.5 * k}"/>
+    <circle class="schein7" cx="${lx}" cy="${ly}" r="${15 * k}" fill="${m.glanz}"/>
+    ${markieren ? `<circle cx="${lx}" cy="${ly}" r="${36 * k}" fill="none" stroke="#d4463f" stroke-width="${5 * k}" stroke-dasharray="${9 * k} ${7 * k}"/>` : ''}`;
 }
-const ANLEITUNG = [
-  { titel: 'Das braucht ihr', kurz: 'Material' },
-  { titel: 'Motiv malen', kurz: 'Motiv', text: 'Malt das Motiv vorne auf die Karte. Markiert die Stelle für die LED: Nase, Stern oder Laterne. Ein Erwachsener sticht dort ein kleines Loch.' },
-  { titel: 'LED einsetzen', kurz: 'LED', text: 'Steckt die LED von vorne durch das Loch. Biegt die Beinchen innen flach auseinander. Das lange Bein ist Plus: Markiert es mit einem Plus.' },
-  { titel: 'Plus-Bahn kleben', kurz: 'Plus-Bahn', text: 'Klebt Kupferband vom langen Bein bis auf die Klappe. An Ecken das Band falten, nicht abreißen. Das Band muss das Bein gut berühren.' },
-  { titel: 'Minus-Bahn kleben', kurz: 'Minus-Bahn', text: 'Klebt eine zweite Bahn vom kurzen Bein bis zum Platz der Knopfzelle. Wenn ihr einen Widerstand nehmt, kommt er in eine Lücke dieser Bahn. Die beiden Bahnen dürfen sich nie berühren!' },
-  { titel: 'Knopfzelle einlegen', kurz: 'Knopfzelle', text: 'Ein Erwachsener legt die Knopfzelle auf das Ende der Minus-Bahn, Plus nach oben, und sichert sie kindersicher, zum Beispiel mit einem Klebestreifen mit umgeknickter Lasche. An der Lasche kann ein Erwachsener sie später wieder herausnehmen. Die Klappe mit der Plus-Bahn liegt darüber.' },
-  { titel: 'Drücken und testen', kurz: 'Testen', text: 'Drückt auf die Klappe: Solange ihr drückt, leuchtet die LED. Lasst ihr los, geht sie aus. Leuchtet nichts? Dann hilft der Fehlerdetektiv.' },
-  { titel: 'Technik verdecken', kurz: 'Verdecken', text: 'Erst wenn alles funktioniert: Klebt ein Blatt Papier über die Technik. Markiert die Druckstelle mit einem Stern, damit alle wissen, wo sie drücken müssen.' },
+const defs7 = () => `<defs>${Object.entries(MOTIVE).map(([id, m]) => `<radialGradient id="k7g-${id}"><stop offset="0" stop-color="${m.glanz}"/><stop offset=".4" stop-color="${m.farbe}" stop-opacity=".55"/><stop offset="1" stop-color="${m.farbe}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
+const HINTERGRUND7 = '<rect x="-900" y="-600" width="3000" height="1800" fill="#e7f0f7"/>';
+
+/* Innenseite (520 × 520 bei x 620, y 40): Plus-Bahn rechts mit Schalter, Minus-Bahn links mit Widerstand, LED oben, Batterie im Halter unten */
+const BAU7 = [
+  { id: 'plus', name: 'Plus-Bahn', satz: 'Die Plus-Bahn klebt.' },
+  { id: 'minus', name: 'Minus-Bahn', satz: 'Die Minus-Bahn klebt, ohne die Plus-Bahn zu berühren.' },
+  { id: 'led', name: 'LED', satz: 'Die LED sitzt richtig herum: langes Bein an Plus.' },
+  { id: 'widerstand', name: 'Widerstand', satz: 'Der Widerstand sitzt in der Minus-Bahn.' },
+  { id: 'schalter', name: 'Schalter', satz: 'Der Schalter sitzt in der Plus-Bahn.' },
+  { id: 'batterie', name: 'Batterie', satz: 'Erwachsene haben die Batterie in den Halter gesetzt.' },
 ];
-const REGELN = [
-  ['steckdose', 'Nie an der Steckdose', 'Wir experimentieren nur mit kleinen Batterien. Strom aus der Steckdose ist lebensgefährlich.'],
-  ['aufsicht', 'Knopfzellen nur mit Aufsicht', 'Knopfzellen nie in den Mund nehmen. Verschluckt sind sie sehr gefährlich.'],
-  ['schloss', 'Kindersicher befestigen', 'Ein Erwachsener sichert die Knopfzelle so, dass Kinder sie nicht herausbekommen, zum Beispiel mit einem Klebestreifen mit Lasche. So können Erwachsene sie später sicher herausnehmen.'],
-  ['kurzschluss', 'Kurzschluss vermeiden', 'Plus-Bahn und Minus-Bahn dürfen sich nie berühren.'],
-  ['schere', 'Schere und Nadel', 'Löcher stechen und schneiden nur mit Hilfe eines Erwachsenen.'],
-  ['sammeln', 'Batterien einsammeln', 'Übrige und leere Knopfzellen sammeln die Erwachsenen ein. Sie gehören nicht in den Hausmüll.'],
+const FEHLT7 = { plus: 'die Plus-Bahn', minus: 'die Minus-Bahn', led: 'die LED', widerstand: 'der Widerstand', schalter: 'der Schalter', batterie: 'die Batterie' };
+const band7 = (d) => `<path d="${d}" fill="none" stroke="#b4642c" stroke-width="16" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#e39a5c" stroke-width="10" stroke-linejoin="round"/>`;
+const treffer7 = (d) => `<path class="treffer7" d="${d}" fill="none" stroke="transparent" stroke-width="44"/>`;
+const PLUS7 = 'M915 178H1070V290M1070 350V490H955', MINUS7 = 'M845 178H690V290M690 350V490H805';
+const beschrift7 = (x, y, t, anker = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anker}" font-size="19" font-weight="800" fill="#8a6a3a">${t}</text>`;
+function innen7(motiv, { da = [], geist = [], klick = false } = {}) {
+  const m = MOTIVE[motiv || 'baum'];
+  const teil = (id, name, inhalt) => `<g class="teil7${da.includes(id) ? ' da' : ''}${geist.includes(id) ? ' geist' : ''}${klick ? ' klick' : ''}" data-teil="${id}"${klick ? ` tabindex="-1" role="button" aria-label="${name}"` : ''}>${inhalt}</g>`;
+  return `<rect x="628" y="50" width="520" height="520" rx="20" fill="#1b2745" opacity=".14"/>
+  <rect x="620" y="40" width="520" height="520" rx="20" fill="#fffaf0" stroke="#e6d7bd" stroke-width="3"/>
+  <circle class="schein7" cx="880" cy="136" r="96" fill="url(#k7g-${motiv || 'baum'})"/>
+  ${teil('plus', 'Plus-Bahn', `${treffer7(PLUS7)}${band7(PLUS7)}${beschrift7(1056, 430, 'Plus-Bahn', 'end')}`)}
+  ${teil('minus', 'Minus-Bahn', `${treffer7(MINUS7)}${band7(MINUS7)}${beschrift7(704, 430, 'Minus-Bahn', 'start')}`)}
+  <path class="fluss7" d="M955 490H1070V178H845H690V490H805" fill="none" stroke="#ffd23d" stroke-width="9" stroke-linecap="round"/>
+  ${teil('widerstand', 'Widerstand', `<rect class="treffer" x="650" y="276" width="170" height="88" rx="16"/>
+    <path d="M690 290V298M690 342V350" stroke="#9aa3b5" stroke-width="5"/><rect x="676" y="296" width="28" height="48" rx="12" fill="#e8c99a" stroke="#c49a63" stroke-width="2"/>
+    <rect x="676" y="306" width="28" height="5" fill="#7a4a25"/><rect x="676" y="316" width="28" height="5" fill="#1b1b1b"/><rect x="676" y="326" width="28" height="5" fill="#d4463f"/>${beschrift7(714, 326, 'Widerstand', 'start')}`)}
+  ${teil('schalter', 'Schalter', `<rect class="treffer" x="940" y="270" width="176" height="100" rx="16"/>
+    <rect x="1046" y="278" width="48" height="84" rx="14" fill="#dfe4ec" stroke="#8d9bb5" stroke-width="3"/>
+    <circle cx="1070" cy="292" r="7" fill="#b4642c"/><circle cx="1070" cy="348" r="7" fill="#b4642c"/>
+    <g class="hebel7 hzu"><path d="M1070 348V296" stroke="#7d8799" stroke-width="8" stroke-linecap="round"/><circle cx="1070" cy="296" r="10" fill="#d4463f"/></g><g class="hebel7 hoffen"><path d="M1070 348L1038 307" stroke="#7d8799" stroke-width="8" stroke-linecap="round"/><circle cx="1038" cy="307" r="10" fill="#d4463f"/></g>
+    <text class="schalterwort7" x="1034" y="326" text-anchor="end" font-size="19" font-weight="800" fill="#8a6a3a">Schalter</text>`)}
+  ${teil('batterie', 'Batterie im Halter', `<rect class="treffer" x="790" y="444" width="180" height="112" rx="16"/>
+    <rect x="800" y="458" width="160" height="64" rx="14" fill="#4a5a80"/><rect x="800" y="482" width="12" height="16" fill="#c9d1dc"/><rect x="948" y="482" width="12" height="16" fill="#c9d1dc"/>
+    <circle cx="880" cy="490" r="26" fill="#dfe4ec" stroke="#9aa3b5" stroke-width="3"/><text x="880" y="499" text-anchor="middle" font-size="26" font-weight="900" fill="#1b2745">+</text>
+    <text x="828" y="481" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">−</text><text x="932" y="481" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">+</text>
+    ${beschrift7(880, 546, 'Batterie im Halter')}`)}
+  ${teil('led', 'LED', `<rect class="treffer" x="816" y="84" width="128" height="104" rx="16"/>
+    <path d="M870 158V170L848 178M890 158V172L912 178" fill="none" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="858" y="150" width="44" height="9" rx="2" fill="#7a2a2a"/><path d="M862 151V130A18 18 0 0 1 898 130V151Z" fill="${m.farbe}" stroke="#7a2a2a" stroke-width="2"/>
+    <path class="schein7" d="M862 151V130A18 18 0 0 1 898 130V151Z" fill="${m.glanz}"/>
+    <circle cx="930" cy="150" r="12" fill="#d4463f"/><text x="930" y="157" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">+</text>
+    <circle cx="830" cy="150" r="12" fill="#1b2745"/><text x="830" y="158" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">−</text>
+    ${beschrift7(880, 104, 'LED')}`)}`;
+}
+/* aufgeklappte Karte: links Vorderseite, rechts Innenseite */
+const karte7 = (motiv, opt) => `${beschrift7(290, 30, 'Vorderseite')}${beschrift7(880, 30, 'Innenseite')}${motivKarte(motiv, 98, 40, 1.13, opt)}${innen7(motiv, opt)}`;
+
+/* Bastelanleitung: sechs Bildschritte */
+const SCHRITTE7 = [
+  { titel: 'Material', text: 'Wir brauchen eine feste Klappkarte, ein Motiv, Kupferband, eine LED und eine Batterie.',
+    erw: ['Passenden Vorwiderstand und gesicherten Batteriehalter legen wir nach dem Probebau fest.', 'Erwachsene bereiten Löcher und Batterie vor.'] },
+  { titel: 'Motiv', text: 'Wählt euer Weihnachtsmotiv. Hier soll später das Licht leuchten.',
+    erw: ['Auf der Vorderseite die Stelle für die LED markieren.', 'Das Loch für die LED sticht ein Erwachsener.'] },
+  { titel: 'Stromkreis', text: 'Klebt die zwei Kupferwege auf die Innenseite. Sie dürfen sich nicht berühren.',
+    erw: ['Plus-Bahn und Minus-Bahn bleiben getrennt.', 'LED und gegebenenfalls Widerstand kommen in Reihe, so wie im geprüften Probebau.'] },
+  { titel: 'Anschließen', text: 'Die LED muss richtig herum angeschlossen sein.',
+    erw: ['Erwachsene setzen die Batterie in eine gesicherte Halterung ein.', 'Keine lose Knopfzelle in einer Kinderkarte!'] },
+  { titel: 'Testen', text: 'Schließt den Schalter. Leuchtet eure Karte?',
+    erw: ['Falls nein: Kontakt, Unterbrechung, LED-Richtung und Batterie gemeinsam mit Erwachsenen prüfen.', 'Wird etwas warm, sofort stoppen!'] },
+  { titel: 'Verzieren', text: 'Jetzt könnt ihr Sterne, Kugeln oder Rentierohren aufkleben.',
+    erw: ['Abstandshalter für einen 3D-Effekt sind möglich. Die Lichtöffnung der LED frei halten, die Technik abdecken, den Schalter erreichbar lassen.', 'Erst nach dem Test fest verkleben. Die Batterie bleibt nur für Erwachsene zugänglich.'] },
 ];
+const MODELL7 = 'Bauteile, Widerstand, Halterung und Schalter legen wir erst nach dem Probebau fest.';
+function schrittBild7(n, motiv) {
+  const mo = motiv || 'baum';
+  const reihe = SCHRITTE7.map((x, i) => {
+    const cx = 125 + i * 190, farbe = i === n ? '#ffc83d' : i < n ? '#fff3c4' : '#fff';
+    return `<g class="klick schritt7" data-schritt="${i}" tabindex="0" role="button" aria-label="Schritt ${i + 1}: ${x.titel}"${i === n ? ' aria-current="step"' : ''}>
+      <rect class="treffer" x="${cx - 90}" y="8" width="180" height="58" rx="29"/>
+      <rect x="${cx - 86}" y="12" width="172" height="50" rx="25" fill="${farbe}" stroke="${i === n ? '#b97700' : '#c9dcee'}" stroke-width="2.5"/>
+      <circle cx="${cx - 60}" cy="37" r="18" fill="${i === n ? '#fff' : '#e7f0f7'}"/><text x="${cx - 60}" y="45" text-anchor="middle" font-size="21" font-weight="900" fill="#1b2745">${i + 1}</text>
+      <text x="${cx - 36}" y="44" font-size="19" font-weight="${i === n ? 900 : 750}" fill="#1b2745">${x.titel}</text></g>`;
+  }).join('');
+  const kachel = (i, inhalt, name) => { const x = 62 + i * 220; return `<rect x="${x}" y="100" width="196" height="250" rx="22" fill="#fff" stroke="#c9dcee" stroke-width="2.5"/><g transform="translate(${x + 98} 205)">${inhalt}</g><text x="${x + 98}" y="326" text-anchor="middle" font-size="22" font-weight="850" fill="#1b2745">${name}</text>`; };
+  let bildteil = '';
+  if (n === 0) bildteil = kachel(0, '<path d="M-74 -54L0 -72V72L-74 54Z" fill="#fdf6ea" stroke="#c9b896" stroke-width="3"/><path d="M0 -72L74 -54V54L0 72Z" fill="#fffaf0" stroke="#c9b896" stroke-width="3"/>', 'Klappkarte')
+    + kachel(1, `<g transform="translate(-51 -69) scale(.3) translate(-540 -20)">${motivBild(mo)}</g>`, 'Motiv')
+    + kachel(2, '<ellipse cx="0" cy="14" rx="66" ry="40" fill="#a85a24"/><ellipse cx="0" cy="0" rx="66" ry="40" fill="#e39a5c"/><ellipse cx="0" cy="0" rx="30" ry="18" fill="#fff"/><path d="M60 10Q76 40 60 70" fill="none" stroke="#e39a5c" stroke-width="12"/>', 'Kupferband')
+    + kachel(3, `<path d="M-20 8V-34A20 20 0 0 1 20 -34V8Z" fill="${MOTIVE[mo].farbe}" stroke="#7a2a2a" stroke-width="2.5"/><rect x="-25" y="6" width="50" height="10" rx="2" fill="#7a2a2a"/><path d="M-9 16V64M9 16V82" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round"/>`, 'LED')
+    + kachel(4, '<ellipse cx="0" cy="14" rx="60" ry="38" fill="#7d8799"/><ellipse cx="0" cy="0" rx="60" ry="38" fill="#dfe4ec" stroke="#9aa3b5" stroke-width="3"/><text x="0" y="14" text-anchor="middle" font-size="38" font-weight="900" fill="#1b2745">+</text>', 'Batterie')
+    + `<rect x="230" y="380" width="740" height="64" rx="20" fill="#fff" stroke="#9fb6cc" stroke-width="3" stroke-dasharray="10 8"/><text x="600" y="420" text-anchor="middle" font-size="22" font-weight="800" fill="#33415c">Erst nach dem Probebau: Widerstand · Batteriehalter · Schalter</text>`;
+  if (n === 1) bildteil = Object.keys(MOTIVE).map((id, i) => { const x = 224 + i * 271; return `<g class="klick motiv7" data-motiv="${id}" tabindex="0" role="button" aria-label="Motiv ${MOTIVE[id].name} wählen"><rect class="treffer" x="${x - 14}" y="94" width="${340 * 0.62 + 28}" height="${460 * 0.62 + 28}" rx="24"/>${id === motiv ? `<rect x="${x - 12}" y="${96}" width="${340 * 0.62 + 24}" height="${460 * 0.62 + 24}" rx="22" fill="none" stroke="#ffc83d" stroke-width="8"/>` : ''}${motivKarte(id, x, 108, 0.62, { markieren: true })}</g>`; }).join('')
+    + `<circle cx="470" cy="440" r="16" fill="none" stroke="#d4463f" stroke-width="4" stroke-dasharray="6 5"/><text x="496" y="448" font-size="22" font-weight="800" fill="#33415c">Platz für das Licht</text>`;
+  const klein = (inhalt) => `<g transform="translate(371 80) scale(.88) translate(-620 -40)">${inhalt}</g>`;
+  if (n === 2) bildteil = klein(innen7(mo, { da: ['plus', 'minus', 'led', 'widerstand', 'schalter'], geist: ['batterie'] }));
+  if (n === 3) bildteil = klein(innen7(mo, { da: ['plus', 'minus', 'led', 'widerstand', 'schalter', 'batterie'] }))
+    + `<path d="M630 176L858 236" stroke="#33415c" stroke-width="3" stroke-dasharray="7 6"/>
+    <circle cx="1010" cy="250" r="150" fill="#fff" stroke="#33415c" stroke-width="4"/>
+    <g transform="translate(1010 210)"><path d="M-26 20V-30A26 26 0 0 1 26 -30V20Z" fill="${MOTIVE[mo].farbe}" stroke="#7a2a2a" stroke-width="3"/><rect x="-32" y="18" width="64" height="12" rx="3" fill="#7a2a2a"/>
+      <path d="M-12 30V86M12 30V120" stroke="#9aa3b5" stroke-width="7" stroke-linecap="round"/>
+      <text x="-22" y="98" text-anchor="end" font-size="22" font-weight="900" fill="#1b2745">− kurz</text><text x="24" y="128" font-size="22" font-weight="900" fill="#d4463f">+ lang</text></g>
+    <path d="M672 476H842" stroke="#33415c" stroke-width="3" stroke-dasharray="7 6"/><g transform="translate(872 476)"><circle r="30" fill="#fff3c4" stroke="#b97700" stroke-width="3"/><g transform="translate(-20 -20) scale(.84)">${ICON.aufsicht}</g></g><text x="912" y="484" font-size="22" font-weight="850" fill="#1b2745">Batterie: nur Erwachsene</text>`;
+  const gross = (inhalt) => `<g transform="translate(600 92) scale(.85) translate(-615 -40)">${inhalt}</g>`;
+  if (n === 4) bildteil = gross(`<g class="leuchtet7 zu7">${karte7(mo, { da: BAU7.map((b) => b.id) })}</g>`);
+  if (n === 5) bildteil = gross(`<g class="leuchtet7 zu7">${karte7(mo, { da: BAU7.map((b) => b.id), deko: true })}
+      <rect x="620" y="40" width="520" height="520" rx="20" fill="#fdf6ea" stroke="#c9b896" stroke-width="4" stroke-dasharray="12 8"/>
+      <text x="880" y="210" text-anchor="middle" font-size="30" font-weight="850" fill="#8a6a3a">Technik abgedeckt</text>
+      <rect x="1030" y="262" width="82" height="116" rx="16" fill="#e7f0f7" stroke="#8d9bb5" stroke-width="3"/>
+      <g transform="translate(1046 296)"><rect width="48" height="48" rx="10" fill="#dfe4ec"/><path d="M24 44V8" stroke="#7d8799" stroke-width="8" stroke-linecap="round"/><circle cx="24" cy="8" r="9" fill="#d4463f"/></g>
+      <text x="1016" y="330" text-anchor="end" font-size="28" font-weight="850" fill="#8a6a3a">Schalter erreichbar</text>
+      <circle cx="${98 + (MOTIVE[mo].led[0] - 540) * 1.13}" cy="${40 + (MOTIVE[mo].led[1] - 20) * 1.13}" r="40" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="10 7"/></g>`);
+  return `<svg viewBox="0 0 1200 600" role="img" aria-label="Bastelanleitung, Schritt ${n + 1}: ${SCHRITTE7[n].titel}">${defs7()}${HINTERGRUND7}${reihe}${bildteil}
+  <g pointer-events="none"><rect x="20" y="552" width="360" height="40" rx="14" fill="#ece6fb"/><text x="200" y="579" text-anchor="middle" font-size="19" font-weight="800" fill="#5b3fa0">MODELL · Bauteile nach Probebau</text></g>
+  <g class="klick" id="k7erw" tabindex="0" role="button" aria-label="Hinweise für Erwachsene">
+    <rect class="treffer" x="926" y="544" width="260" height="54" rx="22"/>
+    <rect x="930" y="548" width="252" height="46" rx="20" fill="#fff3c4" stroke="#b97700" stroke-width="2.5"/>
+    <g transform="translate(944 553) scale(.75)" color="#1b2745">${ICON.aufsicht}</g><text x="986" y="579" font-size="20" font-weight="850" fill="#1b2745">Für Erwachsene</text></g>
+</svg>`;
+}
+
+const neuW6 = () => ({ ansicht: 'wahl', motiv: null, gebaut: 0, zu: false, schritt: 0, von: 'wahl' });
+let W6 = neuW6();
 function weltKarte(main) {
-  const st = W6, m = MOTIVE[st.motiv], ansicht = st.ansicht;
-  const mitKarte = ansicht === 'probieren' || ansicht === 'detektiv';
-  const fehler = ansicht === 'detektiv' ? st.fehler : null;
-  const fehlerSichtbar = fehler && (!st.geheim || st.aufgeloest);
-  let svgCode = '', ar = 900 / 500;
-  if (ansicht === 'anleitung') { svgCode = anleitungsBild(st.schritt, st.motiv); ar = 400 / 280; }
-  if (mitKarte) svgCode = kartenSvg();
-  const { buehne, bild, svg, status, steuer, links, rechts, welt } = geruest(main, { cls: 'w6' + (fehler === 'wackel' ? ' wackelt' : '') + (fehler === 'kurz' ? ' kurz' : ''), svg: svgCode, ar });
-  welt.style.setProperty('--rand', ansicht === 'anleitung' ? '360px' : '300px');
-  let gedrueckt = false, druckKnopf = null;
+  const st = W6;
+  if (st.ansicht === 'karte' && !st.motiv) st.ansicht = 'wahl';
+  const anleitungAuf = () => { st.von = st.ansicht === 'anleitung' ? st.von : st.ansicht; st.ansicht = 'anleitung'; zeige(); };
+  const knopf = (icoName, wort, onclick, cls = '') => h('button', { class: 'knopf ' + cls, type: 'button', onclick }, icoEl(icoName), h('span', {}, wort));
 
-  function kartenSvg() {
-    const ledUm = fehler === 'led', battUm = fehler === 'batt';
-    const band = (d) => `<path d="${d}" fill="none" stroke="#a85f2a" stroke-width="13" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#d08a4f" stroke-width="8" stroke-linejoin="round"/>`;
-    const plus = fehler === 'bruch' ? `${band('M176 150 H220')}${band('M244 150 H300 V250 H420 V318')}<path d="M222 140 l6 6-5 5 6 6M242 140 l-5 6 5 5-6 6" fill="none" stroke="#8a6a3a" stroke-width="2"/>` : band(BAHN_PLUS);
-    const minus = band(st.widerstand ? BAHN_MINUS : BAHN_MINUS_OHNE);
-    const wid = st.widerstand ? '<path d="M124 244 V252 M124 294 V302" stroke="#9aa3b5" stroke-width="4"/><rect x="112" y="252" width="24" height="42" rx="10" fill="#e8c99a"/><rect x="112" y="260" width="24" height="5" fill="#7a4a25"/><rect x="112" y="270" width="24" height="5" fill="#1b1b1b"/><rect x="112" y="280" width="24" height="5" fill="#7a4a25"/><text x="146" y="278" font-size="15" font-weight="800" fill="#8a6a3a">Widerstand</text>' : '';
-    const beinRechts = fehler === 'wackel' ? 'M160 150 L172 141' : 'M160 150 H176';
-    const led = `<g ${ledUm ? 'transform="translate(300 0) scale(-1 1)"' : ''}>
-        <path d="M140 150 H124 V162" fill="none" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round"/>
-        <path d="${beinRechts}" fill="none" stroke="#9aa3b5" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="150" cy="150" r="16" fill="${m.farbe}" stroke="#7a2a2a" stroke-width="2"/>
-        <circle class="glow" cx="150" cy="150" r="16" fill="${m.glanz}"/>
-        <text x="182" y="138" font-size="20" font-weight="900" fill="#d4463f">+</text></g>`;
-    const leerZeigen = fehler === 'leer' && fehlerSichtbar;
-    const batt = `<circle cx="420" cy="410" r="48" fill="#cfd6e0" stroke="#8d9bb5" stroke-width="4"/><circle cx="420" cy="410" r="38" fill="#e3e8ef"/>
-        <text x="420" y="${battUm ? 426 : 422}" text-anchor="middle" font-size="${battUm ? 40 : 34}" font-weight="900" fill="#1b2745">${battUm ? '−' : '+'}</text>
-        ${leerZeigen ? '<text x="420" y="448" text-anchor="middle" font-size="15" font-weight="900" fill="#d4463f">leer</text>' : ''}`;
-    const kurz = fehler === 'kurz' ? band('M360 250 V420') : '';
-    const marke = fehlerSichtbar ? (() => { const [x, y] = FEHLER[fehler].pos; return `<g class="fehlermarke" pointer-events="none"><circle cx="${x}" cy="${y}" r="38" fill="none" stroke="#d4463f" stroke-width="6"/></g>`; })() : '';
-    return `<svg viewBox="0 0 900 500" role="img" aria-label="Klappkarte: innen der Stromkreis, vorne das Motiv">
-      <defs><radialGradient id="w6g"><stop offset="0" stop-color="${m.glanz}"/><stop offset=".45" stop-color="${m.farbe}" stop-opacity=".55"/><stop offset="1" stop-color="${m.farbe}" stop-opacity="0"/></radialGradient>
-        <radialGradient id="w6heiss"><stop offset="0" stop-color="#ff7a2e" stop-opacity=".5"/><stop offset=".55" stop-color="#ff5a2e" stop-opacity=".45"/><stop offset="1" stop-color="#d4463f" stop-opacity="0"/></radialGradient></defs>
-      <rect width="900" height="500" fill="#f2f6fb"/>
-      <rect x="20" y="20" width="490" height="460" rx="16" fill="#fffaf0" stroke="#e6d7bd" stroke-width="3"/>
-      <text x="44" y="56" font-size="20" font-weight="900" fill="#8a6a3a">Innenseite</text>
-      <path d="M340 300 H510 M340 300 V480" stroke="#c9b896" stroke-width="3" stroke-dasharray="10 8"/>
-      <circle class="glow" cx="150" cy="150" r="64" fill="url(#w6g)"/>
-      ${minus}${plus}${kurz}${wid}${batt}${led}
-      <circle class="hitze" cx="420" cy="410" r="86" fill="url(#w6heiss)" pointer-events="none"/>
-      <text x="250" y="140" font-size="15" font-weight="800" fill="#8a6a3a">Plus-Bahn</text><text x="170" y="444" font-size="15" font-weight="800" fill="#8a6a3a">Minus-Bahn</text>
-      <path class="fluss" d="M420 364 V318 V250 H300 V150 H178 M124 164 V420 H396" fill="none" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/>
-      <g class="gedrueckt-zeigen" pointer-events="none">${band('M420 318 V364')}<path d="M340 300 L510 300 L510 480 L340 480Z" fill="#fff6e0" opacity=".55"/><text x="425" y="474" text-anchor="middle" font-size="16" font-weight="900" fill="#8a6a3a">gedrückt</text></g>
-      ${marke}
-      <g class="druckstelle" id="w6druck" tabindex="0" role="button" aria-label="Klappe gedrückt halten">
-        <rect x="340" y="300" width="170" height="180" fill="transparent"/>
-        <rect x="344" y="268" width="164" height="30" rx="10" fill="#ffc83d"/><text x="426" y="290" text-anchor="middle" font-size="17" font-weight="900" fill="#1b2745">Klappe: hier drücken</text>
-      </g>
-      ${motivBild(st.motiv)}
-      <circle class="glow" cx="${m.led[0]}" cy="${m.led[1]}" r="70" fill="url(#w6g)"/>
-      <circle cx="${m.led[0]}" cy="${m.led[1]}" r="14" fill="${m.farbe}" stroke="#7a2a2a" stroke-width="2"/>
-      <circle class="glow" cx="${m.led[0]}" cy="${m.led[1]}" r="14" fill="${m.glanz}"/>
-      <text x="564" y="56" font-size="20" font-weight="900" fill="${st.motiv === 'winter' ? '#fff' : '#8a6a3a'}">Vorderseite</text>
-    </svg>`;
+  /* ---- Motivwahl */
+  if (st.ansicht === 'wahl') {
+    const karten = Object.entries(MOTIVE).map(([id, m], i) => {
+      const x = 60 + i * 370;
+      return `<g class="klick wahl7" data-motiv="${id}" tabindex="0" role="button" aria-label="Motiv ${m.name} wählen">
+        <rect class="treffer" x="${x - 6}" y="34" width="352" height="482" rx="28"/>
+        <rect x="${x + 6}" y="50" width="340" height="470" rx="26" fill="#1b2745" opacity=".12"/>
+        <rect x="${x}" y="40" width="340" height="470" rx="26" fill="#fff"/>
+        ${motivKarte(id, x + 37, 60, 0.78)}
+        <text x="${x + 170}" y="${60 + 460 * 0.78 + 58}" text-anchor="middle" font-size="32" font-weight="900" fill="#1b2745">${m.name}</text></g>`;
+    }).join('');
+    const { kap, bild, svg, pille, aktionen } = kapitelGeruest(main, { cls: 'k7 leuchtet7', svg: `<svg viewBox="0 0 1200 560" role="img" aria-label="Drei Motive zur Wahl">${defs7()}${HINTERGRUND7}${karten}</svg>` });
+    for (const g of svg.querySelectorAll('.wahl7')) tippbar(g, () => { st.motiv = g.dataset.motiv; st.ansicht = 'karte'; zeige(); });
+    aktionen.append(knopf('anleitung', 'Direkt zur Bastelanleitung', anleitungAuf, 'weiter-gross'));
+    hinweisSetzen(pille, { ico: 'stern', zeigen: 'Wählt euer Weihnachtsmotiv. Hier soll später das Licht leuchten.' });
+    sage(SPRACHE.text);
+    return;
   }
-  /* Drücken und Halten: nur Klassen umschalten, das Bild bleibt stehen */
-  const leuchtetBeiDruck = () => !fehler;
-  function druck(an) {
-    if (gedrueckt === an) return;
-    gedrueckt = an;
-    buehne.classList.toggle('gedrueckt', an);
-    buehne.classList.toggle('leuchtet', an && leuchtetBeiDruck());
-    if (druckKnopf) { druckKnopf.classList.toggle('gedrueckt', an); druckKnopf.setAttribute('aria-pressed', String(an)); }
-    kartenStatus();
-  }
-  function druckFlaeche(el) {
-    el.addEventListener('pointerdown', (e) => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch { /* egal */ } druck(true); });
-    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, () => druck(false));
-    el.addEventListener('pointerleave', (e) => { if (!el.hasPointerCapture || !el.hasPointerCapture(e.pointerId)) druck(false); });
-    el.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); druck(true); } });
-    el.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); druck(false); } });
-    el.addEventListener('blur', () => druck(false));
-    el.addEventListener('contextmenu', (e) => e.preventDefault());
-  }
-  lauschen(window, 'blur', () => druck(false));
 
-  function kartenStatus() {
-    if (!mitKarte) return;
-    const f = fehler && FEHLER[fehler];
-    const info = [];
-    if (fehlerSichtbar) info.push(h('div', { class: 'zwei' },
-      h('div', { class: 'plusminus minus' }, h('b', {}, icoEl(f.ico), 'Fehler: ' + f.name), h('span', {}, f.warum)),
-      h('div', { class: 'plusminus plus' }, h('b', {}, icoEl('hand'), 'So repariert ihr es'), h('span', {}, f.tun))));
-    if (!gedrueckt) {
-      const t = ansicht === 'detektiv'
-        ? (fehler ? (st.geheim && !st.aufgeloest ? 'In der Karte steckt ein geheimer Fehler. Drückt auf die Klappe, beobachtet die LED und schaut genau hin. Was ist anders als bei einer funktionierenden Karte?' : 'Drückt auf die Klappe und beobachtet: Was passiert mit diesem Fehler?') : 'Wählt einen Fehler aus oder startet einen geheimen Fehler. Dann drückt ihr auf die Klappe und sucht die Ursache.')
-        : 'Haltet die Klappe gedrückt. Dann berührt die Plus-Bahn die Knopfzelle, der Kreis ist geschlossen und die LED leuchtet. Lasst ihr los, geht sie aus.';
-      statusSetzen(status, { ico: 'hand', titel: 'Drückt auf die Klappe!', text: t, mehr: info });
-      return;
+  /* ---- Bastelanleitung */
+  if (st.ansicht === 'anleitung') {
+    const n = st.schritt, x = SCHRITTE7[n];
+    const { bild, svg, pille, aktionen } = kapitelGeruest(main, { cls: 'k7', svg: schrittBild7(n, st.motiv) });
+    const gehe = (i) => { st.schritt = Math.max(0, Math.min(SCHRITTE7.length - 1, i)); zeige(); };
+    for (const g of svg.querySelectorAll('.schritt7')) tippbar(g, () => gehe(+g.dataset.schritt));
+    for (const g of svg.querySelectorAll('.motiv7')) tippbar(g, () => { st.motiv = g.dataset.motiv; zeige(); });
+    tippbar($('#k7erw', svg), () => detailZeigen(bild, { titel: `Für Erwachsene: ${x.titel}`, seite: 'links', text: x.erw, modell: MODELL7 }));
+    svg.addEventListener('click', (e) => { if (!e.target.closest('.klick')) detailSchliessen(bild); });
+    lauschen(document, 'keydown', (e) => { if (e.key === 'Escape') detailSchliessen(bild); });
+    const zurueck = knopf('zurueckPfeil', 'Zurück', () => gehe(n - 1));
+    zurueck.disabled = n === 0;
+    const letzter = n === SCHRITTE7.length - 1;
+    const weiter = h('button', { class: 'knopf weiter-gross', type: 'button', onclick: () => (letzter ? schliessen() : gehe(n + 1)) }, h('span', {}, letzter ? 'Fertig' : 'Weiter'), icoEl(letzter ? 'haken' : 'pfeil'));
+    const ziel = st.von === 'karte' && st.motiv ? 'Zur Karte' : 'Zu den Motiven';
+    function schliessen() { st.ansicht = st.von === 'karte' && st.motiv ? 'karte' : 'wahl'; zeige(); }
+    aktionen.append(zurueck, weiter, knopf(st.von === 'karte' && st.motiv ? 'karte' : 'stern', ziel, schliessen, 'klein-symbol'));
+    hinweisSetzen(pille, { ico: 'anleitung', zeigen: x.text, sprechen: `Schritt ${n + 1}, ${x.titel}. ${x.text}` });
+    sage(SPRACHE.text);
+    return;
+  }
+
+  /* ---- Aufgeklappte Karte: Bauen und Testen */
+  const m = MOTIVE[st.motiv];
+  const { kap, bild, svg, pille, aktionen } = kapitelGeruest(main, { cls: 'k7', svg: `<svg viewBox="0 0 1200 600" role="img" aria-label="Aufgeklappte Karte: links die Vorderseite mit ${m.name}, rechts die Innenseite mit dem Stromkreis">${defs7()}${HINTERGRUND7}${karte7(st.motiv, { klick: true })}</svg>` });
+  const komplett = () => st.gebaut === BAU7.length;
+  const hatSchalter = () => st.gebaut > BAU7.findIndex((b) => b.id === 'schalter');
+  const bauen = knopf('bauen', 'Bauen', () => {
+    if (komplett()) return;
+    st.gebaut++;
+    zeichnen();
+    hinweis(BAU7[st.gebaut - 1].satz);
+  }, 'an');
+  const testen = knopf('schalter', 'Testen', () => schalten());
+  function schalten() {
+    if (!hatSchalter()) { hinweis('Es gibt noch keinen Schalter. Baut erst weiter!'); return; }
+    st.zu = !st.zu;
+    zeichnen();
+    hinweis('');
+  }
+  function zeichnen() {
+    kap.classList.toggle('zu7', st.zu && hatSchalter());
+    kap.classList.toggle('leuchtet7', st.zu && komplett());
+    for (const g of svg.querySelectorAll('.teil7')) {
+      const i = BAU7.findIndex((b) => b.id === g.dataset.teil);
+      g.classList.toggle('da', i < st.gebaut);
+      g.classList.toggle('geist', i === st.gebaut);
+      g.setAttribute('tabindex', i < st.gebaut ? '0' : '-1');
     }
-    if (!fehler) { statusSetzen(status, { ico: 'heller', titel: m.leuchte, text: 'Solange ihr drückt, ist der Kreis geschlossen: von Plus über die Plus-Bahn, durch die LED und über die Minus-Bahn zurück zur Knopfzelle.', mehr: info }); return; }
-    const titel = fehler === 'wackel' ? 'Die LED flackert. Was ist los?' : fehler === 'kurz' && fehlerSichtbar ? 'Achtung: Die Knopfzelle wird warm!' : 'Die LED bleibt dunkel. Was ist los?';
-    statusSetzen(status, { ico: fehler === 'kurz' && fehlerSichtbar ? 'warnung' : 'lupe', titel, text: f.sieht + (st.geheim && !st.aufgeloest ? ' Schaut euch die Innenseite genau an.' : ''), mehr: info });
+    $('.schalterwort7', svg).textContent = st.zu ? 'Schalter: zu' : 'Schalter: offen';
+    bauen.disabled = komplett();
+    bauen.lastChild.textContent = komplett() ? 'Alles gebaut' : 'Bauen';
+    testen.setAttribute('aria-pressed', String(st.zu && hatSchalter()));
+    testen.classList.toggle('an', st.zu && hatSchalter());
   }
-
-  function statusAnleitung() {
-    const n = st.schritt, a = ANLEITUNG[n];
-    const nav = h('div', { class: 'reihe' },
-      h('button', { class: 'knopf', type: 'button', disabled: n === 0 ? true : null, onclick: () => { st.schritt--; zeige(); } }, icoEl('zurueckPfeil'), h('span', {}, 'Zurück')),
-      n < ANLEITUNG.length - 1
-        ? h('button', { class: 'knopf an', type: 'button', onclick: () => { st.schritt++; zeige(); } }, h('span', {}, 'Weiter: ' + ANLEITUNG[n + 1].kurz), icoEl('pfeil'))
-        : h('button', { class: 'knopf gruen', type: 'button', onclick: () => { st.ansicht = 'probieren'; zeige(); } }, icoEl('hand'), h('span', {}, 'Karte ausprobieren')));
-    const titel = h('span', {}, h('span', { class: 'schritt-nr' }, String(n + 1)), a.titel);
-    if (n === 0) {
-      statusSetzen(status, { titel: '', mehr: [
-        h('ul', { class: 'liste', style: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:.3em 2.2em' }, ['eine Klappkarte aus festem Papier', 'eine Knopfzelle (3 Volt)', 'eine LED', 'Kupferband: Es leitet und klebt', 'einen passenden Widerstand, falls der Probebau zeigt, dass er nötig ist', 'Klebeband und Stifte'].map((x) => h('li', {}, x))),
-        h('p', { class: 'hinweis gelb' }, 'Welche Teile genau in die Karte kommen, legen wir beim Probebau fest.'),
-        h('p', { class: 'hinweis warm' }, h('b', {}, 'Sicherheit: '), 'Knopfzellen nur mit Erwachsenen benutzen und nie in den Mund nehmen. Löcher stechen und schneiden nur mit Hilfe.'),
-        nav] });
-    } else statusSetzen(status, { titel: '', text: a.text, mehr: [nav] });
-    status.querySelector('.status-kopf h3').replaceChildren(titel);
+  /* Hinweis nach „Bauen“ (satz) oder nach „Testen“ (ohne satz): höchstens zwei Sätze */
+  function lage(satz) {
+    const naechstes = BAU7[st.gebaut], an = st.zu && hatSchalter();
+    let zeigen;
+    if (satz && satz.startsWith('Es gibt')) zeigen = satz;
+    else if (satz) zeigen = komplett() ? `${satz} ${an ? m.leuchte : 'Jetzt könnt ihr testen!'}` : `${satz} Als Nächstes: ${naechstes.name}.`;
+    else if (an && komplett()) zeigen = `${m.leuchte} Der Stromkreis ist geschlossen.`;
+    else if (an) zeigen = `Der Schalter ist zu, aber es fehlt noch ${FEHLT7[naechstes.id]}. Die LED bleibt dunkel.`;
+    else zeigen = 'Der Schalter ist offen. Die LED bleibt dunkel.';
+    return { ico: an && komplett() ? 'heller' : 'karte', zeigen };
   }
-
-  function steuerZeichnen() {
-    const teile = [gruppe('Ansicht', raster(2, Object.entries(ANSICHTEN).map(([id, a]) => wahlKnopf(a.name, ansicht === id, () => { st.ansicht = id; zeige(); }, { ico: a.ico }))))];
-    if (ansicht !== 'sicherheit') teile.push(gruppe('Motiv', raster(3, Object.entries(MOTIVE).map(([id, mo]) => h('button', { class: `knopf senkrecht ${st.motiv === id ? 'an' : ''}`, type: 'button', 'aria-pressed': String(st.motiv === id), onclick: () => { st.motiv = id; zeige(); } },
-      h('span', { class: 'ico', html: `<svg viewBox="540 20 340 460" style="width:1.6em;height:2.1em" aria-hidden="true">${motivBild(id)}<circle cx="${mo.led[0]}" cy="${mo.led[1]}" r="18" fill="${mo.farbe}"/></svg>` }), h('span', {}, mo.name))))));
-    if (ansicht === 'anleitung') teile.push(gruppe('Schritte', raster(4, ANLEITUNG.map((a, i) => h('button', { class: `knopf senkrecht ${st.schritt === i ? 'an' : ''}`, type: 'button', 'aria-pressed': String(st.schritt === i), onclick: () => { st.schritt = i; zeige(); } }, h('b', {}, String(i + 1)), h('span', {}, a.kurz))))));
-    if (mitKarte) {
-      druckKnopf = h('button', { class: 'knopf druck an', type: 'button', 'aria-pressed': 'false' }, icoEl('hand'), h('span', {}, 'Klappe gedrückt halten'));
-      druckFlaeche(druckKnopf);
-      teile.push(gruppe('Drücken', druckKnopf));
-    }
-    if (ansicht === 'probieren') teile.push(gruppe('Widerstand', umschalter('Widerstand einbauen', st.widerstand, () => { st.widerstand = !st.widerstand; zeige(); }, { ico: 'widerstand', wortAn: 'mit', wortAus: 'ohne' })));
-    if (ansicht === 'detektiv') {
-      const verdeckt = st.geheim && !st.aufgeloest;
-      teile.push(gruppe('Fehler einbauen', raster(2,
-        wahlKnopf('kein Fehler', !st.fehler, () => { Object.assign(st, { fehler: null, geheim: false, aufgeloest: false }); zeige(); }, { ico: 'ja' }),
-        Object.entries(FEHLER).map(([id, f]) => wahlKnopf(f.name, !verdeckt && st.fehler === id, () => { Object.assign(st, { fehler: id, geheim: false, aufgeloest: false }); zeige(); }, { ico: f.ico })))));
-      teile.push(gruppe('Rätsel', raster(2,
-        aktion('Geheimer Fehler', () => { const ids = Object.keys(FEHLER).filter((x) => x !== st.fehler); Object.assign(st, { fehler: ids[Math.floor(Math.random() * ids.length)], geheim: true, aufgeloest: false }); zeige(); }, { ico: 'lupe', cls: verdeckt ? 'an' : '' }),
-        (() => { const b = aktion('Auflösen', () => { st.aufgeloest = true; zeige(); }, { ico: 'info' }); b.disabled = !verdeckt; return b; })())));
-    }
-    teile.push(zuruecksetzen(() => { W6 = neuW6(); zeige(); }));
-    steuer.replaceChildren(...teile);
-  }
-
-  if (ansicht === 'sicherheit') {
-    bild.append(h('div', { class: 'regeln' }, REGELN.map(([i, t, x]) => h('div', { class: 'regel' }, icoEl(i), h('div', {}, h('b', {}, t), h('span', {}, x), vorleseKnopf(t + '. ' + x))))));
-    statusSetzen(status, { ico: 'warnung', titel: 'Sicherheitsregeln beim Basteln', text: 'Diese Regeln gelten für die Weihnachtskarte und für jedes Experiment mit Strom.' });
-  } else if (ansicht === 'anleitung') statusAnleitung();
-  else {
-    druckFlaeche($('#w6druck', svg));
-    kartenStatus();
-  }
-  steuerZeichnen();
-  links.append(
-    mehr('Wie funktioniert die Klappkarte?',
-      'Innen gibt es zwei getrennte Kupferbahnen: eine Plus-Bahn und eine Minus-Bahn. Die Knopfzelle liegt auf der Minus-Bahn, die Plus-Bahn endet auf der Klappe.',
-      'Drückt man auf die Klappe, berührt die Plus-Bahn die Knopfzelle: Der Kreis ist geschlossen und die LED leuchtet. Lässt man los, ist der Kreis wieder offen. So wird die Klappe zum Druckschalter.'),
-    mehr('Braucht die Karte einen Widerstand?',
-      'Ein Widerstand kann die LED vor zu viel Strom schützen. Ob die Karte einen braucht und welchen, probieren wir beim Probebau aus. Darum stehen hier noch keine festen Werte.'),
-    mehr('Erst testen, dann verdecken',
-      'Solange die Technik offen liegt, findet man Fehler leicht. Darum wird erst getestet und dann das Papier darübergeklebt.'),
-    modellKarte('Die Karte im Bild ist ein Modell. Die genaue Bauweise und die Bauteile legen wir beim Probebau fest.'));
-  rechts.append(impulse(['Warum braucht die Karte zwei getrennte Kupferbahnen?', 'Warum leuchtet die LED nur, solange wir drücken?', 'Was prüfen wir zuerst, wenn die LED dunkel bleibt?', 'Warum testen wir, bevor wir die Technik verdecken?']));
+  const hinweis = (satz) => hinweisSetzen(pille, lage(satz), true);
+  const DETAILS7 = {
+    plus: { titel: 'Kupferwege', text: 'Klebt die zwei Kupferwege auf die Innenseite. Sie dürfen sich nicht berühren.' },
+    minus: { titel: 'Kupferwege', text: 'Klebt die zwei Kupferwege auf die Innenseite. Sie dürfen sich nicht berühren.' },
+    led: { titel: 'LED', text: 'Die LED muss richtig herum angeschlossen sein.', info: 'Das lange Bein gehört meist zu Plus. Beim echten Bauteil nachsehen!' },
+    widerstand: { titel: 'Widerstand', text: 'Der Widerstand begrenzt den Strom.', modell: 'Ob und welcher Widerstand nötig ist, legen wir nach dem Probebau fest.' },
+    batterie: { titel: 'Batterie im Halter', text: 'Erwachsene setzen die Batterie in eine gesicherte Halterung ein.', warn: 'Keine lose Knopfzelle in einer Kinderkarte!' },
+  };
+  for (const g of svg.querySelectorAll('.teil7')) tippbar(g, () => {
+    if (!g.classList.contains('da')) return;
+    if (g.dataset.teil === 'schalter') { schalten(); return; }
+    const d = DETAILS7[g.dataset.teil];
+    detailZeigen(bild, { ...d, seite: 'links', bildEl: svgAusschnitt(g, 10), modell: d.modell || MODELL7 });
+  });
+  svg.addEventListener('click', (e) => { if (!e.target.closest('.klick')) detailSchliessen(bild); });
+  lauschen(document, 'keydown', (e) => { if (e.key === 'Escape') detailSchliessen(bild); });
+  const neu = h('button', { class: 'knopf klein-symbol', type: 'button', title: 'Zurück zur Motivwahl, Karte leer', onclick: () => { W6 = neuW6(); zeige(); } }, icoEl('nochmal'), h('span', {}, 'Neues Motiv'));
+  aktionen.append(bauen, testen, knopf('anleitung', 'Bastelanleitung', anleitungAuf), neu);
+  zeichnen();
+  hinweisSetzen(pille, st.zu && hatSchalter() ? lage('') : { ico: 'karte', zeigen: st.gebaut ? (komplett() ? 'Alles ist eingebaut. Jetzt könnt ihr testen!' : `Als Nächstes: ${BAU7[st.gebaut].name}. Tippt auf „Bauen“!`) : 'Links ist die Vorderseite, rechts die Innenseite. Tippt auf „Bauen“!' });
+  sage(SPRACHE.text);
 }
 
 
@@ -2778,7 +2793,7 @@ const WELTEN = [
   { id: 'reise', name: 'Die Reise des Stroms', ico: 'leitung', mount: weltReise, neu: true },
   { id: 'zukunft', name: 'Die Stadt der Zukunft', ico: 'speicher', mount: weltZukunft, neu: true },
   { id: 'labor', name: 'Das Stromkreis-Labor', ico: 'led', mount: weltLabor, neu: true },
-  { id: 'karte', name: 'Die Weihnachtskarte', ico: 'karte', mount: weltKarte },
+  { id: 'karte', name: 'Bring Weihnachten zum Leuchten', ico: 'karte', mount: weltKarte, neu: true },
 ];
 /* Lichterkette: Jede besuchte Lernwelt lässt ihre Lampe leuchten */
 function girlande() {
