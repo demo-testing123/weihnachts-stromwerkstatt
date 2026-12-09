@@ -1,4 +1,4 @@
-/* Gesamttest Weihnachts-Stromwerkstatt 2.0 (Handbuch S. 18, Pflichttests + Kapitel-Abnahmen).
+/* Gesamttest Weihnachts-Stromwerkstatt 2.0 (Handbuch S. 18, Pflichttests + Kapitel-Abnahmen; seit 09.12.2026 mit Kapitel 5 Stromsicherheit).
    Läuft im Browser auf der App-Seite: Skript laden, dann `await GESAMTTEST()`.
    Sprachausgabe wird nur gezählt, nicht abgespielt. */
 window.GESAMTTEST = async function GESAMTTEST() {
@@ -32,6 +32,7 @@ window.GESAMTTEST = async function GESAMTTEST() {
     quellen: [() => W3, () => { W3 = neuW3(); }, neuW3],
     reise: [() => W4, () => { W4 = neuW4(); }, neuW4],
     zukunft: [() => W5, () => { W5 = neuW5(); }, neuW5],
+    sicher: [() => W8, () => { W8 = neuW8(); }, neuW8],
     labor: [() => W2, () => { W2 = neuW2(); }, neuW2],
     karte: [() => W6, () => { W6 = neuW6(); }, neuW6],
   };
@@ -40,15 +41,15 @@ window.GESAMTTEST = async function GESAMTTEST() {
   /* ---------- Startseite und Lichterkette */
   await geh('#'); alleZuruecksetzen(); await warte(150);   // „Neue Gruppe“ gibt es nur auf der Startseite
   const kacheln = [...document.querySelectorAll('.kachel')];
-  pruef('Start', `6 Kacheln ohne Scrollen (${vw})`, kacheln.length === 6 && kacheln.every((k) => k.getBoundingClientRect().bottom <= innerHeight + 1) && document.documentElement.scrollHeight <= innerHeight + 1, kacheln.length + ' Kacheln');
+  pruef('Start', `7 Kacheln ohne Scrollen (${vw})`, kacheln.length === 7 && WELTEN.length === 7 && kacheln.every((k) => k.getBoundingClientRect().bottom <= innerHeight + 1) && document.documentElement.scrollHeight <= innerHeight + 1, kacheln.length + ' Kacheln');
   pruef('Start', 'Kacheltitel nicht abgeschnitten', kacheln.every((k) => { const b = k.querySelector('b'); return b.scrollWidth <= b.clientWidth + 1; }));
   pruef('Start', 'Keine Klassenwahl', !/Klasse/i.test(document.body.innerText));
-  const kette = () => (document.querySelector('.start .girlande')?.getAttribute('aria-label') || '').match(/(\d) von 6/)?.[1];
-  pruef('Lichterkette', 'Nach Reset 0 von 6', kette() === '0');
+  const kette = () => (document.querySelector('.start .girlande')?.getAttribute('aria-label') || '').match(/(\d) von 7/)?.[1];
+  pruef('Lichterkette', 'Nach Reset 0 von 7', kette() === '0');
   await geh('#ohne-strom'); await geh('#reise'); await geh('#');
-  pruef('Lichterkette', 'Nach 2 Kapiteln 2 von 6', kette() === '2', kette());
+  pruef('Lichterkette', 'Nach 2 Kapiteln 2 von 7', kette() === '2', kette());
   await geh('#labor'); await geh('#karte'); await geh('#');
-  pruef('Lichterkette', 'Bleibt beim Kapitelwechsel erhalten (4 von 6)', kette() === '4', kette());
+  pruef('Lichterkette', 'Bleibt beim Kapitelwechsel erhalten (4 von 7)', kette() === '4', kette());
   klick(document.getElementById('neueGruppe')); await warte(100);
   pruef('Lichterkette', 'Neue Gruppe fragt nach', !!document.querySelector('.dialog-hinter'));
   knopf('Abbrechen')?.click(); await warte(100);
@@ -63,6 +64,8 @@ window.GESAMTTEST = async function GESAMTTEST() {
     neu(); await geh('#' + w.id);
     const kn = document.getElementById('kopfName');
     pruef(B, 'Kapitel öffnet, Titel stimmt', kn.textContent === w.name && document.getElementById('kopfNr').textContent === String(i + 1));
+    const wk = document.getElementById('weiterKap'), soll = WELTEN[i + 1];
+    pruef(B, 'Pfeil → führt zum nächsten Kapitel', soll ? !wk.hidden && wk.getAttribute('href') === '#' + soll.id : wk.hidden, soll ? soll.name : 'letztes Kapitel');
     pruef(B, `Titel nicht abgeschnitten (${vw})`, kn.scrollWidth <= kn.clientWidth + 1, `${kn.scrollWidth}/${kn.clientWidth}`);
     const draussen = [...document.querySelectorAll('button, a, [role=button]')].filter(sichtbar).filter((el) => { const r = el.getBoundingClientRect(); if (el.closest('svg')) return Math.min(r.right, innerWidth) - Math.max(r.left, 0) < 44 || Math.min(r.bottom, innerHeight) - Math.max(r.top, 0) < 44; return r.bottom > innerHeight + 1 || r.right > innerWidth + 1; });
     pruef(B, `Kernaktionen ohne Scrollen (${vw})`, document.documentElement.scrollHeight <= innerHeight + 1 && !draussen.length, draussen.map((e) => e.textContent.trim() || e.getAttribute('aria-label')).join(', '));
@@ -171,29 +174,80 @@ window.GESAMTTEST = async function GESAMTTEST() {
   const vorher = document.querySelector('#inhalt svg').innerHTML, b0 = rechne5(W5).bedarf;
   const spar = document.querySelector('#inhalt [aria-label^="Energiesparen"]'); if (spar) { klick(spar); await warte(150); }
   pruef('K4 fachlich', 'Sparen senkt den Bedarf sichtbar', W5.sparen && rechne5(W5).bedarf < b0 && document.querySelector('#inhalt svg').innerHTML !== vorher, `Bedarf ${b0} → ${rechne5(W5).bedarf}`);
-  // K5 Stromkreis-Labor
+  // K5 Strom kann gefährlich sein! (Arbeitsauftrag Stromsicherheit mit Notfall)
+  const tonVorher = SPRACHE.an; SPRACHE.an = true;          // Sprachausgabe wird nur gezählt
+  const gesagt = async (fn, ms = 120) => { const t0 = __gt.texte.length; await fn(); await warte(ms); return __gt.texte.slice(t0).join(' '); };
+  W8 = neuW8(); await geh('#sicher');
+  const situ = [...document.querySelectorAll('.situ8')];
+  pruef('K5 fachlich', 'Acht Situationen als Bilder', situ.length === 8 && situ.every(sichtbar), situ.map((e) => e.dataset.sit).join(', '));
+  pruef('K5 fachlich', 'Rote Stoppsymbole in allen acht Bildern', situ.every((e) => e.querySelector('.verbot8 circle[stroke="#e0322b"]')));
+  const ERWARTET = { finger: /niemals deine Finger in eine Steckdose/, dinge: /Scheren, Stifte und andere Gegenstände/, foehn: /nicht in der Nähe der Badewanne.*Hole sofort Hilfe/, kabel: /keine kaputten Kabel.*Erwachsenen Bescheid/,
+    hochspannung: /niemals auf Strommasten.*ohne Berührung.*heruntergefallenen Leitungen/, bahn: /nur an erlaubten Übergängen.*Signale.*niemals auf Eisenbahnwagen.*Oberleitungen.*ohne Berührung/, drachen: /weit entfernt von Stromleitungen.*hole Hilfe/, umspannwerk: /außerhalb der Zäune/ };
+  for (const el of situ) {
+    const id = el.dataset.sit;
+    const sp = await gesagt(() => klick(el));
+    const d = detailOffen(), gb = d && d.querySelector('.detail-bild svg');
+    pruef('K5 fachlich', `${id}: Gefahr wird gesprochen`, ERWARTET[id] && ERWARTET[id].test(sp), sp.slice(0, 70));
+    pruef('K5 fachlich', `${id}: sicheres Verhalten im Bild mit grünem Haken`, !!gb && gb.innerHTML.includes('fill="#2f8a5a"') && /So ist es richtig/.test(gb.textContent) && !d.querySelector('.detail-bild .verbot8'));
+    pruef('K5 fachlich', `${id}: Detail ohne Scrollen`, d && d.scrollHeight <= d.clientHeight + 2, d && `${d.scrollHeight}/${d.clientHeight}`);
+    const wieder = await gesagt(() => klick(d.querySelector('.anhoeren')));
+    pruef('K5 fachlich', `${id}: jederzeit wiederholbar (Anhören)`, ERWARTET[id].test(wieder));
+    detailSchliessen(document.querySelector('.bild')); await warte(40);
+  }
+  pruef('K5 fachlich', 'Alle acht gesehen: grüne Haken, Hinweis und „Im Notfall“ hervorgehoben', W8.gesehen.length === 8 && situ.every((e) => e.classList.contains('gesehen')) && /alle 8 Gefahren/.test(pilleText()) && knopf('Im Notfall')?.classList.contains('an'), pilleText());
+  const warum = await gesagt(() => klick(document.getElementById('s8birne')));
+  let warumAlle = warum; for (let k = 0; k < 2; k++) warumAlle += ' ' + await gesagt(() => document.querySelector('.detail .weiter').click());
+  pruef('K5 fachlich', 'Glühbirne erklärt: Körper, Herz, Muskeln, Verbrennungen, unsichtbar, Wasser mit gelösten Stoffen', /durch unseren Körper/.test(warumAlle) && /Muskeln und unser Herz/.test(warumAlle) && /Verbrennungen/.test(warumAlle) && /weder sehen noch hören/.test(warumAlle) && /Wasser mit gelösten Stoffen kann Strom leiten/.test(warumAlle));
+  detailSchliessen(document.querySelector('.bild'));
+  let exp = await gesagt(() => knopf('Sicher experimentieren').click()); for (let k = 0; k < 2; k++) exp += ' ' + await gesagt(() => document.querySelector('.detail .weiter').click());
+  pruef('K5 fachlich', 'Sicher experimentieren: 3 V unter Aufsicht, 230 V lebensgefährlich, Hochspannung ohne Berührung', /3-Volt-Batterie.*unter Aufsicht/.test(exp) && /kurzschließen oder in den Mund/.test(exp) && /Knopfzellen werden von Erwachsenen/.test(exp) && /230-Volt-Steckdose: Lebensgefährlich/.test(exp) && /Hochspannung: Besonders gefährlich, sogar ohne direkte Berührung/.test(exp));
+  detailSchliessen(document.querySelector('.bild'));
+  knopf('Im Notfall').click(); await warte(150);
+  const regeln = [...document.querySelectorAll('.regel8')];
+  pruef('K5 Notfall', 'Vier große Merksymbole sichtbar (Stopp, Abstand, Hilfe, Notruf)', regeln.length === 4 && regeln.every(sichtbar) && regeln.every((r) => r.getBoundingClientRect().height > 300) && /STOPP.*ABSTAND.*HILFE.*NOTRUF/s.test(regeln.map((r) => r.textContent).join(' ')));
+  pruef('K5 Notfall', 'Ohne neues Hauptmenü (gleiches Kapitel, gleiche Adresse)', location.hash === '#sicher' && document.getElementById('kopfNr').textContent === '5');
+  const RW = [/Stopp.*Berühre die verletzte Person, Kabel oder Geräte nicht/, /Abstand.*Gefahrenstelle weg.*Bahnstrom niemals näher/, /Hilfe.*Rufe laut um Hilfe.*nicht, die Person selbst vom Strom zu trennen/, /Notruf.*eins eins zwei.*sicherer Entfernung.*wo du bist.*erst auf, wenn sie es sagt/];
+  for (const [k, r] of regeln.entries()) {
+    const sp = await gesagt(() => klick(r));
+    pruef('K5 Notfall', `Symbol ${k + 1} spricht seine Regel`, RW[k].test(sp) && r.classList.contains('aktiv8'), sp.slice(0, 60));
+  }
+  pruef('K5 Notfall', 'Merksymbole bleiben sichtbar', regeln.every(sichtbar) && !detailOffen());
+  W8.regel = -1; zeige(); await warte(80);
+  const folge = []; for (let k = 0; k < 4; k++) { klick(document.getElementById('s8birne')); await warte(40); folge.push(W8.regel); }
+  knopf('Nächste Regel').click(); await warte(40); folge.push(W8.regel);
+  pruef('K5 Notfall', 'Glühbirne führt durch die vier Regeln', folge.join() === '0,1,2,3,0', folge.join());
+  pruef('K5 Notfall', 'Kein echter Notruf aus der App', !document.querySelector('a[href^="tel:"]') && !/tel:/.test(document.getElementById('inhalt').innerHTML));
+  const er = await gesagt(() => klick(document.getElementById('s8erwachsene')));
+  const ed = detailOffen();
+  pruef('K5 Notfall', 'Hinweis für Erwachsene vollständig, nicht automatisch gesprochen', ed && /Stromzufuhr nur gefahrlos/.test(ed.textContent) && /Rettungskräfte abwarten/.test(ed.textContent) && /Wiederbelebung nach Anleitung der Leitstelle/.test(ed.textContent) && /medizinisch abklären/.test(ed.textContent) && !er, er.slice(0, 40));
+  pruef('K5 Notfall', 'Hinweis ohne Scrollen', ed && ed.scrollHeight <= ed.clientHeight + 2);
+  detailSchliessen(document.querySelector('.bild'));
+  knopf('Zu den Gefahren').click(); await warte(150);
+  pruef('K5 fachlich', 'Zurück zu den Gefahren behält die Haken', document.querySelectorAll('.situ8.gesehen').length === 8);
+  SPRACHE.an = tonVorher;
+  // K6 Stromkreis-Labor
   const hell = () => +document.getElementById('w6schein').getAttribute('opacity');
   W2 = neuW2(); await geh('#labor');
-  pruef('K5 fachlich', 'Schalter offen: dunkel', hell() === 0);
+  pruef('K6 fachlich', 'Schalter offen: dunkel', hell() === 0);
   knopf('An')?.click(); await warte(100);
-  pruef('K5 fachlich', 'Schalter zu, Kupfer: leuchtet', hell() > 0);
+  pruef('K6 fachlich', 'Schalter zu, Kupfer: leuchtet', hell() > 0);
   W2.ledUm = true; zeige(); await warte(60);
-  pruef('K5 fachlich', 'LED falsch herum: dunkel', hell() === 0);
-  for (const [id, s] of Object.entries(STOFFE6)) { W2 = { ...neuW2(), schalter: true, stoff: id }; zeige(); await warte(50); pruef('K5 fachlich', `${s.name}: ${s.leitet ? 'leuchtet' : 'dunkel'}`, s.leitet ? hell() > 0 : hell() === 0); }
+  pruef('K6 fachlich', 'LED falsch herum: dunkel', hell() === 0);
+  for (const [id, s] of Object.entries(STOFFE6)) { W2 = { ...neuW2(), schalter: true, stoff: id }; zeige(); await warte(50); pruef('K6 fachlich', `${s.name}: ${s.leitet ? 'leuchtet' : 'dunkel'}`, s.leitet ? hell() > 0 : hell() === 0); }
   const stufen = []; for (let r = 0; r < STUFEN6.length; r++) { W2 = { ...neuW2(), schalter: true, r }; zeige(); await warte(50); stufen.push(hell()); }
-  pruef('K5 fachlich', 'Größerer Widerstand: dunkler', stufen.every((x, k) => !k || x < stufen[k - 1]), stufen.join(' > '));
-  // K6 Bring Weihnachten zum Leuchten
+  pruef('K6 fachlich', 'Größerer Widerstand: dunkler', stufen.every((x, k) => !k || x < stufen[k - 1]), stufen.join(' > '));
+  // K7 Bring Weihnachten zum Leuchten
   for (const mo of Object.keys(MOTIVE)) {
     W6 = { ...neuW6(), ansicht: 'karte', motiv: mo }; await geh('#karte'); zeige(); await warte(80);
     const kap = () => document.querySelector('.k7'), lit = () => kap().classList.contains('leuchtet7');
     let frueh = false;
     for (let k = 0; k < BAU7.length - 1; k++) { knopf('Bauen').click(); await warte(30); knopf('Testen').click(); await warte(30); frueh = frueh || lit(); if (lit()) knopf('Testen').click(); }
     knopf('Bauen').click(); await warte(30); const vorTest = lit(); knopf('Testen').click(); await warte(60); const an = lit(); knopf('Testen').click(); await warte(60);
-    pruef('K6 fachlich', `${MOTIVE[mo].name}: leuchtet nur bei geschlossenem, vollständigem Kreis`, !frueh && !vorTest && an && !lit());
-    pruef('K6 fachlich', `${MOTIVE[mo].name}: Bastelanleitung erreichbar`, !!knopf('Bastelanleitung'));
+    pruef('K7 fachlich', `${MOTIVE[mo].name}: leuchtet nur bei geschlossenem, vollständigem Kreis`, !frueh && !vorTest && an && !lit());
+    pruef('K7 fachlich', `${MOTIVE[mo].name}: Bastelanleitung erreichbar`, !!knopf('Bastelanleitung'));
   }
   W6 = neuW6(); zeige(); await warte(80);
-  pruef('K6 fachlich', 'Anleitung direkt aus der Motivwahl', !!knopf('Direkt zur Bastelanleitung'));
+  pruef('K7 fachlich', 'Anleitung direkt aus der Motivwahl', !!knopf('Direkt zur Bastelanleitung'));
 
   /* ---------- Konsole */
   pruef('Gesamt', 'Keine Konsolenfehler', !__gt.fehler.length, __gt.fehler.slice(0, 5).join(' | '));

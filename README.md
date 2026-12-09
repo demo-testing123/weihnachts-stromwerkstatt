@@ -4,14 +4,15 @@ Interaktive Lern-App zu Strom und Energie für die Grundschule (Klasse 1–4). G
 
 **Online:** https://demo-testing123.github.io/weihnachts-stromwerkstatt/
 
-## Sechs Lernwelten
+## Sieben Lernwelten
 
 1. **Eine Welt ohne Strom:** Was im Haus braucht Strom?
 2. **Woher kommt der Strom?:** sieben Anlagen und ihre Funktionsketten
 3. **Die Reise des Stroms:** vom Kraftwerk bis zur Lampe
 4. **Die Stadt der Zukunft:** Sonne, Wind, Speicher und Energiesparen
-5. **Das Stromkreis-Labor:** Schalter, LED, Widerstand, Leiter und Nichtleiter
-6. **Bring Weihnachten zum Leuchten:** LED-Weihnachtskarte mit Bastelanleitung (Modell)
+5. **Strom kann gefährlich sein!:** acht Gefahren erkennen, sicher experimentieren, vier Regeln für den Notfall
+6. **Das Stromkreis-Labor:** Schalter, LED, Widerstand, Leiter und Nichtleiter
+7. **Bring Weihnachten zum Leuchten:** LED-Weihnachtskarte mit Bastelanleitung (Modell)
 
 Die Lichterkette auf der Startseite zeigt, welche Kapitel besucht wurden. „Neue Gruppe“ setzt alles zurück.
 
